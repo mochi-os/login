@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { Trans, useLingui } from '@lingui/react/macro'
-import { Progress, requestHelpers } from '@mochi/web'
+import { getErrorMessage, Progress, requestHelpers } from '@mochi/web'
 import { Loader2 } from 'lucide-react'
 import { appUrl } from '@/lib/redirect'
 import { AuthLayout } from '@/features/auth/auth-layout'
@@ -13,7 +13,15 @@ import { AuthLayout } from '@/features/auth/auth-layout'
 // Waiting page after POST /_/auth/restore. Polls /_/identity until the
 // pending-restore placeholder turns active, then goes to the dashboard; a 401
 // means the placeholder was deleted (restore failed). Progress comes from
-// /_/auth/restore/progress.
+// /_/auth/restore/progress, which after a failure answers why, in the user's
+// language, under the error code restore_failed.
+
+// restoreFailure reports whether a failed request carries the server's reason
+// for a failed restore.
+function restoreFailure(error: unknown): boolean {
+  const data = (error as { data?: { error?: unknown } } | undefined)?.data
+  return data?.error === 'restore_failed'
+}
 
 type IdentityResponse = {
   user?: { email?: string; name?: string; status?: string }
@@ -36,6 +44,7 @@ export const Route = createFileRoute('/restore')({
 function RestoringRouteComponent() {
   const { t } = useLingui()
   const [failed, setFailed] = useState(false)
+  const [reason, setReason] = useState('')
   const [progress, setProgress] = useState<ProgressResponse | null>(null)
 
   // Map the server's step codes to translated labels.
@@ -60,9 +69,25 @@ function RestoringRouteComponent() {
     // A 401 from either endpoint means the placeholder user is gone: the
     // restore failed, and neither poll has anything left to ask. Both polls
     // check the flag again after their request, so whichever one is in flight
-    // when the other fails stops too.
-    const fail = () => {
+    // when the other fails stops too. The server's reason is shown when the
+    // progress route gives one; the identity poll's 401 carries none, so the
+    // progress route is asked once for it.
+    const fail = async (error: unknown) => {
+      if (cancelled) return
       cancelled = true
+      let answer = error
+      if (!restoreFailure(answer)) {
+        try {
+          await requestHelpers.get<ProgressResponse>(
+            '/_/auth/restore/progress'
+          )
+        } catch (err) {
+          answer = err
+        }
+      }
+      if (restoreFailure(answer)) {
+        setReason(getErrorMessage(answer, ''))
+      }
       setFailed(true)
     }
 
@@ -76,7 +101,7 @@ function RestoringRouteComponent() {
         }
       } catch (err) {
         if (requestHelpers.isAuthError(err)) {
-          fail()
+          void fail(err)
           return
         }
       }
@@ -93,7 +118,7 @@ function RestoringRouteComponent() {
         setProgress(data)
       } catch (err) {
         if (requestHelpers.isAuthError(err)) {
-          fail()
+          void fail(err)
           return
         }
         // transient - ignore, keep polling
@@ -120,10 +145,12 @@ function RestoringRouteComponent() {
             <Trans>Restore failed</Trans>
           </h1>
           <p className='text-muted-foreground text-sm'>
-            <Trans>
-              The restore did not complete. The backup file may be damaged, the
-              passphrase may be wrong, or the server encountered an error.
-            </Trans>
+            {reason || (
+              <Trans>
+                The restore did not complete. The backup file may be damaged,
+                the passphrase may be wrong, or the server encountered an error.
+              </Trans>
+            )}
           </p>
           <a
             href={appUrl('')}
