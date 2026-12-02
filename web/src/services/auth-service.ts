@@ -196,6 +196,20 @@ const restoreClient = createHttpClient({
   defaults: { headers: { Accept: 'application/json, text/plain, */*' } },
 })
 
+// What both exports trim from a passphrase's ends, so that no phrase a bundle
+// is sealed with starts or ends with one: ASCII whitespace, every space
+// separator (the no-break space among them), and the line and paragraph
+// separators. A pasted phrase that picked one up (a line break the copy
+// carried, which the browser makes a space) still opens its bundle. Not
+// U+FEFF, which only the web's trim takes, nor U+001C-U+001F, which only
+// Android's does: a phrase sealed by the other may end with one. Between the
+// words, the phrase is taken as given.
+const ENDS =
+  /^[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+$/g
+
+export const trimmed = (passphrase: string): string =>
+  passphrase.replace(ENDS, '')
+
 export const signupRestore = async (
   email: string,
   passphrase: string,
@@ -205,7 +219,7 @@ export const signupRestore = async (
 ): Promise<{ status: string; uid: string }> => {
   const form = new FormData()
   form.append('email', email)
-  form.append('passphrase', passphrase)
+  form.append('passphrase', trimmed(passphrase))
   // The emailed code proves the address is the caller's. The passphrase only
   // proves the bundle is theirs, which is a different claim. Ordered before the
   // bundle deliberately: the server reads the parts in order and refuses to
