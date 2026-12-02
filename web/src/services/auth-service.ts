@@ -196,8 +196,9 @@ const restoreClient = createHttpClient({
   defaults: { headers: { Accept: 'application/json, text/plain, */*' } },
 })
 
-// What both exports trim from a passphrase's ends, so that no phrase a bundle
-// is sealed with starts or ends with one: ASCII whitespace, every space
+// What both exports trim from a passphrase's ends, so that no phrase either
+// client seals a bundle with starts or ends with one (the export action seals
+// what it is sent, and only they send it): ASCII whitespace, every space
 // separator (the no-break space among them), and the line and paragraph
 // separators. A pasted phrase that picked one up (a line break the copy
 // carried, which the browser makes a space) still opens its bundle. Not
