@@ -34,12 +34,16 @@ def action_oauth_consent_request(a):
     if not request:
         a.error.label(404, "errors.request_not_found")
         return
+    request["feed"] = consent_homed(request)
+    a.json({"request": request, "feeds": consent_feeds()})
+
+def consent_feeds():
+    """The user's own public feeds, which a home feed is chosen from."""
     feeds = []
     for feed in mochi.service.call("feeds", "list") or []:
         if feed.get("privacy") == "public":
             feeds.append({"id": feed["id"], "name": feed["name"]})
-    request["feed"] = consent_homed(request)
-    a.json({"request": request, "feeds": feeds})
+    return feeds
 
 def action_oauth_consent_approve(a):
     """Approve the request for one account. Where the client asks to write and
@@ -67,8 +71,14 @@ def action_oauth_consent_approve(a):
     if not chosen:
         a.error.label(404, "errors.account_not_found")
         return
-    feed = a.input("feed", "") if consent_homed(request) else ""
-    if consent_homed(request) and not chosen.get("home") and not feed:
+    # A home feed is chosen once, for an account with none, and only from
+    # the user's own public feeds the request offered.
+    homing = consent_homed(request) and not chosen.get("home")
+    feed = a.input("feed", "") if homing else ""
+    if feed and feed not in [f["id"] for f in consent_feeds()]:
+        a.error.label(400, "errors.feed_not_found")
+        return
+    if homing and not feed:
         if a.input("create", "") != "true":
             a.error.label(400, "errors.feed_is_required")
             return
@@ -77,7 +87,11 @@ def action_oauth_consent_approve(a):
             a.error.label(500, "errors.feed_not_created")
             return
         feed = made["id"]
-    a.json(mochi.oauth.approve(id, account, feed=feed))
+    result = mochi.oauth.approve(id, account, feed=feed)
+    if not result:
+        a.error.label(404, "errors.request_not_found")
+        return
+    a.json(result)
 
 def action_oauth_consent_refuse(a):
     """Refuse the request. Answers where the browser goes."""

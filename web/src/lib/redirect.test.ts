@@ -3,7 +3,7 @@
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { describe, expect, it } from 'vitest'
-import { navigable, safeRedirect } from './redirect'
+import { navigable, returnable, safeRedirect } from './redirect'
 
 describe('navigable', () => {
   it('accepts the provider URLs an OAuth begin legitimately returns', () => {
@@ -32,6 +32,30 @@ describe('navigable', () => {
     expect(navigable('   ')).toBe(false)
     expect(navigable('/login/')).toBe(false)
     expect(navigable('//accounts.google.com/x')).toBe(false)
+  })
+})
+
+describe('returnable', () => {
+  it("follows a client's redirect in any scheme a browser leaves for", () => {
+    expect(returnable('https://tusky.example/cb?code=1')).toBe(true)
+    expect(returnable('http://127.0.0.1:8080/cb?code=1')).toBe(true)
+    expect(returnable('tusky://oauth?code=1')).toBe(true)
+    expect(returnable('org.example.app:/cb?code=1')).toBe(true)
+  })
+
+  it('refuses a scheme the browser runs or reads locally', () => {
+    expect(returnable('javascript:fetch("/_/token")')).toBe(false)
+    expect(returnable('JavaScript:alert(1)')).toBe(false)
+    expect(returnable('data:text/html,<script>alert(1)</script>')).toBe(false)
+    expect(returnable('vbscript:msgbox')).toBe(false)
+    expect(returnable('file:///etc/passwd')).toBe(false)
+    expect(returnable('blob:https://example.com/abc')).toBe(false)
+    expect(returnable('about:blank')).toBe(false)
+  })
+
+  it('refuses an empty or relative value', () => {
+    expect(returnable('')).toBe(false)
+    expect(returnable('/login/')).toBe(false)
   })
 })
 

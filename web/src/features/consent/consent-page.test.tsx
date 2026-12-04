@@ -45,6 +45,7 @@ const data = (
   request: {
     id: 'r1',
     client: { id: 'c1', name: 'Ivory', website: 'https://ivory.example' },
+    destination: 'ivory.example',
     network: 'fediverse',
     scope: writes ? 'read write' : 'read',
     scopes: writes ? ['read', 'write'] : ['read'],
@@ -96,12 +97,16 @@ describe('Consent page', () => {
     })
   })
 
-  it('names the app, what it may do, its site and the account', async () => {
-    show(data(false))
+  it('names the app, what it may do, where the code goes and the account', async () => {
+    // An app borrowing Ivory's name and website: the page shows where it
+    // sends the code, which core read from its redirect, not the website it
+    // declares, which nothing checks.
+    const answer = data(false)
+    answer.request.destination = 'evil.example'
+    show(answer)
     expect(await screen.findByText('Allow Ivory to read?')).toBeTruthy()
-    // The site's host alone, which tells the real app from one borrowing its
-    // name.
-    expect(screen.getByText('ivory.example')).toBeTruthy()
+    expect(screen.getByText('evil.example')).toBeTruthy()
+    expect(screen.queryByText('ivory.example')).toBeNull()
     expect(screen.queryByText('https://ivory.example')).toBeNull()
     expect(screen.getByText('alice@example.com')).toBeTruthy()
     // A read-only sign-in asks nothing about a home feed.
@@ -261,6 +266,54 @@ describe('Consent page', () => {
     })
     await waitFor(() => expect(state.refuse).toHaveBeenCalledWith('r1'))
     expect(state.left).toBe('https://ivory.example/cb?error=access_denied')
+  })
+
+  it("goes back to a native app by its own scheme", async () => {
+    state.approve.mockResolvedValue({ url: 'tusky://oauth?code=1' })
+    show(data(false))
+    await screen.findByText('Allow Ivory to read?')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Allow' }))
+    })
+    await waitFor(() => expect(state.left).toBe('tusky://oauth?code=1'))
+  })
+
+  it('never follows a redirect the browser would run', async () => {
+    state.approve.mockResolvedValue({ url: 'javascript:alert(1)' })
+    show(data(false))
+    await screen.findByText('Allow Ivory to read?')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Allow' }))
+    })
+    await waitFor(() =>
+      expect(
+        (screen.getByRole('button', { name: 'Allow' }) as HTMLButtonElement)
+          .disabled
+      ).toBe(false)
+    )
+    expect(state.left).toBe('')
+  })
+
+  it('gives the code to copy to an app with no redirect', async () => {
+    state.approve.mockResolvedValue({ code: 'c0de' })
+    show(data(false))
+    await screen.findByText('Allow Ivory to read?')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Allow' }))
+    })
+    expect(await screen.findByText('Enter this code in Ivory')).toBeTruthy()
+    expect(screen.getByText('c0de')).toBeTruthy()
+    expect(state.left).toBe('')
+  })
+
+  it('goes home when denying an app with no redirect', async () => {
+    state.refuse.mockResolvedValue({ error: 'access_denied' })
+    show(data(false))
+    await screen.findByText('Allow Ivory to read?')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Deny' }))
+    })
+    await waitFor(() => expect(state.left).toBe('/'))
   })
 
   it('says when the request is gone', async () => {
