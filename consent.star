@@ -15,9 +15,10 @@
 HOME_NETWORKS = ["fediverse", "bluesky"]
 
 def consent_homed(request):
-    """Whether the client's posts land in a feed: it asks to write, on a
-    network whose posts do."""
-    return bool(request.get("writes")) and request.get("network") in HOME_NETWORKS
+    """Whether the client's posts land in a feed: it asks to post, on a
+    network whose posts do. A core from before "posts" answers "writes"
+    alone."""
+    return bool(request.get("posts", request.get("writes"))) and request.get("network") in HOME_NETWORKS
 
 def action_oauth_consent_request(a):
     """The request named: the client, the network, the scopes, the user's

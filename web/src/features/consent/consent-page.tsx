@@ -190,7 +190,7 @@ export function ConsentPage() {
             )}
           </CardTitle>
           {data.request.destination && (
-            <p className='text-muted-foreground truncate text-sm'>
+            <p className='text-muted-foreground text-sm break-all'>
               {data.request.destination}
             </p>
           )}
