@@ -96,7 +96,7 @@ export function NetworkSignIn({
           {loading ? (
             <Loader2 className='size-4 animate-spin' />
           ) : (
-            <ArrowRight className='size-4' />
+            <ArrowRight className='size-4 rtl:rotate-180' />
           )}
           <Trans>Continue</Trans>
         </Button>

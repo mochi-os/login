@@ -195,23 +195,21 @@ export function Mfa() {
     }
   }
 
-  // Build description based on remaining methods
+  // One whole message for each case the server can ask: a factor alone in
+  // its own sentence, and more than one in a sentence naming none, since each
+  // factor's block below is then labelled. Translated nouns joined into one
+  // sentence read wrongly wherever a word agrees with its noun, and the list
+  // separator is not a comma everywhere.
   const getDescription = () => {
-    const methods: string[] = []
-    if (needsEmail) methods.push(t`email code`)
-    if (needsTotp) methods.push(t`authenticator code`)
-    if (needsPasskey) methods.push(t`passkey`)
-    if (needsOauth) methods.push(t`linked account`)
-
-    if (methods.length === 0) {
-      return t`Complete verification to continue`
-    }
-    if (methods.length === 1) {
-      return t`Enter your ${methods[0]}`
-    }
-    const initial = methods.slice(0, -1).join(', ')
-    const last = methods[methods.length - 1]
-    return t`Enter your ${initial} and ${last}`
+    const count = [needsEmail, needsTotp, needsPasskey, needsOauth].filter(
+      Boolean
+    ).length
+    if (count > 1) return t`Complete each step below`
+    if (needsEmail) return t`Enter the code from your email`
+    if (needsTotp) return t`Enter the code from your authenticator app`
+    if (needsPasskey) return t`Use your passkey`
+    if (needsOauth) return t`Verify with your linked account`
+    return t`Complete verification to continue`
   }
 
   return (
@@ -229,7 +227,7 @@ export function Mfa() {
                   name='emailCode'
                   render={({ field }) => (
                     <FormItem>
-                      {(needsTotp || needsPasskey) && (
+                      {(needsTotp || needsPasskey || needsOauth) && (
                         <div className='mb-2 flex items-center gap-2 text-sm font-medium'>
                           <Mail className='h-4 w-4' />
                           <span>
@@ -258,7 +256,7 @@ export function Mfa() {
                   name='totpCode'
                   render={({ field }) => (
                     <FormItem className='flex flex-col items-center'>
-                      {(needsEmail || needsPasskey) && (
+                      {(needsEmail || needsPasskey || needsOauth) && (
                         <div className='mb-2 flex items-center gap-2 self-start text-sm font-medium'>
                           <Smartphone className='h-4 w-4' />
                           <span>

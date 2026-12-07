@@ -43,6 +43,7 @@ msgstr "(qam)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[mana churasqa]"
@@ -57,7 +58,7 @@ msgstr "{0, plural, one {# archivo tikrasqa} other {# archivokuna tikrasqa}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# resultado} other {# resultadokuna}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -91,10 +92,6 @@ msgstr "{count, plural, one {#sem} other {#sem}}"
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} {to} kama"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} suti"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -285,13 +282,14 @@ msgstr "¿{name}ta ñawinchananpaq churananpaqpas saqinkichu?"
 msgid "Allow {name} to read?"
 msgstr "¿{name}ta ñawinchananpaq saqinkichu?"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Pillapas {entityLabel} maskananpaq saqiy"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Ordenayta saqiy"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Ámbar"
 
 #. placeholder {0}: providerLabel(provider)
 #: src/lib/oauth-errors.ts
@@ -378,10 +376,6 @@ msgstr "Kutichiy archivokunata k'askachiy"
 msgid "Authenticated users"
 msgstr "Autenticasqa apaykachaqkuna"
 
-#: src/features/auth/mfa/index.tsx
-msgid "authenticator code"
-msgstr "autenticador código"
-
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
 msgid "Authenticator code"
@@ -443,10 +437,18 @@ msgstr "Banner musuqchasqa"
 msgid "Binary file not shown"
 msgstr "Archivo binario mana rikuchisqachu"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Yana"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}-ta hark'ay"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Miembrota hark'ay"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -463,6 +465,11 @@ msgstr "Mana iñikuq t'inkiman yaykuy hark'asqa"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Hark'aykuna"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Anqas"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -608,9 +615,15 @@ msgstr "Huk horata akllay"
 msgid "Choose language"
 msgstr "Simi akllay"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Clase"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -618,10 +631,6 @@ msgstr "Simi akllay"
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Clear"
 msgstr "Pichay"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Llapan pichay"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -638,13 +647,9 @@ msgstr "Wichq'ay"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Navegación wichq'ay"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Panelta wichq'ay"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -713,6 +718,10 @@ msgid "Compact"
 msgstr "Pisi"
 
 #: src/features/auth/mfa/index.tsx
+msgid "Complete each step below"
+msgstr "Uraypi sapa ruwayta tukuchiy"
+
+#: src/features/auth/mfa/index.tsx
 msgid "Complete verification to continue"
 msgstr "Takyachiyta tukuchiy qatinaykipaq"
 
@@ -745,10 +754,6 @@ msgstr "Manam contenido tarikunchu."
 msgid "Content not modified"
 msgstr "Contenido mana hukchasqachu"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Contexto willariy hinaspa detallekuna."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/auth/components/network-sign-in.tsx
 #: src/features/auth/identity-form.tsx
@@ -777,6 +782,7 @@ msgid "Copied"
 msgstr "Copiasqa"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Clipboard-man copiasqa"
@@ -849,10 +855,6 @@ msgstr "Chay cuentawanqa mana takyachiyta atikurqanchu. Kutimanta ruway."
 msgid "Create"
 msgstr "Kamariy"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} kamariy"
-
 #: src/features/landing/landing-page.tsx
 msgid "Create a <0>free account</0> on our public server, run <1>your own server</1>, or explore the <2>source code</2>."
 msgstr "<0>Mana pagana cuentata</0> ñuqaykupa servidor públicoykupi kamariy, <1>kikiykipa servidorniykita</1> purichiy, utaq <2>pukyu códigota</2> qhaway."
@@ -875,14 +877,15 @@ msgstr "{field} kamarisqa"
 msgid "CRM"
 msgstr "CRM"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Kunan lugar"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Sapankuq"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Cian"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -990,10 +993,6 @@ msgstr "Uraykuspa"
 msgid "Description"
 msgstr "Willariy"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Detallekuna panel"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1052,6 +1051,10 @@ msgstr "Uraykachiy"
 msgid "Download failed"
 msgstr "Uraykachiy mana atikurqanchu"
 
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Iskaychasqa"
+
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
@@ -1109,10 +1112,6 @@ msgstr "Email"
 msgid "Email already in use"
 msgstr "Emailqa ñam llamk'achisqa"
 
-#: src/features/auth/mfa/index.tsx
-msgid "email code"
-msgstr "email código"
-
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
@@ -1139,10 +1138,12 @@ msgstr "\"{userEmail}\"-paq recuperación códigota qillqay yaykunaykipaq"
 msgid "Enter banner text (markdown supported)"
 msgstr "Banner qillqata qillqay (markdown atikun)"
 
+#: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Enter the code from your authenticator app"
 msgstr "Autenticador app-niykimanta códigota qillqay"
 
+#: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Enter the code from your email"
 msgstr "Emailniykiman chayamusqan códigota qillqay"
@@ -1150,15 +1151,6 @@ msgstr "Emailniykiman chayamusqan códigota qillqay"
 #: src/features/consent/consent-page.tsx
 msgid "Enter this code in {name}"
 msgstr "Kay códigota {name} nisqapi qillqay"
-
-#. placeholder {0}: methods[0]
-#: src/features/auth/mfa/index.tsx
-msgid "Enter your {0}"
-msgstr "{0}-niykita qillqay"
-
-#: src/features/auth/mfa/index.tsx
-msgid "Enter your {initial} and {last}"
-msgstr "{initial}-niykita hinaspa {last}-niykita qillqay"
 
 #. placeholder {0}: oauthProviders.find((p) => p.key === networkPending)?.label
 #: src/features/landing/landing-page.tsx
@@ -1213,13 +1205,19 @@ msgid "Failed to continue"
 msgstr "Mana qatiyta atinchu"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Mana copiayta atinchu"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Mana itemta kamariyta atinchu"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Mana t'inkita kamariyta atinchu"
 
@@ -1397,6 +1395,11 @@ msgstr "Git repositoriokuna"
 msgid "Go back"
 msgstr "Kutiy"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Q'umir"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Huñu"
@@ -1409,6 +1412,10 @@ msgstr "Kayman hina huñuchiy"
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Group: {0}"
 msgstr "Huñu: {0}"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Hex kodigo"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
 msgid "History"
@@ -1430,6 +1437,8 @@ msgid "Hot"
 msgstr "Q'uñi"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -1514,6 +1523,10 @@ msgstr "Hatun"
 msgid "Layout"
 msgstr "Churana"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Qillqakuna, yupaykuna, guionkuna, subrayakuna sapalla"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Letrakuna, yupaykuna, ch'usaqkuna, guionkuna hinaspa barrakunalla"
@@ -1521,10 +1534,6 @@ msgstr "Letrakuna, yupaykuna, ch'usaqkuna, guionkuna hinaspa barrakunalla"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Sut'i"
-
-#: src/features/auth/mfa/index.tsx
-msgid "linked account"
-msgstr "t'inkisqa cuenta"
 
 #: src/features/auth/mfa/index.tsx
 msgid "Linked account"
@@ -1535,6 +1544,8 @@ msgid "Linking your identity"
 msgstr "Identidadniykita t'inkichkan"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "T'inkikuna"
@@ -1645,6 +1656,7 @@ msgid "Members"
 msgstr "Miembrokuna"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menú"
 
@@ -1684,9 +1696,19 @@ msgstr "Killachaw"
 msgid "Month"
 msgstr "Killa"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Aswan ruwaykuna"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Aswan akllanakuna"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Kuyuchiy"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -1704,6 +1726,7 @@ msgstr "{0}-man astachkan"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Suti"
 
@@ -1861,6 +1884,7 @@ msgstr "Mana vistakuna kanchu"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -1922,10 +1946,6 @@ msgctxt "item number"
 msgid "Number"
 msgstr "Yupay"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Activasqa"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "¡Ay! ¡Página mana tarisqachu!"
@@ -1938,7 +1958,6 @@ msgstr "Ruwaykunata kichay"
 msgid "Open menu"
 msgstr "Menúta kichay"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Navegacionta kichay"
@@ -1979,6 +1998,11 @@ msgstr "Utaq autenticador códigota qillqay"
 msgid "Or log in with"
 msgstr "Utaq kaywan yaykuy"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Naranja"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
 msgstr "Huk"
@@ -1997,10 +2021,6 @@ msgstr "Apuq"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Parent"
 msgstr "Tayta"
-
-#: src/features/auth/mfa/index.tsx
-msgid "passkey"
-msgstr "yaykuna llave"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
@@ -2050,6 +2070,11 @@ msgstr "Patrón (regex)"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Runakuna"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Rosa"
 
 #: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
@@ -2147,6 +2172,10 @@ msgid "Projects"
 msgstr "Proyectokuna"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Prompt predeterminadoman kutichisqa"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Prompt waqaychasqa"
 
@@ -2198,6 +2227,11 @@ msgstr "Grabacionpiqa manam uyarina kanchu"
 msgid "Recovery code"
 msgstr "Recuperación código"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Puka"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Yaykunaman pusachkan."
@@ -2246,19 +2280,13 @@ msgstr "Yuyarichiq"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Remove"
 msgstr "Qichuy"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} filtrota qichuy"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -2293,6 +2321,10 @@ msgstr "Itemta qichuy"
 msgid "Remove link"
 msgstr "T'inkita qichuy"
 
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Miembrota qichuy"
+
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 msgid "Rename"
@@ -2313,10 +2345,11 @@ msgstr "Kutipakun"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Kutichiy"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0}-man kutichiy"
@@ -2385,12 +2418,9 @@ msgid "RSS access revoked"
 msgstr "RSS yaykuy qichusqa"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS feed"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL clipboardman copiasqa"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Saturday"
@@ -2409,7 +2439,6 @@ msgstr "Waqaychay"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -2534,6 +2563,7 @@ msgstr "Wakichiykuna"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Rakiy"
 
@@ -2587,6 +2617,11 @@ msgstr "Lluqsichkan..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Huk siqi qillqayllata"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Uqi rumi"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -2679,6 +2714,11 @@ msgstr "Unanchaqa 50 sananchakuna utaq pisilla kanan"
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Tags"
 msgstr "Unanchakuna"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Q'umir anqas"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -2792,13 +2832,6 @@ msgstr "Mayman"
 msgid "Toggle section"
 msgstr "Parteta tikray"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Waqta barrata tikray"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Vista akllanakunata tikray"
@@ -2885,9 +2918,10 @@ msgstr "Hukllachasqa Suyukuna"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -2936,6 +2970,7 @@ msgid "Use a passkey"
 msgstr "Huk yaykuna llaveta llamk'achiy"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
+#: src/features/auth/mfa/index.tsx
 msgid "Use your passkey"
 msgstr "Yaykuna llaveykita llamk'achiy"
 
@@ -2974,6 +3009,10 @@ msgstr "Email direccionta takyachiy"
 msgid "Verify with passkey"
 msgstr "Yaykuna llavewan takyachiy"
 
+#: src/features/auth/mfa/index.tsx
+msgid "Verify with your linked account"
+msgstr "T'inkisqa cuentaykiwan takyachiy"
+
 #: src/routes/restore.tsx
 msgid "Verifying backup"
 msgstr "Respaldota takyachichkan"
@@ -3000,6 +3039,11 @@ msgstr "Itempa detallenkunata qhaway hinaspa hukchay"
 msgid "View controls"
 msgstr "Vista controlkuna"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Kulli"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Kay navegadorpiqa manam kunka grabay atikunchu"
@@ -3010,7 +3054,6 @@ msgid "Watch"
 msgstr "Qatipay"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Qatipasqa"
 
@@ -3026,6 +3069,11 @@ msgstr "<0>{0}</0>-man huk takyachiy códigota apachirqayku. Email direccionniyk
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Wednesday"
 msgstr "Quyllurchaw"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Yuraq"
 
 #: src/features/landing/landing-page.tsx
 msgid "Wikis"

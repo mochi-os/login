@@ -63,6 +63,14 @@ async function signIn(value: string) {
 // What a sign-in began with is offered again the next time, so a returning
 // user need not type their server or handle each time.
 describe('NetworkSignIn', () => {
+  it("points Continue's arrow forward in a right-to-left language too", () => {
+    renderField('mastodon')
+    const arrow = screen
+      .getByRole('button', { name: 'Continue' })
+      .querySelector('svg')
+    expect(arrow?.getAttribute('class')).toContain('rtl:rotate-180')
+  })
+
   it('offers the Mastodon server the last sign-in began with', async () => {
     const first = renderField('mastodon')
     expect(field().value).toBe('')

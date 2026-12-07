@@ -15,9 +15,9 @@ type AuthLayoutProps = {
 export function AuthLayout({ children, compact = false }: AuthLayoutProps) {
   return (
     <div className='container grid h-svh max-w-none items-center justify-center'>
-      {/* Language picker in the top-right so non-English speakers can switch
+      {/* Language picker at the top end so non-English speakers can switch
           before authenticating. Auto-hides when only English is installed. */}
-      <div className='absolute top-4 right-4'>
+      <div className='absolute end-4 top-4'>
         <LanguagePicker />
       </div>
       <div className='mx-auto flex w-full flex-col justify-center space-y-2 py-8 sm:w-[480px] sm:p-8'>

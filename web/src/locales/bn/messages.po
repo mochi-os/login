@@ -43,6 +43,7 @@ msgstr "(আপনি)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[সেট নয়]"
@@ -57,7 +58,7 @@ msgstr "{0, plural, one {#টি ফাইল পরিবর্তিত} other
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# ফলাফল} other {# ফলাফল}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -91,10 +92,6 @@ msgstr "{count, plural, one {#সপ্তা} other {#সপ্তা}}"
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} থেকে {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} নাম"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -285,13 +282,14 @@ msgstr "{name}-কে পড়তে ও পোস্ট করতে অনু
 msgid "Allow {name} to read?"
 msgstr "{name}-কে পড়তে অনুমতি দেবেন?"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "যে কাউকে {entityLabel} খোঁজার অনুমতি দিন"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "অনুসারে সাজানো অনুমতি দিন"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "অ্যাম্বার"
 
 #. placeholder {0}: providerLabel(provider)
 #: src/lib/oauth-errors.ts
@@ -378,10 +376,6 @@ msgstr "উত্তরের ফাইল সংযুক্ত করুন"
 msgid "Authenticated users"
 msgstr "প্রমাণীকৃত ব্যবহারকারী"
 
-#: src/features/auth/mfa/index.tsx
-msgid "authenticator code"
-msgstr "অথেন্টিকেটর কোড"
-
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
 msgid "Authenticator code"
@@ -443,10 +437,18 @@ msgstr "ব্যানার আপডেট হয়েছে"
 msgid "Binary file not shown"
 msgstr "বাইনারি ফাইল দেখানো হয়নি"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "কালো"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}-কে ব্লক করুন"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "সদস্যকে ব্লক করুন"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -463,6 +465,11 @@ msgstr "অবিশ্বস্ত লিঙ্কে নেভিগেশন 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "ব্লক করে"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "নীল"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -608,9 +615,15 @@ msgstr "একটি সময় বেছে নিন"
 msgid "Choose language"
 msgstr "ভাষা বেছে নিন"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "শ্রেণী"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -618,10 +631,6 @@ msgstr "ভাষা বেছে নিন"
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Clear"
 msgstr "পরিষ্কার করুন"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "সব পরিষ্কার করুন"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -638,13 +647,9 @@ msgstr "বন্ধ করুন"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "নেভিগেশন বন্ধ করুন"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "প্যানেল বন্ধ করুন"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -713,6 +718,10 @@ msgid "Compact"
 msgstr "কম্প্যাক্ট"
 
 #: src/features/auth/mfa/index.tsx
+msgid "Complete each step below"
+msgstr "নিচের প্রতিটি ধাপ সম্পূর্ণ করুন"
+
+#: src/features/auth/mfa/index.tsx
 msgid "Complete verification to continue"
 msgstr "চালিয়ে যেতে যাচাইকরণ সম্পূর্ণ করুন"
 
@@ -745,10 +754,6 @@ msgstr "বিষয়বস্তু পাওয়া যায়নি।"
 msgid "Content not modified"
 msgstr "কন্টেন্ট সংশোধিত হয়নি"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "প্রাসঙ্গিক তথ্য এবং বিবরণ।"
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/auth/components/network-sign-in.tsx
 #: src/features/auth/identity-form.tsx
@@ -777,6 +782,7 @@ msgid "Copied"
 msgstr "কপি করা হয়েছে"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ক্লিপবোর্ডে কপি করা হয়েছে"
@@ -849,10 +855,6 @@ msgstr "ওই অ্যাকাউন্ট দিয়ে যাচাই �
 msgid "Create"
 msgstr "তৈরি করুন"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} তৈরি করুন"
-
 #: src/features/landing/landing-page.tsx
 msgid "Create a <0>free account</0> on our public server, run <1>your own server</1>, or explore the <2>source code</2>."
 msgstr "আমাদের পাবলিক সার্ভারে একটি <0>বিনামূল্যের অ্যাকাউন্ট</0> তৈরি করুন, <1>আপনার নিজের সার্ভার</1> চালান, অথবা <2>সোর্স কোড</2> অন্বেষণ করুন।"
@@ -875,14 +877,15 @@ msgstr "{field} তৈরি করা হয়েছে"
 msgid "CRM"
 msgstr "CRM"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "বর্তমান অবস্থান"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "কাস্টম"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "সায়ান"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -990,10 +993,6 @@ msgstr "অধঃক্রম"
 msgid "Description"
 msgstr "বিবরণ"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "বিবরণ প্যানেল"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1052,6 +1051,10 @@ msgstr "ডাউনলোড করুন"
 msgid "Download failed"
 msgstr "ডাউনলোড ব্যর্থ হয়েছে"
 
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "নকল করেছে"
+
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
@@ -1109,10 +1112,6 @@ msgstr "ইমেইল"
 msgid "Email already in use"
 msgstr "ইমেল ইতিমধ্যে ব্যবহৃত হচ্ছে"
 
-#: src/features/auth/mfa/index.tsx
-msgid "email code"
-msgstr "ইমেল কোড"
-
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
@@ -1139,10 +1138,12 @@ msgstr "সাইন ইন করতে \"{userEmail}\"-এর জন্য এ
 msgid "Enter banner text (markdown supported)"
 msgstr "ব্যানার টেক্সট লিখুন (মার্কডাউন সমর্থিত)"
 
+#: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Enter the code from your authenticator app"
 msgstr "আপনার অথেনটিকেটর অ্যাপ থেকে কোডটি লিখুন"
 
+#: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Enter the code from your email"
 msgstr "আপনার ইমেল থেকে পাওয়া কোডটি লিখুন"
@@ -1150,15 +1151,6 @@ msgstr "আপনার ইমেল থেকে পাওয়া কোড�
 #: src/features/consent/consent-page.tsx
 msgid "Enter this code in {name}"
 msgstr "এই কোডটি {name}-এ লিখুন"
-
-#. placeholder {0}: methods[0]
-#: src/features/auth/mfa/index.tsx
-msgid "Enter your {0}"
-msgstr "আপনার {0} লিখুন"
-
-#: src/features/auth/mfa/index.tsx
-msgid "Enter your {initial} and {last}"
-msgstr "আপনার {initial} এবং {last} লিখুন"
 
 #. placeholder {0}: oauthProviders.find((p) => p.key === networkPending)?.label
 #: src/features/landing/landing-page.tsx
@@ -1213,13 +1205,19 @@ msgid "Failed to continue"
 msgstr "চালিয়ে যেতে ব্যর্থ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "কপি করতে ব্যর্থ"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "আইটেম তৈরি করতে ব্যর্থ"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "লিঙ্ক তৈরি করতে ব্যর্থ"
 
@@ -1397,6 +1395,11 @@ msgstr "Git রিপোজিটরি"
 msgid "Go back"
 msgstr "ফিরে যান"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "সবুজ"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "গ্রুপ"
@@ -1409,6 +1412,10 @@ msgstr "গ্রুপ অনুসারে"
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Group: {0}"
 msgstr "গোষ্ঠী: {0}"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "হেক্স কোড"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
 msgid "History"
@@ -1430,6 +1437,8 @@ msgid "Hot"
 msgstr "জনপ্রিয়"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "আইডি"
 
@@ -1514,6 +1523,10 @@ msgstr "বড়"
 msgid "Layout"
 msgstr "লেআউট"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "শুধু অক্ষর, সংখ্যা, হাইফেন ও আন্ডারস্কোর"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "শুধু অক্ষর, সংখ্যা, ফাঁকা জায়গা, হাইফেন এবং স্ল্যাশ"
@@ -1521,10 +1534,6 @@ msgstr "শুধু অক্ষর, সংখ্যা, ফাঁকা জা
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "হালকা"
-
-#: src/features/auth/mfa/index.tsx
-msgid "linked account"
-msgstr "সংযুক্ত অ্যাকাউন্ট"
 
 #: src/features/auth/mfa/index.tsx
 msgid "Linked account"
@@ -1535,6 +1544,8 @@ msgid "Linking your identity"
 msgstr "আপনার পরিচয় সংযুক্ত করা হচ্ছে"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "লিঙ্কসমূহ"
@@ -1645,6 +1656,7 @@ msgid "Members"
 msgstr "সদস্যগণ"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "মেনু"
 
@@ -1684,9 +1696,19 @@ msgstr "সোমবার"
 msgid "Month"
 msgstr "মাস"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "আরও ক্রিয়া"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "আরও বিকল্প"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "এখানে সরান"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -1704,6 +1726,7 @@ msgstr "{0}-এ সরানো হচ্ছে"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "নাম"
 
@@ -1861,6 +1884,7 @@ msgstr "কোনো ভিউ নেই"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -1922,10 +1946,6 @@ msgctxt "item number"
 msgid "Number"
 msgstr "নম্বর"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "চালু"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "ওহ! পৃষ্ঠাটি পাওয়া যায়নি!"
@@ -1938,7 +1958,6 @@ msgstr "অ্যাকশন খুলুন"
 msgid "Open menu"
 msgstr "মেনু খুলুন"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "নেভিগেশন খুলুন"
@@ -1979,6 +1998,11 @@ msgstr "অথবা প্রমাণীকরণ কোড লিখুন"
 msgid "Or log in with"
 msgstr "অথবা এর মাধ্যমে লগইন করুন"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "কমলা"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
 msgstr "অন্যান্য"
@@ -1997,10 +2021,6 @@ msgstr "মালিক"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Parent"
 msgstr "প্যারেন্ট"
-
-#: src/features/auth/mfa/index.tsx
-msgid "passkey"
-msgstr "পাসকি"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
@@ -2050,6 +2070,11 @@ msgstr "প্যাটার্ন (রেজেক্স)"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "ব্যক্তিরা"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "গোলাপি"
 
 #: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
@@ -2147,6 +2172,10 @@ msgid "Projects"
 msgstr "প্রজেক্ট"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "প্রম্পট ডিফল্টে রিসেট করা হয়েছে"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "প্রম্পট সংরক্ষণ করা হয়েছে"
 
@@ -2198,6 +2227,11 @@ msgstr "রেকর্ডিংয়ে কোনো শব্দ নেই"
 msgid "Recovery code"
 msgstr "রিকভারি কোড"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "লাল"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "লগইনে রিডাইরেক্ট করা হচ্ছে।"
@@ -2246,19 +2280,13 @@ msgstr "অনুস্মারক"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Remove"
 msgstr "সরান"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} ফিল্টার সরান"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -2293,6 +2321,10 @@ msgstr "আইটেম সরান"
 msgid "Remove link"
 msgstr "লিঙ্ক সরান"
 
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "সদস্য সরান"
+
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 msgid "Rename"
@@ -2313,10 +2345,11 @@ msgstr "পুনরাবৃত্ত হয়"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "উত্তর দিন"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} কে উত্তর দিন"
@@ -2385,12 +2418,9 @@ msgid "RSS access revoked"
 msgstr "RSS অ্যাক্সেস প্রত্যাহার করা হয়েছে"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS ফিড"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL ক্লিপবোর্ডে কপি করা হয়েছে"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Saturday"
@@ -2409,7 +2439,6 @@ msgstr "সংরক্ষণ করুন"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -2534,6 +2563,7 @@ msgstr "সেটিংস"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "শেয়ার করুন"
 
@@ -2587,6 +2617,11 @@ msgstr "সাইন আউট করা হচ্ছে..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "শুধুমাত্র একক লাইনের টেক্সট"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "স্লেট"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -2679,6 +2714,11 @@ msgstr "ট্যাগ ৫০ অক্ষর বা তার কম হতে
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Tags"
 msgstr "ট্যাগ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "টিল"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -2792,13 +2832,6 @@ msgstr "গন্তব্য"
 msgid "Toggle section"
 msgstr "বিভাগ টগল করুন"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "সাইডবার টগল করুন"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "ভিউ বিকল্প টগল করুন"
@@ -2885,9 +2918,10 @@ msgstr "যুক্তরাষ্ট্র"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -2936,6 +2970,7 @@ msgid "Use a passkey"
 msgstr "একটি পাসকি ব্যবহার করুন"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
+#: src/features/auth/mfa/index.tsx
 msgid "Use your passkey"
 msgstr "আপনার পাসকি ব্যবহার করুন"
 
@@ -2974,6 +3009,10 @@ msgstr "ইমেল ঠিকানা যাচাই করুন"
 msgid "Verify with passkey"
 msgstr "পাসকি দিয়ে যাচাই করুন"
 
+#: src/features/auth/mfa/index.tsx
+msgid "Verify with your linked account"
+msgstr "আপনার সংযুক্ত অ্যাকাউন্ট দিয়ে যাচাই করুন"
+
 #: src/routes/restore.tsx
 msgid "Verifying backup"
 msgstr "ব্যাকআপ যাচাই করা হচ্ছে"
@@ -3000,6 +3039,11 @@ msgstr "আইটেমের বিস্তারিত দেখুন এব
 msgid "View controls"
 msgstr "কন্ট্রোল দেখুন"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "বেগুনি"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "এই ব্রাউজারে ভয়েস রেকর্ডিং সমর্থিত নয়"
@@ -3010,7 +3054,6 @@ msgid "Watch"
 msgstr "দেখুন"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "দেখা হচ্ছে"
 
@@ -3026,6 +3069,11 @@ msgstr "আমরা <0>{0}</0> এ একটি যাচাইকরণ কো
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Wednesday"
 msgstr "বুধবার"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "সাদা"
 
 #: src/features/landing/landing-page.tsx
 msgid "Wikis"

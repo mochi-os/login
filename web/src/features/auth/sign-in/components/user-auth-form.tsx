@@ -540,9 +540,8 @@ export function UserAuthForm({
               </Button>
             )}
 
-            {/* The bundle uploads from this step now that the code is entered
-                here, so the progress bar has to live here too - the one on the
-                email step never renders during a restore. */}
+            {/* The bundle uploads from this step, where the code is entered,
+                so its progress bar lives here. */}
             {restoreBundle && <UploadProgress progress={progress} />}
 
             {(offerPasskey || offerOauth) && (
@@ -631,8 +630,6 @@ export function UserAuthForm({
             </FormItem>
           )}
         />
-
-        <UploadProgress progress={progress} />
 
         <Button
           className='mt-2'

@@ -43,6 +43,7 @@ msgstr "(أنت)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[غير محدد]"
@@ -57,7 +58,7 @@ msgstr "{0, plural, zero {لم يتغير أي ملف} one {تغير ملف وا
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, zero {لا توجد نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -91,10 +92,6 @@ msgstr "{count, plural, one {#أ} other {#أ}}"
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}، {from} إلى {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "اسم {entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -285,13 +282,14 @@ msgstr "هل تسمح لـ {name} بالقراءة والنشر؟"
 msgid "Allow {name} to read?"
 msgstr "هل تسمح لـ {name} بالقراءة؟"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "السماح لأي شخص بالبحث عن {entityLabel}"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "السماح بالترتيب حسب"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "كهرماني"
 
 #. placeholder {0}: providerLabel(provider)
 #: src/lib/oauth-errors.ts
@@ -378,10 +376,6 @@ msgstr "إرفاق ملفات الرد"
 msgid "Authenticated users"
 msgstr "المستخدمون المسجّلون"
 
-#: src/features/auth/mfa/index.tsx
-msgid "authenticator code"
-msgstr "رمز المصادقة"
-
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
 msgid "Authenticator code"
@@ -443,10 +437,18 @@ msgstr "تم تحديث البانر"
 msgid "Binary file not shown"
 msgstr "الملف الثنائي غير معروض"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "أسود"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "حظر {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "حظر العضو"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -463,6 +465,11 @@ msgstr "تم حظر الانتقال إلى رابط غير موثوق"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "يحظر"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "أزرق"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -608,9 +615,15 @@ msgstr "اختر وقتًا"
 msgid "Choose language"
 msgstr "اختر اللغة"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "فئة"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -618,10 +631,6 @@ msgstr "اختر اللغة"
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Clear"
 msgstr "مسح"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "مسح الكل"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -638,13 +647,9 @@ msgstr "إغلاق"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "إغلاق التنقل"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "إغلاق اللوحة"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -713,6 +718,10 @@ msgid "Compact"
 msgstr "مضغوط"
 
 #: src/features/auth/mfa/index.tsx
+msgid "Complete each step below"
+msgstr "أكمل كل خطوة أدناه"
+
+#: src/features/auth/mfa/index.tsx
 msgid "Complete verification to continue"
 msgstr "أكمل التحقق للمتابعة"
 
@@ -745,10 +754,6 @@ msgstr "لم يتم العثور على المحتوى."
 msgid "Content not modified"
 msgstr "لم يتم تعديل المحتوى"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "معلومات وتفاصيل سياقية."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/auth/components/network-sign-in.tsx
 #: src/features/auth/identity-form.tsx
@@ -777,6 +782,7 @@ msgid "Copied"
 msgstr "تم النسخ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "تم النسخ إلى الحافظة"
@@ -849,10 +855,6 @@ msgstr "تعذّر التحقق باستخدام هذا الحساب. يرجى �
 msgid "Create"
 msgstr "إنشاء"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "إنشاء {entityLabel}"
-
 #: src/features/landing/landing-page.tsx
 msgid "Create a <0>free account</0> on our public server, run <1>your own server</1>, or explore the <2>source code</2>."
 msgstr "أنشئ <0>حسابًا مجانيًا</0> على خادمنا العام، أو شغّل <1>خادمك الخاص</1>، أو استكشف <2>الشفرة المصدرية</2>."
@@ -875,14 +877,15 @@ msgstr "تم إنشاء {field}"
 msgid "CRM"
 msgstr "CRM"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "الموقع الحالي"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "مخصص"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "سماوي"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -990,10 +993,6 @@ msgstr "تنازلي"
 msgid "Description"
 msgstr "الوصف"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "لوحة التفاصيل"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1052,6 +1051,10 @@ msgstr "تنزيل"
 msgid "Download failed"
 msgstr "فشل التنزيل"
 
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "مكرر بواسطة"
+
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
@@ -1109,10 +1112,6 @@ msgstr "بريد إلكتروني"
 msgid "Email already in use"
 msgstr "البريد الإلكتروني مستخدم بالفعل"
 
-#: src/features/auth/mfa/index.tsx
-msgid "email code"
-msgstr "رمز البريد الإلكتروني"
-
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
@@ -1139,10 +1138,12 @@ msgstr "أدخل رمز استرداد لـ \"{userEmail}\" لتسجيل الد�
 msgid "Enter banner text (markdown supported)"
 msgstr "أدخل نص الشعار (Markdown مدعوم)"
 
+#: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Enter the code from your authenticator app"
 msgstr "أدخل الرمز من تطبيق المصادقة"
 
+#: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Enter the code from your email"
 msgstr "أدخل الرمز من بريدك الإلكتروني"
@@ -1150,15 +1151,6 @@ msgstr "أدخل الرمز من بريدك الإلكتروني"
 #: src/features/consent/consent-page.tsx
 msgid "Enter this code in {name}"
 msgstr "أدخل هذا الرمز في {name}"
-
-#. placeholder {0}: methods[0]
-#: src/features/auth/mfa/index.tsx
-msgid "Enter your {0}"
-msgstr "أدخل {0}"
-
-#: src/features/auth/mfa/index.tsx
-msgid "Enter your {initial} and {last}"
-msgstr "أدخل {initial} و {last}"
 
 #. placeholder {0}: oauthProviders.find((p) => p.key === networkPending)?.label
 #: src/features/landing/landing-page.tsx
@@ -1213,13 +1205,19 @@ msgid "Failed to continue"
 msgstr "فشل المتابعة"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "فشل النسخ"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "فشل إنشاء العنصر"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "فشل إنشاء الرابط"
 
@@ -1397,6 +1395,11 @@ msgstr "مستودعات Git"
 msgid "Go back"
 msgstr "رجوع"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "أخضر"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "مجموعة"
@@ -1409,6 +1412,10 @@ msgstr "تجميع حسب"
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Group: {0}"
 msgstr "المجموعة: {0}"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "الرمز الست عشري"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
 msgid "History"
@@ -1430,6 +1437,8 @@ msgid "Hot"
 msgstr "رائج"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "المعرّف"
 
@@ -1514,6 +1523,10 @@ msgstr "كبير"
 msgid "Layout"
 msgstr "التخطيط"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "الأحرف والأرقام والشرطات والشرطات السفلية فقط"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "الحروف والأرقام والمسافات والشرطات والشرطات المائلة فقط"
@@ -1521,10 +1534,6 @@ msgstr "الحروف والأرقام والمسافات والشرطات وال
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "فاتح"
-
-#: src/features/auth/mfa/index.tsx
-msgid "linked account"
-msgstr "الحساب المرتبط"
 
 #: src/features/auth/mfa/index.tsx
 msgid "Linked account"
@@ -1535,6 +1544,8 @@ msgid "Linking your identity"
 msgstr "جارٍ ربط هويتك"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "الروابط"
@@ -1645,6 +1656,7 @@ msgid "Members"
 msgstr "الأعضاء"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "القائمة"
 
@@ -1684,9 +1696,19 @@ msgstr "الاثنين"
 msgid "Month"
 msgstr "شهر"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "المزيد من الإجراءات"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "خيارات أخرى"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "نقل إلى"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -1704,6 +1726,7 @@ msgstr "جارٍ النقل إلى {0}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "الاسم"
 
@@ -1861,6 +1884,7 @@ msgstr "لا توجد عروض"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -1922,10 +1946,6 @@ msgctxt "item number"
 msgid "Number"
 msgstr "الرقم"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "مفعّل"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "عذراً! الصفحة غير موجودة!"
@@ -1938,7 +1958,6 @@ msgstr "فتح الإجراءات"
 msgid "Open menu"
 msgstr "فتح القائمة"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "فتح التنقل"
@@ -1979,6 +1998,11 @@ msgstr "أو أدخل رمز المصادقة"
 msgid "Or log in with"
 msgstr "أو سجل الدخول بـ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "برتقالي"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
 msgstr "أخرى"
@@ -1997,10 +2021,6 @@ msgstr "المالك"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Parent"
 msgstr "الأصل"
-
-#: src/features/auth/mfa/index.tsx
-msgid "passkey"
-msgstr "مفتاح المرور"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
@@ -2050,6 +2070,11 @@ msgstr "النمط (تعبير منتظم)"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "الأشخاص"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "وردي"
 
 #: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
@@ -2147,6 +2172,10 @@ msgid "Projects"
 msgstr "المشاريع"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "تمت إعادة تعيين الموجه إلى الافتراضي"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "تم حفظ الموجه"
 
@@ -2198,6 +2227,11 @@ msgstr "التسجيل لا يحتوي على صوت"
 msgid "Recovery code"
 msgstr "رمز الاسترداد"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "أحمر"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "جاري إعادة التوجيه إلى تسجيل الدخول."
@@ -2246,19 +2280,13 @@ msgstr "التذكير"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Remove"
 msgstr "إزالة"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "إزالة فلتر {0}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -2293,6 +2321,10 @@ msgstr "إزالة العنصر"
 msgid "Remove link"
 msgstr "إزالة الرابط"
 
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "إزالة العضو"
+
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 msgid "Rename"
@@ -2313,10 +2345,11 @@ msgstr "يتكرر"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "رد"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "الرد على {0}"
@@ -2385,12 +2418,9 @@ msgid "RSS access revoked"
 msgstr "تم إبطال وصول RSS"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "موجز RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "تم نسخ URL RSS إلى الحافظة"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Saturday"
@@ -2409,7 +2439,6 @@ msgstr "حفظ"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -2534,6 +2563,7 @@ msgstr "الإعدادات"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "مشاركة"
 
@@ -2587,6 +2617,11 @@ msgstr "جاري تسجيل الخروج..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "سطر واحد من النص فقط"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "رمادي أردوازي"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -2679,6 +2714,11 @@ msgstr "يجب ألا يزيد الوسم عن 50 حرفًا"
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Tags"
 msgstr "الوسوم"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "أزرق مخضر"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -2792,13 +2832,6 @@ msgstr "إلى"
 msgid "Toggle section"
 msgstr "تبديل القسم"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "تبديل الشريط الجانبي"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "تبديل خيارات العرض"
@@ -2885,9 +2918,10 @@ msgstr "الولايات المتحدة"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -2936,6 +2970,7 @@ msgid "Use a passkey"
 msgstr "استخدام مفتاح مرور"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
+#: src/features/auth/mfa/index.tsx
 msgid "Use your passkey"
 msgstr "استخدم مفتاح المرور الخاص بك"
 
@@ -2974,6 +3009,10 @@ msgstr "التحقق من عنوان البريد الإلكتروني"
 msgid "Verify with passkey"
 msgstr "التحقق بمفتاح المرور"
 
+#: src/features/auth/mfa/index.tsx
+msgid "Verify with your linked account"
+msgstr "تحقق باستخدام حسابك المرتبط"
+
 #: src/routes/restore.tsx
 msgid "Verifying backup"
 msgstr "جارٍ التحقق من صحة النسخة الاحتياطية"
@@ -3000,6 +3039,11 @@ msgstr "عرض وتعديل تفاصيل العنصر"
 msgid "View controls"
 msgstr "عناصر تحكم العرض"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "بنفسجي"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "التسجيل الصوتي غير مدعوم في هذا المتصفح"
@@ -3010,7 +3054,6 @@ msgid "Watch"
 msgstr "متابعة"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "مراقَب"
 
@@ -3026,6 +3069,11 @@ msgstr "أرسلنا رمز تحقق إلى <0>{0}</0>. أدخل الرمز أد
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Wednesday"
 msgstr "الأربعاء"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "أبيض"
 
 #: src/features/landing/landing-page.tsx
 msgid "Wikis"
