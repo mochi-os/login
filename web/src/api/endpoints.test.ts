@@ -15,11 +15,13 @@ describe('endpoints.auth.oauth.begin', () => {
     }
   )
 
-  it.each(['../delete', 'a/b', '.', '..', ''])('refuses %j', (provider) => {
+  it.each(['.', '..', ''])('refuses %j', (provider) => {
     expect(() => begin(provider)).toThrow(/path: refused/)
   })
 
-  it('keeps a query inside its segment', () => {
+  it('keeps a query, a slash or a climb inside its segment', () => {
     expect(begin('x?y=1')).toBe('/_/auth/oauth/x%3Fy%3D1/begin')
+    expect(begin('a/b')).toBe('/_/auth/oauth/a%2Fb/begin')
+    expect(begin('../delete')).toBe('/_/auth/oauth/..%2Fdelete/begin')
   })
 })
