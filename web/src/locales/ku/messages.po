@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Kehrebayî"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Hesabek bi wê e-nameyê jixwe heye. Pêşî têkeve, paşê {0} ji mîhengên xwe yên Auth ve girêbide."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Hesabek bi wê e-nameyê jixwe heye. Pêşî têkeve, paşê hesabê ku te bikar anî ji mîhengên xwe yên Auth ve girêbide."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Mercên bikaranînê"
 msgid "Text"
 msgstr "Nivîs"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Hesabê {0} jixwe bi bikarhênerekî din ve girêdayî ye"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Ew hesab jixwe bi bikarhênerekî din ve girêdayî ye"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera jixwe tê bikaranîn"
 msgid "The camera request was not answered"
 msgstr "Daxwaza kamerayê nehat bersivandin"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "E-nameya wî hesabî nehatiye verifîkirin"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Ew e-nameya ku tu li jor dinivîsî dibe navê hesabê nû li ser vî rajekarî. Nasnameya paşekatê divê berê li vir çalak nebe — li rajekarek din vegerîne, an jî pêşî hesabê heyî jê bibe."
@@ -2779,10 +2791,6 @@ msgstr "Daxwaza passkey nehat bersivandin"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Pêvajoya ku we nivîsand bi piştgirîyê re nek e."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "pêşkêşvan"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Destûra te ya gihîştina vê beşê tune ye."
 msgid "You have no {network} account here."
 msgstr "Li vir hesabekî te yê {network} tune ye."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "E-nameya te ya {0} nehatiye verifîkirin"

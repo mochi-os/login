@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "अंबर"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "त्या ईमेलसह एक खाते आधीच अस्तित्वात आहे. प्रथम साइन इन करा, नंतर तुमच्या ऑथ सेटिंग्जमधून {0} लिंक करा."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "त्या ईमेलसह एक खाते आधीच अस्तित्वात आहे. प्रथम साइन इन करा, नंतर तुमच्या ऑथ सेटिंग्जमधून तुम्ही वापरलेले खाते लिंक करा."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "अटी आणि शर्ती"
 msgid "Text"
 msgstr "मजकूर"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "ते {0} खाते आधीच दुसऱ्या वापरकर्त्याशी लिंक केलेले आहे"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "ते खाते आधीच दुसऱ्या वापरकर्त्याशी लिंक केले आहे"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "कॅमेरा आधीच वापरात आहे"
 msgid "The camera request was not answered"
 msgstr "कॅमेरा विनंतीला उत्तर मिळाले नाही"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "त्या खात्याचा ईमेल पडताळला नाही"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "वर तुम्ही प्रविष्ट करता तो ईमेल या सर्व्हरवर नवीन खात्याचे नाव बनतो. बॅकअपची ओळख येथे आधीच सक्रिय नसावी — दुसऱ्या सर्व्हरवर पुनर्संचयित करा, किंवा विद्यमान खाते प्रथम हटवा."
@@ -2779,10 +2791,6 @@ msgstr "पासकी विनंतीला उत्तर मिळाल
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "आपण प्रविष्ट केलेला पासफ्रेज बॅकअपशी जुळत नाही."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "प्रदाता"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "तुम्हाला या विभागात प्रवेश
 msgid "You have no {network} account here."
 msgstr "तुमचे येथे {network} खाते नाही."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "तुमचा {0} ईमेल पडताळला नाही"

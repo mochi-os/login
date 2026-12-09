@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "ענבר"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "כבר קיים חשבון עם כתובת המייל הזו. התחבר תחילה, ולאחר מכן קשר את {0} מהגדרות האימות שלך."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "כבר קיים חשבון עם כתובת המייל הזו. התחבר תחילה, ולאחר מכן קשר את החשבון שבו השתמשת מהגדרות האימות שלך."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "תנאים והגבלות"
 msgid "Text"
 msgstr "טקסט"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "חשבון {0} זה כבר מקושר למשתמש אחר"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "החשבון הזה כבר מקושר למשתמש אחר"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "המצלמה כבר בשימוש"
 msgid "The camera request was not answered"
 msgstr "בקשת המצלמה לא נענתה"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "האימייל של החשבון הזה לא אומת"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "האימייל שתזין למעלה הופך לשם החשבון החדש בשרת זה. הזהות של הגיבוי אסור שתהיה כבר פעילה כאן — שחזר לשרת אחר, או מחק תחילה את החשבון הקיים."
@@ -2779,10 +2791,6 @@ msgstr "בקשת מפתח הגישה לא נענתה"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "ביטוי הסיסמה שהזנת אינו תואם את הגיבוי."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "הספק"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "אין לך גישה לאזור זה."
 msgid "You have no {network} account here."
 msgstr "אין לך חשבון {network} כאן."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "האימייל שלך ב-{0} לא אומת"

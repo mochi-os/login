@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Ambre"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Ja existeix un compte amb aquest correu. Inicia sessió primer i, després, vincula {0} des de la configuració d'autenticació."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Ja existeix un compte amb aquest correu. Inicia sessió primer i, després, vincula el compte que has fet servir des de la configuració d'autenticació."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Termes i condicions"
 msgid "Text"
 msgstr "Text"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Aquest compte de {0} ja està vinculat a un altre usuari"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Aquest compte ja està vinculat a un altre usuari"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "La càmera ja està en ús"
 msgid "The camera request was not answered"
 msgstr "La sol·licitud de càmera no s'ha respost"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "El correu d'aquest compte no està verificat"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "El correu que introduïu a dalt esdevé el nom del compte nou en aquest servidor. La identitat de la còpia de seguretat no ha d'estar ja activa aquí — restaureu en un altre servidor, o suprimiu primer el compte existent."
@@ -2779,10 +2791,6 @@ msgstr "La sol·licitud de clau d'accés no s'ha respost"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "La contrasenya mestra que heu introduït no coincideix amb la còpia de seguretat."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "el proveïdor"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "No teniu accés a aquesta secció."
 msgid "You have no {network} account here."
 msgstr "No tens cap compte de {network} aquí."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "El teu correu de {0} no està verificat"

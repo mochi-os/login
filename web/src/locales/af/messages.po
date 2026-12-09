@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Amber"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "'n Rekening met daardie e-pos bestaan reeds. Meld eers aan, koppel dan {0} vanuit jou stawingsinstellings."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "'n Rekening met daardie e-pos bestaan reeds. Meld eers aan, koppel dan die rekening wat jy gebruik het vanuit jou stawingsinstellings."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Bepalings en voorwaardes"
 msgid "Text"
 msgstr "Teks"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Daardie {0}-rekening is reeds aan 'n ander gebruiker gekoppel"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Daardie rekening is reeds gekoppel aan 'n ander gebruiker"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Die kamera is reeds in gebruik"
 msgid "The camera request was not answered"
 msgstr "Die kameraversoek is nie beantwoord nie"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Die e-pos op daardie rekening is nie geverifieer nie"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Die e-pos wat jy hierbo invoer, word die nuwe rekening se naam op hierdie bediener. Die rugsteun se identiteit mag nie reeds hier aktief wees nie — herstel na 'n ander bediener, of skrap eers die bestaande rekening."
@@ -2779,10 +2791,6 @@ msgstr "Die toegangsleutelversoek is nie beantwoord nie"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Die wagfrase wat jy ingevoer het, stem nie ooreen met die rugsteun nie."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "die verskaffer"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Jy het nie toegang tot hierdie afdeling nie."
 msgid "You have no {network} account here."
 msgstr "Jy het nie 'n {network}-rekening hier nie."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Jou {0}-e-pos is nie geverifieer nie"

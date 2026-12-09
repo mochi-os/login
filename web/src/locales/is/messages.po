@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Rafgulur"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Það er þegar reikningur með þessu netfangi. Skráðu þig fyrst inn og tengdu síðan {0} úr auðkenningarstillingunum þínum."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Það er þegar reikningur með þessu netfangi. Skráðu þig fyrst inn og tengdu síðan reikninginn sem þú notaðir úr auðkenningarstillingunum þínum."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Skilmálar og skilyrði"
 msgid "Text"
 msgstr "Texti"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Sá {0}-reikningur er þegar tengdur öðrum notanda"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Sá reikningur er nú þegar tengdur öðrum notanda"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Myndavélin er þegar í notkun"
 msgid "The camera request was not answered"
 msgstr "Myndavélarbeiðninni var ekki svarað"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Netfang þess reiknings er ekki staðfest"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Tölvupósturinn sem þú slærð inn að ofan verður nafn nýja reikningsins á þessum þjóni. Auðkenni afritsins má ekki þegar vera virkt hér — endurheimtu á annan þjón, eða eyddu fyrst núverandi reikningi."
@@ -2779,10 +2791,6 @@ msgstr "Aðgangslykilsbeiðninni var ekki svarað"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Lykilsetningin sem þú slóst inn stemmir ekki við öryggisafritið."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "þjónustuveitandinn"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Þú hefur ekki aðgang að þessum hluta."
 msgid "You have no {network} account here."
 msgstr "Þú ert ekki með {network}-reikning hér."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "{0}-tölvupósturinn þinn er ekki staðfestur"

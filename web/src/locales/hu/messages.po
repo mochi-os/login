@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Borostyán"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Már létezik fiók ezzel az e-mail-címmel. Először jelentkezzen be, majd csatolja {0}-t az auth beállításokban."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Már létezik fiók ezzel az e-mail-címmel. Először jelentkezzen be, majd csatolja a használt fiókot az auth beállításokban."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Általános szerződési feltételek"
 msgid "Text"
 msgstr "Szöveg"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Ez a(z) {0} fiók már egy másik felhasználóhoz van csatolva"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Ez a fiók már egy másik felhasználóhoz van társítva"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "A kamera már használatban van"
 msgid "The camera request was not answered"
 msgstr "A kamerakérésre nem érkezett válasz"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "A fiók e-mail-címe nincs ellenőrizve"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "A fent megadott e-mail lesz az új fiók neve ezen a kiszolgálón. A biztonsági mentés identitása itt nem lehet már aktív — állítsa vissza egy másik kiszolgálóra, vagy először törölje a meglévő fiókot."
@@ -2779,10 +2791,6 @@ msgstr "A hozzáférési kulcsra vonatkozó kérésre nem érkezett válasz"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "A megadott jelmondat nem egyezik a biztonsági mentéssel."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "a szolgáltató"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Nincs hozzáférése ehhez a részhez."
 msgid "You have no {network} account here."
 msgstr "Itt nincs {network}-fiókja."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "A {0}-e-mail nincs ellenőrizve"

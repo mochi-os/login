@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Каҳрабоӣ"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Ҳисоб бо ин почтаи электронӣ аллакай вуҷуд дорад. Аввал ворид шавед, баъд {0}-ро аз танзимоти аутентификатсия пайваст кунед."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Ҳисоб бо ин почтаи электронӣ аллакай вуҷуд дорад. Аввал ворид шавед, баъд ҳисоберо, ки истифода бурдед, аз танзимоти аутентификатсия пайваст кунед."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Шартҳо ва шартномаҳо"
 msgid "Text"
 msgstr "Матн"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Он ҳисоби {0} аллакай ба корбари дигар пайваст карда шудааст"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Он ҳисоб аллакай ба корбари дигар пайваст карда шудааст"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Камера аллакай истифода мешавад"
 msgid "The camera request was not answered"
 msgstr "Ба дархости камера ҷавоб дода нашуд"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Почтаи электронии он ҳисоб тасдиқ нашудааст"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Почтаи электроние, ки шумо дар боло ворид мекунед, ба номи ҳисоби нав дар ин сервер табдил меёбад. Шахсияти нусхаи эҳтиётӣ набояд аллакай дар ин ҷо фаъол бошад — ба сервери дигар барқарор кунед ё аввал ҳисоби мавҷударо нест кунед."
@@ -2779,10 +2791,6 @@ msgstr "Ба дархости калиди дастрасӣ ҷавоб дода 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Ибораи рамзие, ки ворид кардед, бо захира мувофиқат намекунад."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "провайдер"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Шумо ба ин бахш дастрасӣ надоред."
 msgid "You have no {network} account here."
 msgstr "Шумо дар ин ҷо ҳисоби {network} надоред."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Почтаи электронии {0}-и шумо тасдиқ нашудааст"

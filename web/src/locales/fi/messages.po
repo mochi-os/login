@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Meripihka"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Tällä sähköpostilla on jo tili. Kirjaudu ensin sisään, ja yhdistä sitten {0} tunnistautumisasetuksissa."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Tällä sähköpostilla on jo tili. Kirjaudu ensin sisään, ja yhdistä sitten käyttämäsi tili tunnistautumisasetuksissa."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Käyttöehdot"
 msgid "Text"
 msgstr "Teksti"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Kyseinen {0}-tili on jo linkitetty toiseen käyttäjään"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Tili on jo liitetty toiseen käyttäjään"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera on jo käytössä"
 msgid "The camera request was not answered"
 msgstr "Kamerapyyntöön ei vastattu"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Sen tilin sähköpostia ei ole vahvistettu"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Yllä antamasi sähköposti tulee uuden tilin nimeksi tällä palvelimella. Varmuuskopion henkilöllisyys ei saa olla jo aktiivinen täällä — palauta toiselle palvelimelle tai poista olemassa oleva tili ensin."
@@ -2779,10 +2791,6 @@ msgstr "Avainkoodipyyntöön ei vastattu"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Syöttämäsi tunnuslause ei vastaa varmuuskopiota."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "tarjoaja"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Sinulla ei ole pääsyä tähän osioon."
 msgid "You have no {network} account here."
 msgstr "Sinulla ei ole täällä {network}-tiliä."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "{0}-sähköpostiasi ei ole vahvistettu"

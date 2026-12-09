@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Ambarii"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Akkaawuntiin imeelii kana waliin duraan jira. Duraan seenii, ergasii qindaa'ina seensaa keessaa {0} hidhi."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Akkaawuntiin imeelii kana waliin duraan jira. Duraan seenii, ergasii qindaa'ina seensaa keessaa akkaawuntii itti fayyadamte hidhi."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Haalota fi tarsiimoolee"
 msgid "Text"
 msgstr "Barreeffama"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Akkaawuntiin {0} sun fayyadamaa biraatti hidhameera"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Akkaawuntiin sun fayyadamaa biraatti hidhameera"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kaameraan duraanuu fayyadamaa jira"
 msgid "The camera request was not answered"
 msgstr "Gaaffiin kaameraa deebii hin arganne"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Iimeeliin akkaawuntii sanaa hin mirkanaa'amne"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Iimeeyiliin ol galchitu maqaa herrega haaraa server kana irratti ta'a. Eenyummaan kuusaa asitti duraan socho'aa ta'uu hin qabu — gara server biraatti deebisi, yookaan herrega jiru jalqaba haqi."
@@ -2779,10 +2791,6 @@ msgstr "Gaaffiin passkey deebii hin arganne"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Jecha darbii galchite kuusaa waliin wal hin simne."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "kennaa"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Kutaa kanaaf dhaqqabummaa hin qabdu."
 msgid "You have no {network} account here."
 msgstr "Asitti akkaawuntii {network} hin qabdu."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Iimeeliin {0} keessan hin mirkanaa'amne"

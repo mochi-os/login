@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Янтарный"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Аккаунт с таким email уже существует. Сначала войдите, затем привяжите {0} из настроек авторизации."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Аккаунт с таким email уже существует. Сначала войдите, затем привяжите использованный аккаунт из настроек авторизации."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Условия использования"
 msgid "Text"
 msgstr "Текст"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Этот аккаунт {0} уже привязан к другому пользователю"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Этот аккаунт уже привязан к другому пользователю"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Камера уже используется"
 msgid "The camera request was not answered"
 msgstr "Запрос камеры остался без ответа"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Email этого аккаунта не подтверждён"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Электронная почта, указанная выше, становится именем новой учётной записи на этом сервере. Личность из резервной копии не должна быть уже активна здесь — восстановите на другой сервер или сначала удалите существующую учётную запись."
@@ -2779,10 +2791,6 @@ msgstr "Запрос ключа доступа остался без ответ�
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Введённая кодовая фраза не совпадает с резервной копией."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "провайдер"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "У вас нет доступа к этому разделу."
 msgid "You have no {network} account here."
 msgstr "У вас здесь нет аккаунта {network}."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Ваш email {0} не подтверждён"

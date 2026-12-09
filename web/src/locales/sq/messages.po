@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Qelibar"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Një llogari me atë email ekziston tashmë. Hyr së pari, pastaj lidh {0} nga cilësimet e tua të autentikimit."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Një llogari me atë email ekziston tashmë. Hyr së pari, pastaj lidh llogarinë që përdore nga cilësimet e tua të autentikimit."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Kushtet dhe rregullat"
 msgid "Text"
 msgstr "Teksti"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Ajo llogari {0} është lidhur tashmë me një përdorues tjetër"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Ajo llogari është lidhur tashmë me një përdorues tjetër"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera është tashmë në përdorim"
 msgid "The camera request was not answered"
 msgstr "Kërkesa për kamerë nuk mori përgjigje"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Email-i i asaj llogarie nuk është i verifikuar"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Email-i që vendosni më sipër bëhet emri i llogarisë së re në këtë server. Identiteti i rezervimit nuk duhet të jetë tashmë aktiv këtu — rivendoseni në një server tjetër, ose fshini fillimisht llogarinë ekzistuese."
@@ -2779,10 +2791,6 @@ msgstr "Kërkesa për kyç nuk mori përgjigje"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Fjalëkalimi që keni shkruar nuk përputhet me kopjen rezervë."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "ofruesi"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Nuk keni qasje në këtë seksion."
 msgid "You have no {network} account here."
 msgstr "Nuk keni llogari {network} këtu."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Email-i yt {0} nuk është i verifikuar"

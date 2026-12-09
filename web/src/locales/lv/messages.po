@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Dzintara"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Konts ar šo e-pasta adresi jau eksistē. Vispirms pierakstieties un saistiet {0} no autentifikācijas iestatījumiem."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Konts ar šo e-pasta adresi jau eksistē. Vispirms pierakstieties un saistiet izmantoto kontu no autentifikācijas iestatījumiem."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Lietošanas nosacījumi"
 msgid "Text"
 msgstr "Teksts"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Šis {0} konts jau ir saistīts ar citu lietotāju"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Šis konts jau ir saistīts ar citu lietotāju"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera jau tiek izmantota"
 msgid "The camera request was not answered"
 msgstr "Uz kameras pieprasījumu netika atbildēts"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Šī konta e-pasts nav verificēts"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "E-pasts, ko ievadāt augšā, kļūst par jaunā konta nosaukumu šajā serverī. Dublējumkopijas identitāte šeit nedrīkst būt jau aktīva — atjaunojiet citā serverī vai vispirms izdzēsiet esošo kontu."
@@ -2779,10 +2791,6 @@ msgstr "Uz piekļuves atslēgas pieprasījumu netika atbildēts"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Ievadītā ieejas frāze nesakrīt ar dublējumu."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "pakalpojuma sniedzējs"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Jums nav piekļuves šai sadaļai."
 msgid "You have no {network} account here."
 msgstr "Jums šeit nav {network} konta."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Jūsu {0} e-pasts nav verificēts"

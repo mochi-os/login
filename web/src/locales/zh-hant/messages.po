@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "琥珀色"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "該電子郵件已存在帳號。請先登入，然後從驗證設定中連結 {0}。"
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "該電子郵件已存在帳號。請先登入，然後從驗證設定中連結您所使用的帳號。"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "條款與細則"
 msgid "Text"
 msgstr "文字"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "該 {0} 帳號已連結到其他使用者"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "該帳戶已連結至其他使用者"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "相機已在使用中"
 msgid "The camera request was not answered"
 msgstr "相機要求未獲回應"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "該帳號的電子郵件未經驗證"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "您在上方輸入的電子郵件將成為此伺服器上新帳戶的名稱。備份的身分不得已在此處處於活動狀態——請還原到其他伺服器，或先刪除現有帳戶。"
@@ -2779,10 +2791,6 @@ msgstr "通行密鑰要求未獲回應"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "您輸入的密語與備份不相符。"
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "提供者"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "您沒有存取此區段的權限。"
 msgid "You have no {network} account here."
 msgstr "您在此處沒有 {network} 帳戶。"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "您的 {0} 電郵未經驗證"

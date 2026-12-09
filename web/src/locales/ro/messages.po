@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Chihlimbar"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Există deja un cont cu acel email. Autentifică-te mai întâi, apoi conectează {0} din setările de autentificare."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Există deja un cont cu acel email. Autentifică-te mai întâi, apoi conectează contul pe care l-ai folosit din setările de autentificare."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Termeni și condiții"
 msgid "Text"
 msgstr "Text"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Acel cont {0} este deja conectat la alt utilizator"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Acel cont este deja conectat la alt utilizator"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Camera este deja utilizată"
 msgid "The camera request was not answered"
 msgstr "Solicitarea camerei nu a primit răspuns"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Email-ul acelui cont nu este verificat"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "E-mailul introdus mai sus devine numele noului cont pe acest server. Identitatea copiei de rezervă nu trebuie să fie deja activă aici — restaurați pe un alt server sau ștergeți mai întâi contul existent."
@@ -2779,10 +2791,6 @@ msgstr "Solicitarea cheii de acces nu a primit răspuns"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Fraza de acces introdusă nu se potrivește cu copia de rezervă."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "furnizorul"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Nu aveți acces la această secțiune."
 msgid "You have no {network} account here."
 msgstr "Nu aveți niciun cont {network} aici."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Email-ul tău {0} nu este verificat"

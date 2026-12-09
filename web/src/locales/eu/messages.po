@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Anbarra"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Helbide elektroniko horrekin kontu bat dago jada. Hasi saioa lehenik, eta gero estekatu {0} zure autentifikazio ezarpenetatik."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Helbide elektroniko horrekin kontu bat dago jada. Hasi saioa lehenik, eta gero estekatu erabili duzun kontua zure autentifikazio ezarpenetatik."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Baldintzak"
 msgid "Text"
 msgstr "Testua"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "{0} kontu hori beste erabiltzaile bati lotuta dago jada"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Kontu hori beste erabiltzaile bati lotuta dago jada"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera dagoeneko erabiltzen ari da"
 msgid "The camera request was not answered"
 msgstr "Kamera eskaerak ez du erantzunik jaso"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Kontu horren helbide elektronikoa ez dago egiaztatuta"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Goian sartzen duzun helbide elektronikoa kontu berriaren izena bihurtzen da zerbitzari honetan. Babeskopiaren identitatea ezin da hemen jada aktibo egon — leheneratu beste zerbitzari batean, edo ezabatu lehenik lehendik dagoen kontua."
@@ -2779,10 +2791,6 @@ msgstr "Sarbide-gakoaren eskaerak ez du erantzunik jaso"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Sartu duzun pasahitz-esaldia ez dator bat babeskopiararekin."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "hornitzailea"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Ez duzu atal honetarako sarbiderik."
 msgid "You have no {network} account here."
 msgstr "Ez duzu {network} konturik hemen."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Zure {0} helbide elektronikoa ez dago egiaztatuta"

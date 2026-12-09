@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "琥珀色"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "该邮箱已存在账号。请先登录，然后从认证设置中关联 {0}。"
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "该邮箱已存在账号。请先登录，然后从认证设置中关联您所使用的账号。"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "服务条款"
 msgid "Text"
 msgstr "文本"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "该 {0} 账号已关联到其他用户"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "该账户已关联到其他用户"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "相机已在使用中"
 msgid "The camera request was not answered"
 msgstr "相机请求未获回应"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "该账号的邮箱未经验证"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "您在上方输入的电子邮件将成为此服务器上新账户的名称。备份的身份不得已在此处处于活动状态——请还原到其他服务器，或先删除现有账户。"
@@ -2779,10 +2791,6 @@ msgstr "通行密钥请求未获回应"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "您输入的密码短语与备份不匹配。"
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "提供商"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "您无权访问此部分。"
 msgid "You have no {network} account here."
 msgstr "您在此处没有 {network} 账户。"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "您的 {0} 邮箱未经验证"

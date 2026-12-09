@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Qahrabo"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Bu email bilan hisob allaqachon mavjud. Avval kiring, soʻngra autentifikatsiya sozlamalaridan {0} ni bogʻlang."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Bu email bilan hisob allaqachon mavjud. Avval kiring, soʻngra autentifikatsiya sozlamalaridan foydalangan hisobingizni bogʻlang."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Shartlar va qoidalar"
 msgid "Text"
 msgstr "Matn"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Bu {0} hisobi allaqachon boshqa foydalanuvchiga bogʻlangan"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Bu hisob allaqachon boshqa foydalanuvchiga bogʻlangan"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera allaqachon ishlatilmoqda"
 msgid "The camera request was not answered"
 msgstr "Kamera so‘roviga javob berilmadi"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Oʻsha hisobning emaili tasdiqlanmagan"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Yuqorida kiritgan e-pochtangiz ushbu serverda yangi hisob nomiga aylanadi. Zaxira nusxaning identifikatori bu yerda allaqachon faol bo'lmasligi kerak — boshqa serverga tiklang yoki avval mavjud hisobni o'chiring."
@@ -2779,10 +2791,6 @@ msgstr "Kirish kaliti soʻroviga javob berilmadi"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Kiritilgan parol iborasi zaxira nusxaga mos kelmaydi."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "provayder"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Bu boʻlimga kirish huquqingiz yoʻq."
 msgid "You have no {network} account here."
 msgstr "Bu yerda {network} hisobingiz yoʻq."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Sizning {0} email tasdiqlanmagan"

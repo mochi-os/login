@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Ambar"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Akwai asusu da wannan imel. Da farko shiga, sai a haɗa {0} daga saitunan auth ɗin ka."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Akwai asusu da wannan imel. Da farko shiga, sai a haɗa asusun da ka yi amfani da shi daga saitunan auth ɗin ka."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Sharuɗɗa da yanayi"
 msgid "Text"
 msgstr "Rubutu"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Wannan asusu na {0} an riga an haɗa shi da wani mai amfani"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Wannan asusu an riga an haɗa shi da wani mai amfani"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Ana amfani da kyamara tuni"
 msgid "The camera request was not answered"
 msgstr "Ba a amsa buƙatar kyamara ba"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Imel ɗin wannan asusu ba a tantance ba"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Imel ɗin da ka shigar a sama ya zama sunan sabon asusun a wannan uwar garken. Asalin ajiyar bai kamata ya riga ya yi aiki a nan ba — mayar zuwa wata uwar garke daban, ko goge asusun da ke akwai da farko."
@@ -2779,10 +2791,6 @@ msgstr "Ba a amsa buƙatar maɓallin shiga ba"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Kalmar sirri da kuka shigar ba ta dace da ajiyar ba."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "mai bayarwa"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Ba ka da damar shiga wannan sashe ba."
 msgid "You have no {network} account here."
 msgstr "Ba ka da asusun {network} a nan."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Imel ɗinka na {0} ba a tantance ba"

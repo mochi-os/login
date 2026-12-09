@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Бурштиновий"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Обліковий запис із цією електронною поштою вже існує. Спочатку ввійдіть, потім зв'яжіть {0} в налаштуваннях авторизації."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Обліковий запис із цією електронною поштою вже існує. Спочатку ввійдіть, потім зв'яжіть використаний обліковий запис в налаштуваннях авторизації."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Умови та правила"
 msgid "Text"
 msgstr "Текст"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Цей обліковий запис {0} вже прив'язаний до іншого користувача"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Цей обліковий запис уже привʼязано до іншого користувача"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Камера вже використовується"
 msgid "The camera request was not answered"
 msgstr "Запит камери залишився без відповіді"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Email цього облікового запису не підтверджено"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Електронна пошта, яку ви вводите вище, стає ім'ям нового облікового запису на цьому сервері. Особа з резервної копії не повинна бути вже активною тут — відновіть на іншому сервері або спершу видаліть наявний обліковий запис."
@@ -2779,10 +2791,6 @@ msgstr "Запит ключа доступу залишився без відп�
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Введена парольна фраза не відповідає резервній копії."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "провайдер"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Ви не маєте доступу до цього розділу."
 msgid "You have no {network} account here."
 msgstr "У вас тут немає облікового запису {network}."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Ваш email {0} не підтверджено"

@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Anb"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Yon kont ak imèl sa a deja egziste. Konekte dabò, epi lye {0} nan paramèt otantifikasyon ou yo."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Yon kont ak imèl sa a deja egziste. Konekte dabò, epi lye kont ou te itilize a nan paramèt otantifikasyon ou yo."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Kondisyon"
 msgid "Text"
 msgstr "Tèks"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Kont {0} sa deja konekte ak yon lòt itilizatè"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Kont sa deja konekte ak yon lòt itilizatè"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera a deja ap sèvi"
 msgid "The camera request was not answered"
 msgstr "Demann kamera a pa jwenn repons"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Imèl kont sa a pa verifye"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Imèl ou antre anwo a vin non nouvo kont lan sou sèvè sa a. Idantite sovgad la pa dwe deja aktif isit la — retabli sou yon lòt sèvè, oswa efase kont ki egziste a anvan."
@@ -2779,10 +2791,6 @@ msgstr "Demann kle aksè a pa jwenn repons"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Fraz sekrè ou antre a pa koresponn ak kopi a."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "founisè a"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Ou pa gen aksè nan seksyon sa a."
 msgid "You have no {network} account here."
 msgstr "Ou pa gen kont {network} isit la."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Imèl {0} ou pa verifye"

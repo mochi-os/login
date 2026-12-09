@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Amber"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Er bestaat al een account met dit e-mailadres. Log eerst in en koppel daarna {0} via uw auth-instellingen."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Er bestaat al een account met dit e-mailadres. Log eerst in en koppel daarna het account dat u gebruikte via uw auth-instellingen."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Algemene voorwaarden"
 msgid "Text"
 msgstr "Tekst"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Dat {0}-account is al gekoppeld aan een andere gebruiker"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Dat account is al gekoppeld aan een andere gebruiker"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "De camera is al in gebruik"
 msgid "The camera request was not answered"
 msgstr "Het cameraverzoek is niet beantwoord"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Het e-mailadres van dat account is niet geverifieerd"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Het e-mailadres dat u hierboven invoert, wordt de naam van het nieuwe account op deze server. De identiteit van de back-up mag hier niet al actief zijn — herstel naar een andere server, of verwijder eerst het bestaande account."
@@ -2779,10 +2791,6 @@ msgstr "Het verzoek om de toegangssleutel is niet beantwoord"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "De ingevoerde wachtwoordzin komt niet overeen met de back-up."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "de provider"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Je hebt geen toegang tot dit onderdeel."
 msgid "You have no {network} account here."
 msgstr "U hebt hier geen {network}-account."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Uw {0}-e-mailadres is niet geverifieerd"

@@ -10,15 +10,13 @@ import { msg } from '@lingui/core/macro'
 import { providerName } from '@mochi/web'
 import { oauthProviderKeys } from '@/lib/oauth-providers'
 
-// `provider` comes from a query parameter, so anything outside the providers
-// this app offers gets the generic label rather than attacker-written text in
-// the page's own error.
-const providerLabel = (provider?: string): string => {
-  if (provider && (oauthProviderKeys as readonly string[]).includes(provider)) {
-    return providerName(provider)
-  }
-  return i18n._(msg`the provider`)
-}
+// Whether `provider` is one this app offers, the only kind a message names:
+// it comes from a query parameter, so naming anything else would put
+// attacker-written text in the page's own error. Any other, or none, takes
+// the message's sentence that names no provider.
+const offered = (provider?: string): provider is string =>
+  provider !== undefined &&
+  (oauthProviderKeys as readonly string[]).includes(provider)
 
 export function oauthErrorMessage(code: string, provider?: string): string {
   switch (code) {
@@ -27,17 +25,25 @@ export function oauthErrorMessage(code: string, provider?: string): string {
     case 'signup_disabled':
       return i18n._(msg`New accounts are disabled on this server`)
     case 'email_exists':
-      return i18n._(
-        msg`An account with that email already exists. Sign in first, then link ${providerLabel(provider)} from your auth settings.`
-      )
+      return offered(provider)
+        ? i18n._(
+            msg`An account with that email already exists. Sign in first, then link ${providerName(provider)} from your auth settings.`
+          )
+        : i18n._(
+            msg`An account with that email already exists. Sign in first, then link the account you used from your auth settings.`
+          )
     case 'email_unverified':
-      return i18n._(msg`Your ${providerLabel(provider)} email is not verified`)
+      return offered(provider)
+        ? i18n._(msg`Your ${providerName(provider)} email is not verified`)
+        : i18n._(msg`The email on that account is not verified`)
     case 'oauth_disallowed':
       return i18n._(msg`Your account requires a passkey to sign in`)
     case 'already_linked':
-      return i18n._(
-        msg`That ${providerLabel(provider)} account is already linked to another user`
-      )
+      return offered(provider)
+        ? i18n._(
+            msg`That ${providerName(provider)} account is already linked to another user`
+          )
+        : i18n._(msg`That account is already linked to another user`)
     case 'state_invalid':
       return i18n._(msg`Login session expired, please try again`)
     case 'suspended':

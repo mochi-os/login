@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Òmar"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Tha cunntas leis a' phost-d sin ann mar-thà. Clàraich a-steach an toiseach, an uair sin ceangail {0} bho roghainnean dearbhachaidh agad."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Tha cunntas leis a' phost-d sin ann mar-thà. Clàraich a-steach an toiseach, an uair sin ceangail an cunntas a chleachd thu bho roghainnean dearbhachaidh agad."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Teirmichean is cùmhnantan"
 msgid "Text"
 msgstr "Teacsa"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Tha an cunntas {0} sin ceangailte ri cleachdaiche eile mu thràth"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Tha an cunntas sin ceangailte ri cleachdaiche eile mu thràth"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Tha an camara ga chleachdadh mu thràth"
 msgid "The camera request was not answered"
 msgstr "Cha deach an t-iarrtas camara a fhreagairt"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Chan eil am post-d air a' chunntas sin dearbhte"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Bidh am post-d a chuireas tu a-steach gu h-àrd na ainm air a' chunntas ùr air an fhrithealaiche seo. Chan fhaod dearbh-aithne an lethbhreac-glèidhidh a bhith gnìomhach an seo mu thràth — aisig gu frithealaiche eile, no sguab às an cunntas a tha ann an toiseach."
@@ -2779,10 +2791,6 @@ msgstr "Cha deach an t-iarrtas pasgair a fhreagairt"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Chan eil an abairt-fhaire a chuir thu a-steach a' maidseadh ris a' chùl-taice."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "an solaraiche"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Chan eil cead-inntrigidh agad dhan earrann seo."
 msgid "You have no {network} account here."
 msgstr "Chan eil cunntas {network} agad an seo."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Chan eil am post-d {0} agad dearbhte"

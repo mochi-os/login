@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Kuning amber"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Akun dengan email tersebut sudah ada. Masuk dulu, lalu tautkan {0} dari pengaturan auth Anda."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Akun dengan email tersebut sudah ada. Masuk dulu, lalu tautkan akun yang Anda gunakan dari pengaturan auth Anda."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Syarat dan ketentuan"
 msgid "Text"
 msgstr "Teks"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Akun {0} tersebut sudah ditautkan ke pengguna lain"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Akun tersebut sudah ditautkan ke pengguna lain"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera sudah digunakan"
 msgid "The camera request was not answered"
 msgstr "Permintaan kamera tidak dijawab"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Email pada akun tersebut belum diverifikasi"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Email yang Anda masukkan di atas menjadi nama akun baru di server ini. Identitas cadangan tidak boleh sudah aktif di sini — pulihkan ke server lain, atau hapus akun yang ada terlebih dahulu."
@@ -2779,10 +2791,6 @@ msgstr "Permintaan kunci sandi tidak dijawab"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Kata sandi yang Anda masukkan tidak cocok dengan cadangan."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "penyedia"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Anda tidak memiliki akses ke bagian ini."
 msgid "You have no {network} account here."
 msgstr "Anda tidak memiliki akun {network} di sini."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Email {0} Anda belum diverifikasi"

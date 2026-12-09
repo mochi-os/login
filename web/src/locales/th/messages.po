@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "อำพัน"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "บัญชีที่มีอีเมลนั้นมีอยู่แล้ว เข้าสู่ระบบก่อน จากนั้นเชื่อม {0} จากการตั้งค่าการตรวจสอบสิทธิ์ของคุณ"
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "บัญชีที่มีอีเมลนั้นมีอยู่แล้ว เข้าสู่ระบบก่อน จากนั้นเชื่อมบัญชีที่คุณใช้ จากการตั้งค่าการตรวจสอบสิทธิ์ของคุณ"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "ข้อกำหนดและเงื่อนไข"
 msgid "Text"
 msgstr "ข้อความ"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "บัญชี {0} นั้นเชื่อมโยงกับผู้ใช้อื่นแล้ว"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "บัญชีนั้นเชื่อมโยงกับผู้ใช้คนอื่นอยู่แล้ว"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "กล้องกำลังถูกใช้งานอยู่แ
 msgid "The camera request was not answered"
 msgstr "คำขอกล้องไม่ได้รับการตอบกลับ"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "อีเมลของบัญชีนั้นยังไม่ได้รับการยืนยัน"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "อีเมลที่คุณกรอกด้านบนจะกลายเป็นชื่อบัญชีใหม่บนเซิร์ฟเวอร์นี้ ตัวตนของข้อมูลสำรองต้องไม่ทำงานอยู่ที่นี่อยู่แล้ว — กู้คืนไปยังเซิร์ฟเวอร์อื่น หรือลบบัญชีที่มีอยู่ก่อน"
@@ -2779,10 +2791,6 @@ msgstr "คำขอพาสคีย์ไม่ได้รับการต
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "วลีรหัสผ่านที่คุณป้อนไม่ตรงกับข้อมูลสำรอง"
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "ผู้ให้บริการ"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "คุณไม่มีสิทธิ์เข้าถึงส่ว
 msgid "You have no {network} account here."
 msgstr "คุณไม่มีบัญชี {network} ที่นี่"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "อีเมล {0} ของคุณยังไม่ได้รับการยืนยัน"

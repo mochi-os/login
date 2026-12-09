@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Rav"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "En konto med den e-posten finnes allerede. Logg inn først, og koble deretter til {0} fra auth-innstillingene."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "En konto med den e-posten finnes allerede. Logg inn først, og koble deretter til kontoen du brukte, fra auth-innstillingene."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Vilkår og betingelser"
 msgid "Text"
 msgstr "Tekst"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Den {0}-kontoen er allerede koblet til en annen bruker"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Den kontoen er allerede koblet til en annen bruker"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kameraet er allerede i bruk"
 msgid "The camera request was not answered"
 msgstr "Kameraforespørselen ble ikke besvart"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "E-posten på den kontoen er ikke verifisert"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "E-posten du skriver inn ovenfor, blir navnet på den nye kontoen på denne serveren. Sikkerhetskopiens identitet må ikke allerede være aktiv her — gjenopprett til en annen server, eller slett den eksisterende kontoen først."
@@ -2779,10 +2791,6 @@ msgstr "Passnøkkelforespørselen ble ikke besvart"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Passfrasen du oppga stemmer ikke med sikkerhetskopien."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "leverandøren"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Du har ikke tilgang til denne delen."
 msgid "You have no {network} account here."
 msgstr "Du har ingen {network}-konto her."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "{0}-e-posten din er ikke verifisert"

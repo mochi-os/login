@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "كهرماني"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "يوجد حساب بهذا البريد الإلكتروني بالفعل. سجل الدخول أولاً، ثم اربط {0} من إعدادات المصادقة."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "يوجد حساب بهذا البريد الإلكتروني بالفعل. سجل الدخول أولاً، ثم اربط الحساب الذي استخدمته من إعدادات المصادقة."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "الشروط والأحكام"
 msgid "Text"
 msgstr "نص"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "حساب {0} مرتبط بالفعل بمستخدم آخر"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "هذا الحساب مرتبط بالفعل بمستخدم آخر"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "الكاميرا قيد الاستخدام بالفعل"
 msgid "The camera request was not answered"
 msgstr "لم تتم الإجابة على طلب الكاميرا"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "البريد الإلكتروني لهذا الحساب غير محقق"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "يصبح البريد الإلكتروني الذي تدخله أعلاه اسم الحساب الجديد على هذا الخادم. يجب ألا تكون هوية النسخة الاحتياطية نشطة هنا بالفعل — استعد إلى خادم آخر، أو احذف الحساب الموجود أولاً."
@@ -2779,10 +2791,6 @@ msgstr "لم تتم الإجابة على طلب مفتاح المرور"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "عبارة المرور التي أدخلتها لا تتطابق مع النسخة الاحتياطية."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "المزود"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "ليس لديك صلاحية الوصول إلى هذا القسم."
 msgid "You have no {network} account here."
 msgstr "ليس لديك حساب {network} هنا."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "بريدك الإلكتروني لـ {0} غير محقق"

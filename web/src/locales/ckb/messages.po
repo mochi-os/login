@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "کارەبایی"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "هەژمارێک بەو ئیمەیڵە پێشتر هەیە. سەرەتا بچۆ ژوورەوە، پاشان {0} پەیوەست بکە لە ڕێکخستنی ناسنامەی هەژمارەکەتدا."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "هەژمارێک بەو ئیمەیڵە پێشتر هەیە. سەرەتا بچۆ ژوورەوە، پاشان ئەو هەژمارەی بەکارتهێنا پەیوەست بکە لە ڕێکخستنی ناسنامەی هەژمارەکەتدا."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "مەرج و یاساکان"
 msgid "Text"
 msgstr "دەق"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "ئەو هەژماری {0} پێشتر بەستراوەتەوە بە بەکارهێنەرێکی تر"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "ئەو هەژمارە پێشتر بەستراوەتەوە بە بەکارهێنەرێکی تر"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "کامێرا پێشتر لە بەکارهێناندایە"
 msgid "The camera request was not answered"
 msgstr "داواکاری کامێرا وەڵام نەدرایەوە"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "ئیمەیڵی ئەو هەژمارە پشتڕاست نەکراوەتەوە"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "ئەو ئیمەیڵەی لە سەرەوە دەینووسیت دەبێتە ناوی هەژماری نوێ لەسەر ئەم ڕاژەکارە. ناسنامەی پاڵپشتەکە نابێت پێشتر لێرە چالاک بێت — بۆ ڕاژەکارێکی تر بیگەڕێنەوە، یان سەرەتا هەژمارە هەبووەکە بسڕەوە."
@@ -2779,10 +2791,6 @@ msgstr "داواکاری پاسکی وەڵام نەدرایەوە"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "دەستەواژەی نهێنی کە تۆمارکردیت ناگونجێت بە پاراستنەوەکەوە."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "دابینکەر"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "دەستپێگەیشتنت بەم بەشە نییە."
 msgid "You have no {network} account here."
 msgstr "لێرە هیچ هەژمارێکت لە {network} نییە."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "ئیمەیڵی {0}-ی تۆ پشتڕاست نەکراوەتەوە"

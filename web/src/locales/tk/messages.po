@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Kähryba"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Şol e-poçta bilen hasap eýýäm bar. Ilki giriň, soňra autentifikasiýa sazlamalaryndan {0} baglanyşdyryň."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Şol e-poçta bilen hasap eýýäm bar. Ilki giriň, soňra autentifikasiýa sazlamalaryndan ulanan hasabyňyzy baglanyşdyryň."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Şertler"
 msgid "Text"
 msgstr "Tekst"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "{0} hasaby eýýäm başga ulanyja baglanyşdyrylan"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Bu hasap eýýäm başga ulanyja baglanyşdyrylan"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera eýýäm ulanylýar"
 msgid "The camera request was not answered"
 msgstr "Kamera haýyşyna jogap berilmedi"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Şol hasabyň e-poçtasy tassyklanmadyk"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Ýokarda girizen e-poçtaňyz bu serwerde täze hasabyň ady bolýar. Ätiýaçlyk nusgasynyň şahsyýeti bu ýerde eýýäm işjeň bolmaly däldir — başga serwere dikeldiň ýa-da bar bolan hasaby ilki pozuň."
@@ -2779,10 +2791,6 @@ msgstr "Geçiş açary haýyşyna jogap berilmedi"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Girizilen parol söz düzümi ätiýaçlyk nusxasy bilen gabat gelmeýär."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "üpjün ediji"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Bu bölüme girmäge rugsadyňyz ýok."
 msgid "You have no {network} account here."
 msgstr "Bu ýerde {network} hasabyňyz ýok."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "{0} e-poçtaň tassyklanmadyk"

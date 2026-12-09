@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Ambar"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "May account na nagamit na ang email na iyan. Mag-sign in muna, pagkatapos i-link ang {0} mula sa iyong auth settings."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "May account na nagamit na ang email na iyan. Mag-sign in muna, pagkatapos i-link ang account na ginamit mo mula sa iyong auth settings."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Mga tuntunin at kundisyon"
 msgid "Text"
 msgstr "Teksto"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Naka-link na sa ibang user ang {0} account na iyan"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Naka-link na ang account na iyon sa ibang user"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Ginagamit na ang camera"
 msgid "The camera request was not answered"
 msgstr "Hindi nasagot ang kahilingan sa camera"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Hindi pa naka-verify ang email ng account na iyon"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Ang email na inilagay mo sa itaas ay nagiging pangalan ng bagong account sa server na ito. Ang pagkakakilanlan ng backup ay hindi dapat aktibo na rito — ibalik sa ibang server, o tanggalin muna ang umiiral na account."
@@ -2779,10 +2791,6 @@ msgstr "Hindi nasagot ang kahilingan sa passkey"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Ang passphrase na iyong inilagay ay hindi tumutugma sa backup."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "ang provider"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Wala kang access sa seksyong ito."
 msgid "You have no {network} account here."
 msgstr "Wala kang {network} account dito."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Hindi pa naka-verify ang iyong {0} email"

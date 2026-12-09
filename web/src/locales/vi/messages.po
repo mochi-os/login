@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Hổ phách"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Đã có tài khoản với email đó. Hãy đăng nhập trước, sau đó liên kết {0} từ cài đặt xác thực."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Đã có tài khoản với email đó. Hãy đăng nhập trước, sau đó liên kết tài khoản bạn đã dùng từ cài đặt xác thực."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Điều khoản và điều kiện"
 msgid "Text"
 msgstr "Văn bản"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Tài khoản {0} đó đã được liên kết với người dùng khác"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Tài khoản đó đã được liên kết với người dùng khác"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Máy ảnh đang được sử dụng"
 msgid "The camera request was not answered"
 msgstr "Yêu cầu máy ảnh không được trả lời"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Email của tài khoản đó chưa được xác minh"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Email bạn nhập ở trên sẽ trở thành tên của tài khoản mới trên máy chủ này. Danh tính của bản sao lưu không được đang hoạt động ở đây — khôi phục sang máy chủ khác, hoặc xóa tài khoản hiện có trước."
@@ -2779,10 +2791,6 @@ msgstr "Yêu cầu mã khóa không được trả lời"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Cụm mật khẩu bạn nhập không khớp với bản sao lưu."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "nhà cung cấp"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Bạn không có quyền truy cập vào phần này."
 msgid "You have no {network} account here."
 msgstr "Bạn không có tài khoản {network} ở đây."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Email {0} của bạn chưa được xác minh"

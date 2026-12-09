@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Kəhrəba"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Bu e-poçt ünvanı ilə hesab artıq mövcuddur. Əvvəlcə daxil olun, sonra auth parametrlərinizdən {0} əlaqələndirin."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Bu e-poçt ünvanı ilə hesab artıq mövcuddur. Əvvəlcə daxil olun, sonra istifadə etdiyiniz hesabı auth parametrlərinizdən əlaqələndirin."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Şərtlər və qaydalar"
 msgid "Text"
 msgstr "Mətn"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Bu {0} hesabı artıq başqa istifadəçi ilə əlaqələndirilib"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Bu hesab artıq başqa istifadəçi ilə əlaqələndirilib"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera artıq istifadədədir"
 msgid "The camera request was not answered"
 msgstr "Kamera sorğusu cavablandırılmadı"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Həmin hesabın e-poçtu təsdiqlənməyib"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Yuxarıda daxil etdiyiniz e-poçt bu serverdə yeni hesabın adı olur. Ehtiyat nüsxənin kimliyi burada artıq aktiv olmamalıdır — başqa serverdə bərpa edin və ya mövcud hesabı əvvəlcə silin."
@@ -2779,10 +2791,6 @@ msgstr "Giriş açarı sorğusu cavablandırılmadı"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Daxil etdiyiniz gizli söz yedəkləmə ilə uyğun gəlmir."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "provayder"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Bu bölməyə girişiniz yoxdur."
 msgid "You have no {network} account here."
 msgstr "Burada {network} hesabınız yoxdur."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "{0} e-poçtunuz təsdiqlənməyib"

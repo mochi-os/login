@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Ómra"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Tá cuntas ann cheana leis an seoladh ríomhphoist sin. Sínigh isteach ar dtús, ansin nasc {0} ó na socruithe fíordheimhnithe agat."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Tá cuntas ann cheana leis an seoladh ríomhphoist sin. Sínigh isteach ar dtús, ansin nasc an cuntas a d'úsáid tú ó na socruithe fíordheimhnithe agat."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Téarmaí agus coinníollacha"
 msgid "Text"
 msgstr "Téacs"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Tá an cuntas {0} sin ceangailte cheana le húsáideoir eile"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Tá an cuntas sin ceangailte cheana le húsáideoir eile"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Tá an ceamara in úsáid cheana féin"
 msgid "The camera request was not answered"
 msgstr "Níor freagraíodh an t-iarratas ceamara"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Níl an ríomhphost ar an gcuntas sin fíoraithe"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Déanann an ríomhphost a chuireann tú isteach thuas ainm an chuntais nua ar an bhfreastalaí seo. Níor cheart go mbeadh aitheantas an chúltaca gníomhach anseo cheana — athchóirigh ar fhreastalaí eile, nó scrios an cuntas atá ann cheana ar dtús."
@@ -2779,10 +2791,6 @@ msgstr "Níor freagraíodh an t-iarratas pasluiche"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Ní mheaitseálann an frása faire a d'iontráil tú leis an gcúltaca."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "an soláthraí"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Níl rochtain agat ar an rannán seo."
 msgid "You have no {network} account here."
 msgstr "Níl cuntas {network} agat anseo."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Níl do ríomhphost {0} fíoraithe"

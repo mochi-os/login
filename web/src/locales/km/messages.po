@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "អាំប៊ែរ"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "គណនីដែលមានអ៊ីមែលនោះមានរួចហើយ។ សូមចូលជាមុនសិន បន្ទាប់មកភ្ជាប់ {0} ពីការកំណត់ការផ្ទៀងផ្ទាត់របស់អ្នក។"
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "គណនីដែលមានអ៊ីមែលនោះមានរួចហើយ។ សូមចូលជាមុនសិន បន្ទាប់មកភ្ជាប់គណនីដែលអ្នកបានប្រើ ពីការកំណត់ការផ្ទៀងផ្ទាត់របស់អ្នក។"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "លក្ខខណ្ឌ"
 msgid "Text"
 msgstr "អត្ថបទ"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "គណនី {0} នោះត្រូវបានភ្ជាប់ទៅអ្នកប្រើប្រាស់ផ្សេងទៀតរួចហើយ"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "គណនីនោះត្រូវបានភ្ជាប់ទៅអ្នកប្រើប្រាស់ផ្សេងទៀតរួចហើយ"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "កាមេរ៉ាកំពុងត្រូវបានប្រើ
 msgid "The camera request was not answered"
 msgstr "សំណើកាមេរ៉ាមិនត្រូវបានឆ្លើយតបទេ"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "អ៊ីមែលនៃគណនីនោះមិនបានផ្ទៀងផ្ទាត់"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "អ៊ីមែលដែលអ្នកបញ្ចូលខាងលើក្លាយជាឈ្មោះគណនីថ្មីនៅលើម៉ាស៊ីនមេនេះ។ អត្តសញ្ញាណនៃការបម្រុងទុកមិនត្រូវសកម្មនៅទីនេះរួចហើយទេ — ស្ដារទៅម៉ាស៊ីនមេផ្សេងទៀត ឬលុបគណនីដែលមានស្រាប់ជាមុនសិន។"
@@ -2779,10 +2791,6 @@ msgstr "សំណើកូនសោចូលមិនត្រូវបានឆ
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "ឃ្លាសម្ងាត់ដែលអ្នកបានបញ្ចូលមិនត្រូវគ្នានឹងការបម្រុងទុក។"
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "អ្នកផ្តល់សេវា"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "អ្នកមិនមានសិទ្ធិចូលប្រើផ
 msgid "You have no {network} account here."
 msgstr "អ្នកមិនមានគណនី {network} នៅទីនេះទេ។"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "អ៊ីមែល {0} របស់អ្នកមិនបានផ្ទៀងផ្ទាត់"

@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Килибарна"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Веќе постои сметка со таа е-пошта. Прво најави се, потоа поврзи го {0} од твоите поставки за автентикација."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Веќе постои сметка со таа е-пошта. Прво најави се, потоа поврзи ја сметката што ја користеше од твоите поставки за автентикација."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Услови и одредби"
 msgid "Text"
 msgstr "Текст"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Таа {0} сметка веќе е поврзана со друг корисник"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Таа сметка веќе е поврзана со друг корисник"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Камерата веќе се користи"
 msgid "The camera request was not answered"
 msgstr "Барањето за камера не доби одговор"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Е-поштата на таа сметка не е потврдена"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Е-поштата што ја внесувате погоре станува име на новата сметка на овој сервер. Идентитетот од резервната копија не смее веќе да биде активен тука — вратете на друг сервер или прво избришете ја постоечката сметка."
@@ -2779,10 +2791,6 @@ msgstr "Барањето за клуч за пристап не доби одг�
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Лозинката што ја внесовте не се совпаѓа со резервната копија."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "провајдерот"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Немате пристап до овој дел."
 msgid "You have no {network} account here."
 msgstr "Немате {network} сметка тука."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Вашата {0} е-пошта не е потврдена"

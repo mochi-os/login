@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "アンバー"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "そのメールアドレスのアカウントは既に存在します。先にサインインしてから、認証設定から {0} を連携してください。"
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "そのメールアドレスのアカウントは既に存在します。先にサインインしてから、認証設定から使用したアカウントを連携してください。"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "利用規約"
 msgid "Text"
 msgstr "テキスト"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "その {0} アカウントは既に別のユーザーに連携されています"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "そのアカウントはすでに別のユーザーにリンクされています"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "カメラは既に使用中です"
 msgid "The camera request was not answered"
 msgstr "カメラの要求に応答がありませんでした"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "そのアカウントのメールアドレスは認証されていません"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "上で入力したメールアドレスが、このサーバー上の新しいアカウント名になります。バックアップの識別情報がここで既に有効であってはなりません。別のサーバーに復元するか、既存のアカウントを先に削除してください。"
@@ -2779,10 +2791,6 @@ msgstr "パスキーの要求に応答がありませんでした"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "入力したパスフレーズがバックアップと一致しません。"
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "プロバイダー"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "このセクションへのアクセス権がありません。"
 msgid "You have no {network} account here."
 msgstr "ここには {network} アカウントがありません。"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "{0} のメールアドレスは認証されていません"

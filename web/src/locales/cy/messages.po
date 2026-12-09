@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Ambr"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Mae cyfrif gyda'r e-bost hwnnw eisoes yn bodoli. Mewngofnodwch gyntaf, yna cysylltwch {0} o'ch gosodiadau dilysu."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Mae cyfrif gyda'r e-bost hwnnw eisoes yn bodoli. Mewngofnodwch gyntaf, yna cysylltwch y cyfrif a ddefnyddiwyd gennych o'ch gosodiadau dilysu."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Telerau ac amodau"
 msgid "Text"
 msgstr "Testun"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Mae'r cyfrif {0} hwnnw eisoes wedi'i gysylltu â defnyddiwr arall"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Mae'r cyfrif hwnnw eisoes wedi'i gysylltu â defnyddiwr arall"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Mae'r camera eisoes yn cael ei ddefnyddio"
 msgid "The camera request was not answered"
 msgstr "Ni chafodd y cais camera ei ateb"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "Nid yw'r e-bost ar y cyfrif hwnnw wedi'i ddilysu"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "Mae'r e-bost a roddwch uchod yn dod yn enw'r cyfrif newydd ar y gweinydd hwn. Rhaid i hunaniaeth y copi wrth gefn beidio â bod yn weithredol yma eisoes — adferwch i weinydd gwahanol, neu dilëwch y cyfrif presennol yn gyntaf."
@@ -2779,10 +2791,6 @@ msgstr "Ni chafodd y cais pasallwedd ei ateb"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Nid yw'r ymadrodd cyfrinachol a roddoch yn cyfateb i'r copi wrth gefn."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "y darparwr"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "Nid oes gennych fynediad i'r adran hon."
 msgid "You have no {network} account here."
 msgstr "Does gennych chi ddim cyfrif {network} yma."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Nid yw eich e-bost {0} wedi'i ddilysu"

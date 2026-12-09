@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "کهربایی"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "حسابی با این ایمیل از قبل وجود دارد. ابتدا وارد شوید، سپس {0} را از تنظیمات احراز هویت خود متصل کنید."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "حسابی با این ایمیل از قبل وجود دارد. ابتدا وارد شوید، سپس حسابی را که استفاده کردید از تنظیمات احراز هویت خود متصل کنید."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "شرایط و ضوابط"
 msgid "Text"
 msgstr "متن"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "آن حساب {0} از پیش به کاربر دیگری پیوند داده شده است"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "آن حساب از پیش به کاربر دیگری پیوند داده شده است"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "دوربین در حال حاضر در حال استفاده است"
 msgid "The camera request was not answered"
 msgstr "درخواست دوربین پاسخ داده نشد"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "ایمیل آن حساب تأیید نشده است"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "ایمیلی که در بالا وارد می‌کنید نام حساب جدید روی این سرور می‌شود. هویت پشتیبان نباید از قبل اینجا فعال باشد — روی سرور دیگری بازیابی کنید یا ابتدا حساب موجود را حذف کنید."
@@ -2779,10 +2791,6 @@ msgstr "درخواست پسکی پاسخ داده نشد"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "عبارت عبوری که وارد کردید با نسخه پشتیبان مطابقت ندارد."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "ارائه‌دهنده"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "شما به این بخش دسترسی ندارید."
 msgid "You have no {network} account here."
 msgstr "شما اینجا حساب {network} ندارید."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "ایمیل {0} شما تأیید نشده است"

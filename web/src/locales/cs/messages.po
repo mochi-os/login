@@ -291,10 +291,14 @@ msgctxt "colour"
 msgid "Amber"
 msgstr "Jantarová"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "Účet s tímto e-mailem již existuje. Nejprve se přihlaste, poté propojte {0} z nastavení ověřování."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "Účet s tímto e-mailem již existuje. Nejprve se přihlaste, poté propojte účet, který jste použili, z nastavení ověřování."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -2730,10 +2734,14 @@ msgstr "Smluvní podmínky"
 msgid "Text"
 msgstr "Text"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "Tento účet {0} je již propojen s jiným uživatelem"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "Tento účet je již propojen s jiným uživatelem"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2760,6 +2768,10 @@ msgstr "Kamera se již používá"
 msgid "The camera request was not answered"
 msgstr "Požadavek na kameru zůstal bez odpovědi"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "E-mail tohoto účtu není ověřen"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "E-mail, který zadáte výše, se na tomto serveru stane jménem nového účtu. Identita ze zálohy zde nesmí být již aktivní — obnovte na jiný server, nebo nejprve smažte stávající účet."
@@ -2779,10 +2791,6 @@ msgstr "Požadavek na přístupový klíč zůstal bez odpovědi"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "Zadané přístupové heslo neodpovídá záloze."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "poskytovatel"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -3090,7 +3098,7 @@ msgstr "K této sekci nemáte přístup."
 msgid "You have no {network} account here."
 msgstr "Nemáte zde účet {network}."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Váš e-mail {0} není ověřen"
