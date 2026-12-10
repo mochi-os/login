@@ -79,6 +79,7 @@ def action_oauth_consent_approve(a):
     if feed and feed not in [f["id"] for f in consent_feeds()]:
         a.error.label(400, "errors.feed_not_found")
         return
+    made = None
     if homing and not feed:
         if a.input("create", "") != "true":
             a.error.label(400, "errors.feed_is_required")
@@ -90,6 +91,11 @@ def action_oauth_consent_approve(a):
         feed = made["id"]
     result = mochi.oauth.approve(id, account, feed=feed)
     if not result:
+        # The request went while the feed was made for it: the feed goes too,
+        # rather than stay public and listed with nothing posting to it. A
+        # feed the user chose stays.
+        if made:
+            mochi.service.call("feeds", "delete", made["id"])
         a.error.label(404, "errors.request_not_found")
         return
     a.json(result)
