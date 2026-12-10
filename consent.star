@@ -14,6 +14,16 @@
 # app's statuses and a Bluesky app's posts. A Matrix client writes to rooms.
 HOME_NETWORKS = ["fediverse", "bluesky"]
 
+# Why mochi.oauth.grant refused a sign-in, as the status and label the page is
+# answered: an account the request may not sign in to, one taken down, a feed
+# that is not one, a home feed not saved.
+CONSENT_REFUSALS = {
+    "account": (404, "errors.account_not_found"),
+    "down": (403, "errors.account_taken_down"),
+    "feed": (400, "errors.feed_not_found"),
+    "home": (500, "errors.home_not_saved"),
+}
+
 def consent_homed(request):
     """Whether the client's posts land in a feed: it asks to post, on a
     network whose posts do. A core from before "posts" answers "writes"
@@ -89,14 +99,21 @@ def action_oauth_consent_approve(a):
             a.error.label(500, "errors.feed_not_created")
             return
         feed = made["id"]
-    result = mochi.oauth.approve(id, account, feed=feed)
-    if not result:
-        # The request went while the feed was made for it: the feed goes too,
-        # rather than stay public and listed with nothing posting to it. A
-        # feed the user chose stays.
+    # A core from before mochi.oauth.grant raises where grant answers why it
+    # refused, so a feed made for a refusal stays there.
+    grant = mochi.oauth.grant if hasattr(mochi.oauth, "grant") else mochi.oauth.approve
+    result = grant(id, account, feed=feed)
+    if not result or result.get("error"):
+        # The request went while the feed was made for it, or the sign-in was
+        # refused: the feed goes too, rather than stay public and listed with
+        # nothing posting to it. A feed the user chose stays.
         if made:
             mochi.service.call("feeds", "delete", made["id"])
-        a.error.label(404, "errors.request_not_found")
+        if not result:
+            a.error.label(404, "errors.request_not_found")
+            return
+        status, key = CONSENT_REFUSALS.get(result["error"], (500, "errors.approval_failed"))
+        a.error.label(status, key)
         return
     a.json(result)
 
