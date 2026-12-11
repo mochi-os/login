@@ -21,8 +21,11 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from '@mochi/web'
+import {
+  mergeProfileCookie,
+  readProfileCookie,
+} from '@mochi/web/lib/profile-cookie'
 import { ArrowRight } from 'lucide-react'
-import { mergeProfileCookie, readProfileCookie } from '@/lib/profile-cookie'
 import { appUrl, safeRedirect } from '@/lib/redirect'
 import { identitySchema } from '@/features/auth/identity-schema'
 

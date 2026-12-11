@@ -6,7 +6,8 @@
 // Another app signing in to one of the user's hosted accounts: which app is
 // asking, with what access, for which account, to allow or deny. When the app
 // writes to a feed and the account has no home feed, the page asks for one
-// (decision 42).
+// (decision 42). An app that registered no redirect is given the code here,
+// for the user to copy into it.
 import { useEffect, useMemo, useState } from 'react'
 import { useSearch } from '@tanstack/react-router'
 import { Trans, useLingui } from '@lingui/react/macro'
@@ -17,6 +18,7 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  CopyButton,
   Label,
   Select,
   SelectContent,
@@ -29,28 +31,19 @@ import {
 } from '@mochi/web'
 import { Check, Loader2, X } from 'lucide-react'
 import { consentApi, type ConsentData } from '@/api/consent'
-import { navigable } from '@/lib/redirect'
+import { returnable } from '@/lib/redirect'
 import { AuthLayout } from '@/features/auth/auth-layout'
 
 // The home feed choice that makes a new feed, beside the existing feeds' ids.
 const NEW = 'new'
 
 // Where the browser goes once the request is answered: the client's redirect,
-// which is not this origin and so is checked as a navigable URL first.
-function leave(url: string) {
-  if (navigable(url)) {
-    window.location.href = url
-  }
-}
-
-// The host of an app's website, which tells a real app from one borrowing its
-// name; the address as given where it is not a URL.
-function host(website: string) {
-  try {
-    return new URL(website).host
-  } catch {
-    return website
-  }
+// a website or a native app's own scheme, checked first as one the browser
+// leaves for rather than runs. Whether it went.
+function leave(url: string | undefined) {
+  if (!url || !returnable(url)) return false
+  window.location.href = url
+  return true
 }
 
 export function ConsentPage() {
@@ -63,6 +56,8 @@ export function ConsentPage() {
   // The home feed chosen: an existing feed's id, or NEW.
   const [home, setHome] = useState('')
   const [pending, setPending] = useState<'allow' | 'deny' | null>(null)
+  // The code to copy into an app that registered no redirect.
+  const [code, setCode] = useState('')
 
   useEffect(() => {
     if (!request) {
@@ -111,7 +106,11 @@ export function ConsentPage() {
         feed: asksHome && home !== NEW ? home : undefined,
         create: asksHome && home === NEW,
       })
-      leave(answer.url)
+      if (answer.code) {
+        setCode(answer.code)
+      } else if (!leave(answer.url)) {
+        setPending(null)
+      }
     } catch (error) {
       setPending(null)
       toast.error(getErrorMessage(error, t`Could not approve the sign-in`))
@@ -123,7 +122,10 @@ export function ConsentPage() {
     setPending('deny')
     try {
       const answer = await consentApi.refuse(data.request.id)
-      leave(answer.url)
+      // An app given its code by hand waits for none: the user goes home.
+      if (!leave(answer.url)) {
+        window.location.href = '/'
+      }
     } catch (error) {
       setPending(null)
       toast.error(getErrorMessage(error, t`Could not refuse the sign-in`))
@@ -154,6 +156,28 @@ export function ConsentPage() {
   const network = providerName(data.request.network)
   const accounts = data.request.accounts
 
+  if (code) {
+    return (
+      <AuthLayout compact>
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <Trans>Enter this code in {name}</Trans>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className='flex items-center gap-2'>
+              <code className='bg-muted flex-1 rounded px-2 py-1 text-sm break-all'>
+                {code}
+              </code>
+              <CopyButton value={code} variant='outline' />
+            </div>
+          </CardContent>
+        </Card>
+      </AuthLayout>
+    )
+  }
+
   return (
     <AuthLayout compact>
       <Card>
@@ -165,9 +189,9 @@ export function ConsentPage() {
               <Trans>Allow {name} to read?</Trans>
             )}
           </CardTitle>
-          {data.request.client.website && (
-            <p className='text-muted-foreground truncate text-sm'>
-              {host(data.request.client.website)}
+          {data.request.destination && (
+            <p className='text-muted-foreground text-sm break-all'>
+              {data.request.destination}
             </p>
           )}
         </CardHeader>

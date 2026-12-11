@@ -30,6 +30,29 @@ export function navigable(url: string): boolean {
   }
 }
 
+// The schemes a browser runs or reads locally rather than leaves for, refused
+// as core refuses them when a client registers its redirects.
+const local = new Set([
+  'javascript:',
+  'data:',
+  'vbscript:',
+  'file:',
+  'blob:',
+  'about:',
+  'filesystem:',
+])
+
+/** Whether a client's redirect, as core answers it on a sign-in, may be
+ * followed: an absolute URL in any scheme a browser leaves for, a native app's
+ * own (`tusky://oauth`) included, never one it runs or reads locally. */
+export function returnable(url: string): boolean {
+  try {
+    return !local.has(new URL(url).protocol)
+  } catch {
+    return false
+  }
+}
+
 /** A redirect URL as a same-origin path, not an open redirect: the library's
  * rule, which also refuses a path that resolves to `//host`, such as
  * `/.//evil.example`. */

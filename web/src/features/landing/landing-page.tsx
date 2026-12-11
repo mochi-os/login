@@ -15,6 +15,7 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
   getErrorMessage,
+  naturalCompare,
   toast,
 } from '@mochi/web'
 import {
@@ -236,6 +237,7 @@ export function LandingPage() {
 
   const openDialog = () => setDialogOpen(true)
 
+  // The apps in the order their names take in the reader's language.
   const apps = [
     { label: t`Chat`, Icon: MessageSquare },
     { label: t`CRM`, Icon: Contact },
@@ -246,7 +248,7 @@ export function LandingPage() {
     { label: t`Market`, Icon: Store },
     { label: t`Projects`, Icon: SquareKanban },
     { label: t`Wikis`, Icon: BookOpen },
-  ]
+  ].sort((a, b) => naturalCompare(a.label, b.label))
 
   return (
     <div className='text-foreground relative flex min-h-svh flex-col overflow-hidden'>

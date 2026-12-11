@@ -2,13 +2,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { create } from 'zustand'
-import { type AuthUser } from '@/api/types/auth'
+// The library's own reader and writer of the profile cookie, which every app's
+// sign-out clears, so the two cannot drift.
 import {
   clearProfileCookie,
   mergeProfileCookie,
   readProfileCookie,
-} from '@/lib/profile-cookie'
+} from '@mochi/web/lib/profile-cookie'
+import { create } from 'zustand'
+import { type AuthUser } from '@/api/types/auth'
 
 interface MfaState {
   required: boolean

@@ -24,6 +24,9 @@ export interface ConsentAccount {
 export interface ConsentRequest {
   id: string
   client: { id: string; name: string; website: string }
+  // Where the code goes: the host of the redirect, a native app's scheme, or
+  // '' where the user copies the code into the app.
+  destination: string
   network: string
   scope: string
   scopes: string[]
@@ -39,6 +42,18 @@ export interface ConsentRequest {
 export interface ConsentFeed {
   id: string
   name: string
+}
+
+// Approval answers where the browser goes, or the code the user copies into
+// an app that registered no redirect; refusal the address, or the error alone.
+export interface ConsentApproval {
+  url?: string
+  code?: string
+}
+
+export interface ConsentRefusal {
+  url?: string
+  error?: string
 }
 
 export interface ConsentData {
@@ -60,7 +75,7 @@ export const consentApi = {
     create?: boolean
   }) => {
     await token()
-    return requestHelpers.post<{ url: string }>('-/oauth/consent/approve', {
+    return requestHelpers.post<ConsentApproval>('-/oauth/consent/approve', {
       request: data.request,
       account: data.account,
       feed: data.feed ?? '',
@@ -69,7 +84,7 @@ export const consentApi = {
   },
   refuse: async (id: string) => {
     await token()
-    return requestHelpers.post<{ url: string }>('-/oauth/consent/refuse', {
+    return requestHelpers.post<ConsentRefusal>('-/oauth/consent/refuse', {
       request: id,
     })
   },

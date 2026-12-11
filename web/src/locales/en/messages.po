@@ -43,6 +43,7 @@ msgstr "(you)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[not set]"
@@ -57,7 +58,7 @@ msgstr "{0, plural, one {# file changed} other {# files changed}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# result} other {# results}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -91,10 +92,6 @@ msgstr "{count, plural, one {#w} other {#w}}"
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} to {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} name"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -285,18 +282,23 @@ msgstr "Allow {name} to read and post?"
 msgid "Allow {name} to read?"
 msgstr "Allow {name} to read?"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Allow anyone to search for {entityLabel}"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Allow sort by"
 
-#. placeholder {0}: providerLabel(provider)
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Amber"
+
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "An account with that email already exists. Sign in first, then link {0} from your auth settings."
 msgstr "An account with that email already exists. Sign in first, then link {0} from your auth settings."
+
+#: src/lib/oauth-errors.ts
+msgid "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
+msgstr "An account with that email already exists. Sign in first, then link the account you used from your auth settings."
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "An account with this identity already exists here."
@@ -378,10 +380,6 @@ msgstr "Attach reply files"
 msgid "Authenticated users"
 msgstr "Authenticated users"
 
-#: src/features/auth/mfa/index.tsx
-msgid "authenticator code"
-msgstr "authenticator code"
-
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
 msgid "Authenticator code"
@@ -443,10 +441,18 @@ msgstr "Banner updated"
 msgid "Binary file not shown"
 msgstr "Binary file not shown"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Black"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Block {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Block member"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -463,6 +469,11 @@ msgstr "Blocked navigation to untrusted link"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Blocks"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Blue"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -608,9 +619,15 @@ msgstr "Choose a time"
 msgid "Choose language"
 msgstr "Choose language"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Class"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -618,10 +635,6 @@ msgstr "Choose language"
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Clear"
 msgstr "Clear"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Clear all"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -638,13 +651,9 @@ msgstr "Close"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Close navigation"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Close panel"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -713,6 +722,10 @@ msgid "Compact"
 msgstr "Compact"
 
 #: src/features/auth/mfa/index.tsx
+msgid "Complete each step below"
+msgstr "Complete each step below"
+
+#: src/features/auth/mfa/index.tsx
 msgid "Complete verification to continue"
 msgstr "Complete verification to continue"
 
@@ -745,10 +758,6 @@ msgstr "Content not found."
 msgid "Content not modified"
 msgstr "Content not modified"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Contextual information and details."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/auth/components/network-sign-in.tsx
 #: src/features/auth/identity-form.tsx
@@ -777,6 +786,7 @@ msgid "Copied"
 msgstr "Copied"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Copied to clipboard"
@@ -849,10 +859,6 @@ msgstr "Couldn't verify with that account. Please try again."
 msgid "Create"
 msgstr "Create"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Create {entityLabel}"
-
 #: src/features/landing/landing-page.tsx
 msgid "Create a <0>free account</0> on our public server, run <1>your own server</1>, or explore the <2>source code</2>."
 msgstr "Create a <0>free account</0> on our public server, run <1>your own server</1>, or explore the <2>source code</2>."
@@ -875,14 +881,15 @@ msgstr "Created {field}"
 msgid "CRM"
 msgstr "CRM"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Current location"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Custom"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Cyan"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -990,10 +997,6 @@ msgstr "Descending"
 msgid "Description"
 msgstr "Description"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Details Panel"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1052,6 +1055,10 @@ msgstr "Download"
 msgid "Download failed"
 msgstr "Download failed"
 
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Duplicated by"
+
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
@@ -1109,10 +1116,6 @@ msgstr "Email"
 msgid "Email already in use"
 msgstr "Email already in use"
 
-#: src/features/auth/mfa/index.tsx
-msgid "email code"
-msgstr "email code"
-
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
@@ -1139,22 +1142,19 @@ msgstr "Enter a recovery code for \"{userEmail}\" to sign in"
 msgid "Enter banner text (markdown supported)"
 msgstr "Enter banner text (markdown supported)"
 
+#: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Enter the code from your authenticator app"
 msgstr "Enter the code from your authenticator app"
 
+#: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Enter the code from your email"
 msgstr "Enter the code from your email"
 
-#. placeholder {0}: methods[0]
-#: src/features/auth/mfa/index.tsx
-msgid "Enter your {0}"
-msgstr "Enter your {0}"
-
-#: src/features/auth/mfa/index.tsx
-msgid "Enter your {initial} and {last}"
-msgstr "Enter your {initial} and {last}"
+#: src/features/consent/consent-page.tsx
+msgid "Enter this code in {name}"
+msgstr "Enter this code in {name}"
 
 #. placeholder {0}: oauthProviders.find((p) => p.key === networkPending)?.label
 #: src/features/landing/landing-page.tsx
@@ -1209,13 +1209,19 @@ msgid "Failed to continue"
 msgstr "Failed to continue"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Failed to copy"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Failed to create item"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Failed to create link"
 
@@ -1393,6 +1399,11 @@ msgstr "Git repositories"
 msgid "Go back"
 msgstr "Go back"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Green"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Group"
@@ -1405,6 +1416,10 @@ msgstr "Group by"
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Group: {0}"
 msgstr "Group: {0}"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Hex code"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
 msgid "History"
@@ -1426,6 +1441,8 @@ msgid "Hot"
 msgstr "Hot"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -1510,6 +1527,10 @@ msgstr "Large"
 msgid "Layout"
 msgstr "Layout"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Letters, numbers, hyphens, and underscores only"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Letters, numbers, spaces, hyphens, and slashes only"
@@ -1517,14 +1538,6 @@ msgstr "Letters, numbers, spaces, hyphens, and slashes only"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Light"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Link"
-
-#: src/features/auth/mfa/index.tsx
-msgid "linked account"
-msgstr "linked account"
 
 #: src/features/auth/mfa/index.tsx
 msgid "Linked account"
@@ -1535,6 +1548,8 @@ msgid "Linking your identity"
 msgstr "Linking your identity"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Links"
@@ -1645,6 +1660,7 @@ msgid "Members"
 msgstr "Members"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menu"
 
@@ -1684,9 +1700,19 @@ msgstr "Monday"
 msgid "Month"
 msgstr "Month"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "More actions"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "More options"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Move to"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -1704,6 +1730,7 @@ msgstr "Moving to {0}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Name"
 
@@ -1833,10 +1860,6 @@ msgstr "No places found"
 msgid "No results found"
 msgstr "No results found"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "No results found."
-
 #: ../../../lib/web/src/components/timezone-select.tsx
 msgid "No time zone found."
 msgstr "No time zone found."
@@ -1861,6 +1884,7 @@ msgstr "No views"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -1922,10 +1946,6 @@ msgctxt "item number"
 msgid "Number"
 msgstr "Number"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "On"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Oops! Page Not Found!"
@@ -1938,7 +1958,6 @@ msgstr "Open actions"
 msgid "Open menu"
 msgstr "Open menu"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Open navigation"
@@ -1979,6 +1998,11 @@ msgstr "Or enter authenticator code"
 msgid "Or log in with"
 msgstr "Or log in with"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Orange"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
 msgstr "Other"
@@ -1997,10 +2021,6 @@ msgstr "Owner"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Parent"
 msgstr "Parent"
-
-#: src/features/auth/mfa/index.tsx
-msgid "passkey"
-msgstr "passkey"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 #: src/features/auth/mfa/index.tsx
@@ -2050,6 +2070,11 @@ msgstr "Pattern (regex)"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "People"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Pink"
 
 #: src/features/auth/mfa/index.tsx
 #: src/features/auth/sign-in/components/user-auth-form.tsx
@@ -2147,6 +2172,10 @@ msgid "Projects"
 msgstr "Projects"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Prompt reset to default"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Prompt saved"
 
@@ -2198,6 +2227,11 @@ msgstr "Recording produced no audio"
 msgid "Recovery code"
 msgstr "Recovery code"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Red"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Redirecting to login."
@@ -2246,19 +2280,13 @@ msgstr "Reminder"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Remove"
 msgstr "Remove"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Remove {0} filter"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -2293,6 +2321,10 @@ msgstr "Remove item"
 msgid "Remove link"
 msgstr "Remove link"
 
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Remove member"
+
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 msgid "Rename"
@@ -2313,10 +2345,11 @@ msgstr "Repeats"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Reply"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Reply to {0}"
@@ -2389,12 +2422,9 @@ msgid "RSS access revoked"
 msgstr "RSS access revoked"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS feed"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL copied to clipboard"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Saturday"
@@ -2413,12 +2443,10 @@ msgstr "Save"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 msgid "Search"
 msgstr "Search"
 
@@ -2538,6 +2566,7 @@ msgstr "Settings"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Share"
 
@@ -2591,6 +2620,11 @@ msgstr "Signing out..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Single line of text only"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Slate"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -2684,6 +2718,11 @@ msgstr "Tag must be 50 characters or less"
 msgid "Tags"
 msgstr "Tags"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Teal"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -2699,10 +2738,14 @@ msgstr "Terms and conditions"
 msgid "Text"
 msgstr "Text"
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "That {0} account is already linked to another user"
 msgstr "That {0} account is already linked to another user"
+
+#: src/lib/oauth-errors.ts
+msgid "That account is already linked to another user"
+msgstr "That account is already linked to another user"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
 msgid "That code is incorrect or has expired."
@@ -2729,6 +2772,10 @@ msgstr "The camera is already in use"
 msgid "The camera request was not answered"
 msgstr "The camera request was not answered"
 
+#: src/lib/oauth-errors.ts
+msgid "The email on that account is not verified"
+msgstr "The email on that account is not verified"
+
 #: src/features/auth/sign-in/components/account-source-advanced.tsx
 msgid "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
 msgstr "The email you enter above becomes the new account's name on this server. The backup's identity must not already be active here — restore onto a different server, or delete the existing account first."
@@ -2748,10 +2795,6 @@ msgstr "The passkey request was not answered"
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "The passphrase you entered does not match the backup."
 msgstr "The passphrase you entered does not match the backup."
-
-#: src/lib/oauth-errors.ts
-msgid "the provider"
-msgstr "the provider"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "The requested content could not be found."
@@ -2796,13 +2839,6 @@ msgstr "To"
 msgid "Toggle section"
 msgstr "Toggle section"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Toggle sidebar"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Toggle view options"
@@ -2846,10 +2882,6 @@ msgstr "Tuesday"
 msgid "Type"
 msgstr "Type"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Type a command or search"
-
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
 msgstr "Type a message"
@@ -2889,9 +2921,10 @@ msgstr "United States"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -2940,6 +2973,7 @@ msgid "Use a passkey"
 msgstr "Use a passkey"
 
 #: ../../../lib/web/src/components/step-up-dialog.tsx
+#: src/features/auth/mfa/index.tsx
 msgid "Use your passkey"
 msgstr "Use your passkey"
 
@@ -2978,6 +3012,10 @@ msgstr "Verify email address"
 msgid "Verify with passkey"
 msgstr "Verify with passkey"
 
+#: src/features/auth/mfa/index.tsx
+msgid "Verify with your linked account"
+msgstr "Verify with your linked account"
+
 #: src/routes/restore.tsx
 msgid "Verifying backup"
 msgstr "Verifying backup"
@@ -3004,6 +3042,11 @@ msgstr "View and edit item details"
 msgid "View controls"
 msgstr "View controls"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Violet"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Voice recording is not supported in this browser"
@@ -3014,7 +3057,6 @@ msgid "Watch"
 msgstr "Watch"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Watched"
 
@@ -3030,6 +3072,11 @@ msgstr "We sent a verification code to <0>{0}</0>. Enter the code below to verif
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Wednesday"
 msgstr "Wednesday"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "White"
 
 #: src/features/landing/landing-page.tsx
 msgid "Wikis"
@@ -3055,7 +3102,7 @@ msgstr "You do not have access to this section."
 msgid "You have no {network} account here."
 msgstr "You have no {network} account here."
 
-#. placeholder {0}: providerLabel(provider)
+#. placeholder {0}: providerName(provider)
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Your {0} email is not verified"
