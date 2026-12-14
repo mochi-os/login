@@ -7,12 +7,14 @@ import { createFileRoute } from '@tanstack/react-router'
 import { discardSession, takeSession } from '@/services/auth-service'
 import { methodsQuery } from '@/api/auth'
 import { useAuthStore } from '@/stores/auth-store'
+import { forget } from '@/lib/oauth-providers'
 import { appUrl, safeRedirect } from '@/lib/redirect'
 import { LandingPage } from '@/features/landing/landing-page'
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
   reauth: z.coerce.string().optional(),
+  signedout: z.coerce.string().optional(),
 })
 
 export const Route = createFileRoute('/')({
@@ -27,6 +29,13 @@ export const Route = createFileRoute('/')({
     void (
       Route.options.component as { preload?: () => Promise<void> } | undefined
     )?.preload?.()
+
+    // Arrived from a deliberate sign-out made where this page's storage is
+    // out of reach (an app's frame, such as settings revoking its own
+    // session): forget the network sign-ins this browser remembers.
+    if (search.signedout) {
+      forget()
+    }
 
     const store = useAuthStore.getState()
 

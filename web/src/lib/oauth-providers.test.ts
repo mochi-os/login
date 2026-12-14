@@ -6,10 +6,13 @@ import { i18n } from '@lingui/core'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AuthMethodsResponse } from '@/api/types/auth'
 import {
+  forget,
   oauthEnabled,
   oauthProviderKeys,
   oauthProviders,
   providerAsks,
+  remember,
+  remembered,
   startOauth,
 } from './oauth-providers'
 
@@ -166,5 +169,18 @@ describe('startOauth', () => {
       server: undefined,
       handle: 'alice.example',
     })
+  })
+})
+
+describe('forget', () => {
+  it("drops every server or handle remembered, and nothing else of the browser's", () => {
+    remember('mastodon', 'mastodon.social')
+    remember('bluesky', 'alice.bsky.social')
+    localStorage.setItem('mochi:language', 'de')
+    forget()
+    expect(remembered('mastodon')).toBe('')
+    expect(remembered('bluesky')).toBe('')
+    expect(localStorage.getItem('mochi:language')).toBe('de')
+    localStorage.clear()
   })
 })

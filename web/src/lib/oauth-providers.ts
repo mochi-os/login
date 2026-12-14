@@ -84,6 +84,21 @@ export function remember(provider: OAuthProvider, value: string): void {
   }
 }
 
+// forget drops every server or handle remembered in this browser, as signing
+// out does, so the next person on a shared browser is not shown them.
+export function forget(): void {
+  try {
+    const keys: string[] = []
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i)
+      if (key?.startsWith('mochi:login:')) keys.push(key)
+    }
+    keys.forEach((key) => localStorage.removeItem(key))
+  } catch {
+    /* no storage: nothing was remembered */
+  }
+}
+
 export const oauthProviders: ReadonlyArray<{
   key: OAuthProvider
   label: string

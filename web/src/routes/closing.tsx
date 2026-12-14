@@ -13,6 +13,7 @@ import {
   useFormat,
 } from '@mochi/web'
 import { RotateCcw } from 'lucide-react'
+import { forget } from '@/lib/oauth-providers'
 import { appUrl } from '@/lib/redirect'
 import { AuthLayout } from '@/features/auth/auth-layout'
 
@@ -79,6 +80,9 @@ function ClosingRouteComponent() {
     } catch {
       // Going to login regardless — the goal is to leave this session.
     }
+    // A deliberate sign-out forgets what network sign-ins this browser
+    // remembers, as the shell's does.
+    forget()
     window.location.href = appUrl('')
   }
 

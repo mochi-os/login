@@ -91,6 +91,34 @@ describe('sign-in page', () => {
     }
   })
 
+  it('forgets the remembered network sign-ins when it is reached from a deliberate sign-out', async () => {
+    const component = Route.options.component
+    Route.options.component = Object.assign(() => null, {
+      preload: async () => {},
+    })
+    try {
+      localStorage.setItem('mochi:login:mastodon', 'mastodon.social')
+      localStorage.setItem('mochi:language', 'de')
+      void (Route.options.beforeLoad as unknown as BeforeLoad)({
+        search: {},
+        context: { queryClient: client() },
+      })
+      // CONTROL: an ordinary visit keeps them.
+      expect(localStorage.getItem('mochi:login:mastodon')).toBe(
+        'mastodon.social'
+      )
+      void (Route.options.beforeLoad as unknown as BeforeLoad)({
+        search: { signedout: '1' },
+        context: { queryClient: client() },
+      })
+      expect(localStorage.getItem('mochi:login:mastodon')).toBeNull()
+      expect(localStorage.getItem('mochi:language')).toBe('de')
+    } finally {
+      Route.options.component = component
+      localStorage.clear()
+    }
+  })
+
   it("gives the sign-in dialog the page's answer rather than asking again", async () => {
     const queryClient = client()
     await queryClient.prefetchQuery(methodsQuery)
