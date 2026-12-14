@@ -30,13 +30,6 @@ export const Route = createFileRoute('/')({
       Route.options.component as { preload?: () => Promise<void> } | undefined
     )?.preload?.()
 
-    // Arrived from a deliberate sign-out made where this page's storage is
-    // out of reach (an app's frame, such as settings revoking its own
-    // session): forget the network sign-ins this browser remembers.
-    if (search.signedout) {
-      forget()
-    }
-
     const store = useAuthStore.getState()
 
     // Sync from cookies if not initialized (handles page refresh)
@@ -77,6 +70,15 @@ export const Route = createFileRoute('/')({
       window.location.replace(safeRedirect(search.redirect))
       // Return a pending promise to prevent route from rendering
       return new Promise(() => {})
+    }
+
+    // Arrived with no session from a deliberate sign-out made where this
+    // page's storage is out of reach (an app's frame, such as settings
+    // revoking its own session or closing the account): forget the network
+    // sign-ins this browser remembers. A visitor still signed in left above,
+    // so a link carrying the mark cannot clear theirs.
+    if (search.signedout) {
+      forget()
     }
 
     // Not authenticated, allow login page to render

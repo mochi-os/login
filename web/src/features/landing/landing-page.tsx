@@ -71,7 +71,7 @@ function MochiLogo({
 export function LandingPage() {
   const { t } = useLingui()
   const search = useSearch({ from: '/' }) as Record<string, string | undefined>
-  const { redirect, reauth } = search
+  const { redirect, reauth, signedout } = search
 
   const [dialogOpen, setDialogOpen] = useState(false)
   const [step, setStep] = useState<'email' | 'verification'>('email')
@@ -102,23 +102,26 @@ export function LandingPage() {
 
   const userEmail = useAuthStore((s) => s.user?.email)
 
-  // reauth is a one-shot signal (server bounce or auth-manager logout); strip
-  // it once consumed so reloads don't re-clear auth and the router's JSON
-  // search serialization doesn't rewrite it as ?reauth=%221%22.
+  // reauth and signedout are one-shot signals (server bounce or auth-manager
+  // logout; a deliberate sign-out from an app's frame); strip them once
+  // consumed so reloads don't re-clear auth or forget a server typed since,
+  // and the router's JSON search serialization doesn't rewrite them as
+  // ?reauth=%221%22.
   useEffect(() => {
     if (redirect || reauth) {
       setDialogOpen(true)
     }
-    if (reauth) {
+    if (reauth || signedout) {
       const params = new URLSearchParams(window.location.search)
       params.delete('reauth')
+      params.delete('signedout')
       const qs = params.toString()
       const next = qs
         ? `${window.location.pathname}?${qs}`
         : window.location.pathname
       window.history.replaceState({}, '', next + window.location.hash)
     }
-  }, [redirect, reauth])
+  }, [redirect, reauth, signedout])
 
   // Surface a callback error from the server (e.g. ?oauth_error=email_exists).
   // Stored in state and rendered as a persistent alert inside the dialog so

@@ -15,6 +15,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const state = vi.hoisted(() => ({
   get: vi.fn(),
   session: vi.fn(),
+  search: {} as Record<string, string>,
 }))
 
 vi.mock('@mochi/web', async (original) => ({
@@ -28,7 +29,7 @@ vi.mock('@/services/auth-service', async (original) => ({
 // The pages read their search and navigate; the routes themselves are real.
 vi.mock('@tanstack/react-router', async (original) => ({
   ...(await original<typeof import('@tanstack/react-router')>()),
-  useSearch: () => ({}),
+  useSearch: () => state.search,
   useNavigate: () => vi.fn(),
   Link: ({ children }: { children: ReactNode }) => <a>{children}</a>,
 }))
@@ -99,7 +100,8 @@ describe('sign-in page', () => {
     try {
       localStorage.setItem('mochi:login:mastodon', 'mastodon.social')
       localStorage.setItem('mochi:language', 'de')
-      void (Route.options.beforeLoad as unknown as BeforeLoad)({
+      state.session.mockResolvedValue(null)
+      await (Route.options.beforeLoad as unknown as BeforeLoad)({
         search: {},
         context: { queryClient: client() },
       })
@@ -107,12 +109,36 @@ describe('sign-in page', () => {
       expect(localStorage.getItem('mochi:login:mastodon')).toBe(
         'mastodon.social'
       )
-      void (Route.options.beforeLoad as unknown as BeforeLoad)({
+      await (Route.options.beforeLoad as unknown as BeforeLoad)({
         search: { signedout: '1' },
         context: { queryClient: client() },
       })
       expect(localStorage.getItem('mochi:login:mastodon')).toBeNull()
       expect(localStorage.getItem('mochi:language')).toBe('de')
+    } finally {
+      Route.options.component = component
+      localStorage.clear()
+    }
+  })
+
+  it('keeps what a visitor still signed in remembers, whoever linked them to a sign-out', async () => {
+    const component = Route.options.component
+    Route.options.component = Object.assign(() => null, {
+      preload: async () => {},
+    })
+    try {
+      localStorage.setItem('mochi:login:mastodon', 'mastodon.social')
+      state.session.mockResolvedValue({ closing: false, hasIdentity: true })
+      void (Route.options.beforeLoad as unknown as BeforeLoad)({
+        search: { signedout: '1' },
+        context: { queryClient: client() },
+      })
+      // The visitor leaves for their apps, the remembered server kept.
+      await waitFor(() => expect(state.session).toHaveBeenCalled())
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      expect(localStorage.getItem('mochi:login:mastodon')).toBe(
+        'mastodon.social'
+      )
     } finally {
       Route.options.component = component
       localStorage.clear()
@@ -136,6 +162,27 @@ describe('sign-in page', () => {
 })
 
 describe('landing page', () => {
+  it('takes the sign-out mark from the address once read, so a reload forgets nothing typed since', async () => {
+    state.get.mockReset().mockResolvedValue(methods)
+    i18n.load('en', {})
+    i18n.activate('en')
+    window.history.replaceState({}, '', '/?signedout=1&lang=de')
+    state.search = { signedout: '1', lang: 'de' }
+    try {
+      render(
+        <I18nProvider i18n={i18n}>
+          <QueryClientProvider client={client()}>
+            <LandingPage />
+          </QueryClientProvider>
+        </I18nProvider>
+      )
+      await waitFor(() => expect(window.location.search).toBe('?lang=de'))
+    } finally {
+      state.search = {}
+      window.history.replaceState({}, '', '/')
+    }
+  })
+
   it("lists the apps in the order of the reader's own names for them", async () => {
     state.get.mockReset().mockResolvedValue(methods)
     // A language whose name for Wikis sorts before every other.
