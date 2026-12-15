@@ -194,6 +194,36 @@ describe('landing page', () => {
     }
   })
 
+  // A signed-in visitor sent here to be told a network account was not
+  // added goes on once told; the sign-in dialog a redirect opens for anyone
+  // else would stand behind the notice, with nothing to sign in to.
+  it('opens no sign-in dialog for a visitor told a network account was not added', async () => {
+    state.get.mockReset().mockResolvedValue(methods)
+    i18n.load('en', {})
+    i18n.activate('en')
+    const page = (search: Record<string, string>) => {
+      state.search = search
+      return render(
+        <I18nProvider i18n={i18n}>
+          <QueryClientProvider client={client()}>
+            <LandingPage />
+          </QueryClientProvider>
+        </I18nProvider>
+      )
+    }
+    try {
+      // CONTROL: a redirect alone opens it.
+      const plain = page({ redirect: '/feeds/' })
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeNull())
+      plain.unmount()
+      page({ redirect: '/feeds/', missed: 'bluesky' })
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      expect(screen.queryByRole('dialog')).toBeNull()
+    } finally {
+      state.search = {}
+    }
+  })
+
   it("lists the apps in the order of the reader's own names for them", async () => {
     state.get.mockReset().mockResolvedValue(methods)
     // A language whose name for Wikis sorts before every other.

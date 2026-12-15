@@ -7,6 +7,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AuthMethodsResponse } from '@/api/types/auth'
 import {
   forget,
+  hold,
   oauthEnabled,
   oauthProviderKeys,
   oauthProviders,
@@ -182,5 +183,11 @@ describe('forget', () => {
     expect(remembered('bluesky')).toBe('')
     expect(localStorage.getItem('mochi:language')).toBe('de')
     localStorage.clear()
+  })
+
+  it('drops the network sign-in the tab held for a login it never finished', () => {
+    hold('mastodon')
+    forget()
+    expect(sessionStorage.getItem('mochi:network')).toBeNull()
   })
 })

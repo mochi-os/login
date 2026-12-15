@@ -72,7 +72,7 @@ function MochiLogo({
 export function LandingPage() {
   const { t } = useLingui()
   const search = useSearch({ from: '/' }) as Record<string, string | undefined>
-  const { redirect, reauth, signedout } = search
+  const { redirect, reauth, signedout, missed } = search
 
   const [dialogOpen, setDialogOpen] = useState(false)
   const [step, setStep] = useState<'email' | 'verification'>('email')
@@ -109,7 +109,9 @@ export function LandingPage() {
   // and the router's JSON search serialization doesn't rewrite them as
   // ?reauth=%221%22.
   useEffect(() => {
-    if (redirect || reauth) {
+    // A signed-in visitor told a network account was not added (missed)
+    // goes on to redirect once told: there is nothing to sign in to.
+    if ((redirect || reauth) && missed === undefined) {
       setDialogOpen(true)
     }
     if (reauth || signedout) {
@@ -122,7 +124,7 @@ export function LandingPage() {
         : window.location.pathname
       window.history.replaceState({}, '', next + window.location.hash)
     }
-  }, [redirect, reauth, signedout])
+  }, [redirect, reauth, signedout, missed])
 
   // Surface a callback error from the server (e.g. ?oauth_error=email_exists).
   // Stored in state and rendered as a persistent alert inside the dialog so

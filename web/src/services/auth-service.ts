@@ -25,7 +25,8 @@ import {
 } from '@/api/auth'
 import endpoints from '@/api/endpoints'
 import { useAuthStore } from '@/stores/auth-store'
-import { release } from '@/lib/oauth-providers'
+import { type OAuthProvider } from '@/api/types/auth'
+import { networkOf, release } from '@/lib/oauth-providers'
 
 // Complete authentication (email verify, MFA, passkey, recovery). The server
 // sets the session cookie; app tokens are injected into HTML at page load, not
@@ -36,7 +37,11 @@ import { release } from '@/lib/oauth-providers'
 // the network account the tab's held sign-in carried was not added (another
 // user holds it, or a racing login spent it), which the page says before it
 // leaves (the store's leave).
-const completeAuth = (response: { name?: string; joined?: boolean }): void => {
+const completeAuth = (response: {
+  name?: string
+  joined?: boolean
+  network?: string
+}): void => {
   const email = useAuthStore.getState().user?.email
   const user: AuthUser = {
     ...(email ? { email } : {}),
@@ -46,7 +51,26 @@ const completeAuth = (response: { name?: string; joined?: boolean }): void => {
   const held = release()
   useAuthStore.getState().setAuth(user)
   useAuthStore.getState().clearMfa()
-  useAuthStore.getState().setMissed(response.joined === false ? held : null)
+  useAuthStore.getState().setMissed(missedNetwork(response, held))
+}
+
+// missedNetwork is the network whose account the login did not add, if any:
+// the tab's held one, or the one the server names where the tab held none,
+// when joined is false; and the tab's held one where the server joined
+// another network's account in its place. The browser's cookie names the
+// last sign-in any of its tabs began, so another tab's may replace this one's.
+export const missedNetwork = (
+  response: { joined?: boolean; network?: string },
+  held: OAuthProvider | null
+): OAuthProvider | null => {
+  const named = networkOf(response.network)
+  if (response.joined === false) {
+    return held ?? named
+  }
+  if (response.joined === true && held && named && named !== held) {
+    return held
+  }
+  return null
 }
 
 type Identity = {

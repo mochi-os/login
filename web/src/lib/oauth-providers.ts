@@ -97,6 +97,8 @@ export function forget(): void {
   } catch {
     /* no storage: nothing was remembered */
   }
+  // And the network sign-in the tab held for a login it never finished.
+  release()
 }
 
 // The network a sign-in with an account nobody holds yet came back from
@@ -120,14 +122,21 @@ export function release(): OAuthProvider | null {
   try {
     const value = sessionStorage.getItem(heldKey)
     sessionStorage.removeItem(heldKey)
-    return (
-      oauthProviderKeys.find(
-        (key) => key === value && providerAsks(key) !== null
-      ) ?? null
-    )
+    return networkOf(value)
   } catch {
     return null
   }
+}
+
+// networkOf is value as one of the networks a sign-in can wait on (Mastodon,
+// Bluesky), or null for anything else: what the server or an address names is
+// shown only as one of them.
+export function networkOf(value: string | null | undefined): OAuthProvider | null {
+  return (
+    oauthProviderKeys.find(
+      (key) => key === value && providerAsks(key) !== null
+    ) ?? null
+  )
 }
 
 export const oauthProviders: ReadonlyArray<{

@@ -29,8 +29,10 @@ export interface VerifyCodeResponse {
   message?: string
   // Whether a completed login added the network account a pending Mastodon
   // or Bluesky sign-in carried; absent when it carried none. The same on
-  // every completed login.
+  // every completed login. network names the network of the account it
+  // carried, where the server still knew it.
   joined?: boolean
+  network?: string
   // MFA fields
   mfa?: boolean
   partial?: string
@@ -91,6 +93,7 @@ export interface MfaRequest {
 export interface MfaResponse {
   name?: string
   joined?: boolean
+  network?: string
   mfa?: boolean
   partial?: string
   remaining?: string[]
@@ -106,6 +109,7 @@ export interface PasskeyLoginBeginResponse {
 export interface PasskeyLoginFinishResponse {
   name?: string
   joined?: boolean
+  network?: string
   mfa?: boolean
   partial?: string
   remaining?: string[]
@@ -120,4 +124,5 @@ export interface RecoveryLoginRequest {
 export interface RecoveryLoginResponse {
   name?: string
   joined?: boolean
+  network?: string
 }

@@ -7,7 +7,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { discardSession, takeSession } from '@/services/auth-service'
 import { methodsQuery } from '@/api/auth'
 import { useAuthStore } from '@/stores/auth-store'
-import { forget } from '@/lib/oauth-providers'
+import { forget, networkOf, release } from '@/lib/oauth-providers'
 import { appUrl, safeRedirect } from '@/lib/redirect'
 import { LandingPage } from '@/features/landing/landing-page'
 
@@ -15,6 +15,7 @@ const searchSchema = z.object({
   redirect: z.string().optional(),
   reauth: z.coerce.string().optional(),
   signedout: z.coerce.string().optional(),
+  missed: z.coerce.string().optional(),
 })
 
 export const Route = createFileRoute('/')({
@@ -58,16 +59,29 @@ export const Route = createFileRoute('/')({
         return new Promise(() => {})
       }
 
-      if (!session.hasIdentity) {
-        const params = search.redirect
-          ? `?redirect=${encodeURIComponent(search.redirect)}`
-          : ''
-        window.location.replace(appUrl(`identity${params}`))
-        return new Promise(() => {})
+      const onward = session.hasIdentity
+        ? safeRedirect(search.redirect)
+        : appUrl(
+            `identity${search.redirect ? `?redirect=${encodeURIComponent(search.redirect)}` : ''}`
+          )
+
+      // A login made by redirect that did not add the network account its
+      // sign-in carried comes here on its way (the server's
+      // network_login_missed), with no answer to say so: the page says it,
+      // as for a login answered here, then goes on.
+      // A visitor already signed in has finished any login the tab held a
+      // network for, so it is spent here whether or not it was missed.
+      const held = release()
+      if (search.missed !== undefined) {
+        const missed = held ?? networkOf(search.missed)
+        if (missed) {
+          store.setMissed(missed)
+          store.leave(() => window.location.replace(onward))
+          return
+        }
       }
 
-      // Redirect to the requested page or default app
-      window.location.replace(safeRedirect(search.redirect))
+      window.location.replace(onward)
       // Return a pending promise to prevent route from rendering
       return new Promise(() => {})
     }

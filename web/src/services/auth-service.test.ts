@@ -30,6 +30,7 @@ const { routeTree } = await import('@/routeTree.gen')
 const { Route } = await import('@/routes/index')
 const { useAuthStore } = await import('@/stores/auth-store')
 const { hold } = await import('@/lib/oauth-providers')
+const { safeRedirect } = await import('@/lib/redirect')
 const {
   completeMfa,
   discardSession,
@@ -273,6 +274,36 @@ describe('a network account the login did not add', () => {
     expect(useAuthStore.getState().missed).toBeNull()
   })
 
+  // The browser's cookie names the last sign-in any of its tabs began, so
+  // another tab's may have replaced this one's: the server names the network
+  // it acted on.
+  it("names the tab's held network where the server joined another's in its place", async () => {
+    hold('mastodon')
+    answer({ name: 'Ann', joined: true, network: 'bluesky' })
+    await verifyCode('123456')
+    expect(useAuthStore.getState().missed).toBe('mastodon')
+  })
+
+  it('is not recorded when the server joined the held network', async () => {
+    hold('bluesky')
+    answer({ name: 'Ann', joined: true, network: 'bluesky' })
+    await verifyCode('123456')
+    expect(useAuthStore.getState().missed).toBeNull()
+  })
+
+  it('names the network the server names where the tab held none', async () => {
+    answer({ name: 'Ann', joined: false, network: 'bluesky' })
+    await verifyCode('123456')
+    expect(useAuthStore.getState().missed).toBe('bluesky')
+  })
+
+  it("names the tab's held network over the one the server names", async () => {
+    hold('mastodon')
+    answer({ name: 'Ann', joined: false, network: 'bluesky' })
+    await verifyCode('123456')
+    expect(useAuthStore.getState().missed).toBe('mastodon')
+  })
+
   it('stays held through a second factor, which completes the login', async () => {
     hold('mastodon')
     state.post.mockImplementation((path: string) => {
@@ -305,5 +336,69 @@ describe('a network account the login did not add', () => {
     await reloaded.verifyCode('123456')
     expect(store.getState().missed).toBe('mastodon')
     expect(held()).toBeNull()
+  })
+})
+
+// A login made by redirect (an OAuth provider, or an OAuth second factor) has
+// no answer to read: the server sends it by the sign-in page, with ?missed=,
+// when the network account it carried was not added.
+describe('a login made by redirect that did not add its network account', () => {
+  const held = () => sessionStorage.getItem('mochi:network')
+  const queryClient = () =>
+    new QueryClient({ defaultOptions: { queries: { retry: false } } })
+
+  beforeEach(() => {
+    sessionStorage.clear()
+    useAuthStore.setState({ missed: null, next: null })
+  })
+
+  it('is told on the sign-in page, and goes on only once told', async () => {
+    const replace = vi.fn()
+    vi.stubGlobal('location', { ...window.location, replace })
+    try {
+      const loading = beforeLoad(
+        { missed: 'bluesky', redirect: '/feeds/' },
+        queryClient()
+      )
+      answer.resolve(signedIn)
+      await loading
+      expect(useAuthStore.getState().missed).toBe('bluesky')
+      expect(replace).not.toHaveBeenCalled()
+      useAuthStore.getState().proceed()
+      expect(replace).toHaveBeenCalledWith(safeRedirect('/feeds/'))
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it("names the tab's held network, and spends it", async () => {
+    hold('mastodon')
+    const replace = vi.fn()
+    vi.stubGlobal('location', { ...window.location, replace })
+    try {
+      const loading = beforeLoad({ missed: 'bluesky' }, queryClient())
+      answer.resolve(signedIn)
+      await loading
+      expect(useAuthStore.getState().missed).toBe('mastodon')
+      expect(held()).toBeNull()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('spends a network the tab still held when a signed-in visitor arrives with nothing missed', async () => {
+    hold('mastodon')
+    const replace = vi.fn()
+    vi.stubGlobal('location', { ...window.location, replace })
+    try {
+      void beforeLoad({}, queryClient())
+      answer.resolve(signedIn)
+      await settle()
+      expect(replace).toHaveBeenCalled()
+      expect(useAuthStore.getState().missed).toBeNull()
+      expect(held()).toBeNull()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
