@@ -30,7 +30,7 @@ const { routeTree } = await import('@/routeTree.gen')
 const { Route } = await import('@/routes/index')
 const { useAuthStore } = await import('@/stores/auth-store')
 const { hold } = await import('@/lib/oauth-providers')
-const { safeRedirect } = await import('@/lib/redirect')
+const { appUrl, safeRedirect } = await import('@/lib/redirect')
 const {
   completeMfa,
   discardSession,
@@ -381,6 +381,65 @@ describe('a login made by redirect that did not add its network account', () => 
       await loading
       expect(useAuthStore.getState().missed).toBe('mastodon')
       expect(held()).toBeNull()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it("names the tab's held network where another was joined in its place", async () => {
+    hold('mastodon')
+    const replace = vi.fn()
+    vi.stubGlobal('location', { ...window.location, replace })
+    try {
+      const loading = beforeLoad(
+        { joined: 'bluesky', redirect: '/feeds/' },
+        queryClient()
+      )
+      answer.resolve(signedIn)
+      await loading
+      expect(useAuthStore.getState().missed).toBe('mastodon')
+      expect(held()).toBeNull()
+      expect(replace).not.toHaveBeenCalled()
+      useAuthStore.getState().proceed()
+      expect(replace).toHaveBeenCalledWith(safeRedirect('/feeds/'))
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('goes straight on where the network joined is the one the tab held, and spends it', async () => {
+    hold('bluesky')
+    const replace = vi.fn()
+    vi.stubGlobal('location', { ...window.location, replace })
+    try {
+      void beforeLoad({ joined: 'bluesky', redirect: '/feeds/' }, queryClient())
+      answer.resolve(signedIn)
+      await settle()
+      expect(useAuthStore.getState().missed).toBeNull()
+      expect(replace).toHaveBeenCalledWith(safeRedirect('/feeds/'))
+      expect(held()).toBeNull()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('is told before a closing account goes on to be reactivated', async () => {
+    const replace = vi.fn()
+    vi.stubGlobal('location', { ...window.location, replace })
+    try {
+      const loading = beforeLoad(
+        { missed: 'bluesky', redirect: '/feeds/' },
+        queryClient()
+      )
+      answer.resolve({
+        ...signedIn,
+        user: { ...signedIn.user, status: 'closing' },
+      })
+      await loading
+      expect(useAuthStore.getState().missed).toBe('bluesky')
+      expect(replace).not.toHaveBeenCalled()
+      useAuthStore.getState().proceed()
+      expect(replace).toHaveBeenCalledWith(appUrl('closing'))
     } finally {
       vi.unstubAllGlobals()
     }

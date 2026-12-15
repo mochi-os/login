@@ -72,7 +72,11 @@ function MochiLogo({
 export function LandingPage() {
   const { t } = useLingui()
   const search = useSearch({ from: '/' }) as Record<string, string | undefined>
-  const { redirect, reauth, signedout, missed } = search
+  const { redirect, reauth, signedout, missed, joined } = search
+  // A signed-in visitor told a network account was not added, on the way
+  // from a login made by redirect (the route's missed or joined): there is
+  // nothing to sign in to, and nothing the address asks of a sign-in is done.
+  const telling = missed !== undefined || joined !== undefined
 
   const [dialogOpen, setDialogOpen] = useState(false)
   const [step, setStep] = useState<'email' | 'verification'>('email')
@@ -109,9 +113,8 @@ export function LandingPage() {
   // and the router's JSON search serialization doesn't rewrite them as
   // ?reauth=%221%22.
   useEffect(() => {
-    // A signed-in visitor told a network account was not added (missed)
-    // goes on to redirect once told: there is nothing to sign in to.
-    if ((redirect || reauth) && missed === undefined) {
+    // A signed-in visitor being told goes on to redirect once told.
+    if ((redirect || reauth) && !telling) {
       setDialogOpen(true)
     }
     if (reauth || signedout) {
@@ -124,12 +127,15 @@ export function LandingPage() {
         : window.location.pathname
       window.history.replaceState({}, '', next + window.location.hash)
     }
-  }, [redirect, reauth, signedout, missed])
+  }, [redirect, reauth, signedout, telling])
 
   // Surface a callback error from the server (e.g. ?oauth_error=email_exists).
   // Stored in state and rendered as a persistent alert inside the dialog so
   // it survives the post-redirect page flash and the dialog opening.
   useEffect(() => {
+    if (telling) {
+      return
+    }
     const params = new URLSearchParams(window.location.search)
     const network = params.get('network')
     if (network === 'mastodon' || network === 'bluesky') {
@@ -168,7 +174,7 @@ export function LandingPage() {
 
     window.history.replaceState({}, '', next + window.location.hash)
     setDialogOpen(true)
-  }, [])
+  }, [telling])
 
   const handleOauthLogin = async (provider: OAuthProvider) => {
     if (providerAsks(provider)) {

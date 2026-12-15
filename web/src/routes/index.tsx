@@ -4,10 +4,14 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { z } from 'zod'
 import { createFileRoute } from '@tanstack/react-router'
-import { discardSession, takeSession } from '@/services/auth-service'
+import {
+  discardSession,
+  missedNetwork,
+  takeSession,
+} from '@/services/auth-service'
 import { methodsQuery } from '@/api/auth'
 import { useAuthStore } from '@/stores/auth-store'
-import { forget, networkOf, release } from '@/lib/oauth-providers'
+import { forget, release } from '@/lib/oauth-providers'
 import { appUrl, safeRedirect } from '@/lib/redirect'
 import { LandingPage } from '@/features/landing/landing-page'
 
@@ -16,6 +20,7 @@ const searchSchema = z.object({
   reauth: z.coerce.string().optional(),
   signedout: z.coerce.string().optional(),
   missed: z.coerce.string().optional(),
+  joined: z.coerce.string().optional(),
 })
 
 export const Route = createFileRoute('/')({
@@ -52,28 +57,32 @@ export const Route = createFileRoute('/')({
     // reauth check above.
     const session = await takeSession()
     if (session) {
-      // Account pending closure: route to the reactivation interstitial
-      // rather than into the app.
-      if (session.closing) {
-        window.location.replace(appUrl('closing'))
-        return new Promise(() => {})
-      }
+      // Account pending closure: on to the reactivation interstitial rather
+      // than into the app.
+      const onward = session.closing
+        ? appUrl('closing')
+        : session.hasIdentity
+          ? safeRedirect(search.redirect)
+          : appUrl(
+              `identity${search.redirect ? `?redirect=${encodeURIComponent(search.redirect)}` : ''}`
+            )
 
-      const onward = session.hasIdentity
-        ? safeRedirect(search.redirect)
-        : appUrl(
-            `identity${search.redirect ? `?redirect=${encodeURIComponent(search.redirect)}` : ''}`
-          )
-
-      // A login made by redirect that did not add the network account its
-      // sign-in carried comes here on its way (the server's
-      // network_login_missed), with no answer to say so: the page says it,
-      // as for a login answered here, then goes on.
+      // A login made by redirect that carried a pending network sign-in
+      // comes here on its way (the server's network_login_redirect), with
+      // no answer to say what became of it: missed, the network of one not
+      // joined, or joined, the network of one joined, perhaps another tab's
+      // in place of this one's. The page says, as for a login answered
+      // here, that an account was not added, then goes on.
       // A visitor already signed in has finished any login the tab held a
       // network for, so it is spent here whether or not it was missed.
       const held = release()
-      if (search.missed !== undefined) {
-        const missed = held ?? networkOf(search.missed)
+      if (search.missed !== undefined || search.joined !== undefined) {
+        const missed = missedNetwork(
+          search.missed !== undefined
+            ? { joined: false, network: search.missed }
+            : { joined: true, network: search.joined },
+          held
+        )
         if (missed) {
           store.setMissed(missed)
           store.leave(() => window.location.replace(onward))

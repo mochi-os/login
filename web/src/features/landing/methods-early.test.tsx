@@ -216,7 +216,12 @@ describe('landing page', () => {
       const plain = page({ redirect: '/feeds/' })
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeNull())
       plain.unmount()
-      page({ redirect: '/feeds/', missed: 'bluesky' })
+      const missed = page({ redirect: '/feeds/', missed: 'bluesky' })
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      expect(screen.queryByRole('dialog')).toBeNull()
+      missed.unmount()
+      // Nor for one told the network joined was not the one the tab held.
+      page({ redirect: '/feeds/', joined: 'bluesky' })
       await new Promise((resolve) => setTimeout(resolve, 50))
       expect(screen.queryByRole('dialog')).toBeNull()
     } finally {
@@ -420,6 +425,20 @@ describe('a network account the login did not add', () => {
       )
     } finally {
       window.history.replaceState({}, '', '/')
+    }
+  })
+
+  it('is not held from an address a signed-in visitor is told on', async () => {
+    window.history.replaceState({}, '', '/?missed=mastodon&network=bluesky')
+    state.search = { missed: 'mastodon' }
+    try {
+      show(<LandingPage />)
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      expect(sessionStorage.getItem('mochi:network')).toBeNull()
+      expect(screen.queryByRole('dialog')).toBeNull()
+    } finally {
+      window.history.replaceState({}, '', '/')
+      state.search = {}
     }
   })
 
