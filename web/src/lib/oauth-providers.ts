@@ -99,6 +99,37 @@ export function forget(): void {
   }
 }
 
+// The network a sign-in with an account nobody holds yet came back from
+// (?network=), whose account the login now under way should add. Kept for the
+// tab, as that login may cross full page loads (/codes) before it completes;
+// where storage is refused nothing is held, and the login goes on without
+// saying whether the account was added.
+const heldKey = 'mochi:network'
+
+export function hold(provider: OAuthProvider): void {
+  try {
+    sessionStorage.setItem(heldKey, provider)
+  } catch {
+    /* no storage: nothing is held */
+  }
+}
+
+// release answers the held network and drops it: every completed login spends
+// it, whether or not it added the account.
+export function release(): OAuthProvider | null {
+  try {
+    const value = sessionStorage.getItem(heldKey)
+    sessionStorage.removeItem(heldKey)
+    return (
+      oauthProviderKeys.find(
+        (key) => key === value && providerAsks(key) !== null
+      ) ?? null
+    )
+  } catch {
+    return null
+  }
+}
+
 export const oauthProviders: ReadonlyArray<{
   key: OAuthProvider
   label: string

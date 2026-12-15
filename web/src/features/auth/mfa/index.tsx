@@ -76,15 +76,17 @@ export function Mfa() {
     const store = useAuthStore.getState()
     const targetPath = safeRedirect(redirectTo)
 
-    if (store.hasIdentity) {
-      window.location.href = targetPath
-    } else {
-      navigate({
-        to: '/identity',
-        search: { redirect: targetPath },
-        replace: true,
-      })
-    }
+    store.leave(() => {
+      if (store.hasIdentity) {
+        window.location.href = targetPath
+      } else {
+        navigate({
+          to: '/identity',
+          search: { redirect: targetPath },
+          replace: true,
+        })
+      }
+    })
   }
 
   const handleCancel = () => {

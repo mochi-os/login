@@ -121,18 +121,20 @@ export function UserAuthForm({
 
   // Handle successful login completion
   async function handleLoginSuccess() {
-    const { hasIdentity } = useAuthStore.getState()
+    const { hasIdentity, leave } = useAuthStore.getState()
     const targetPath = safeRedirect(redirectTo)
 
-    if (hasIdentity) {
-      window.location.href = targetPath
-    } else {
-      const identityParams =
-        targetPath && targetPath !== '/'
-          ? `?redirect=${encodeURIComponent(targetPath)}`
-          : ''
-      window.location.replace(appUrl(`identity${identityParams}`))
-    }
+    leave(() => {
+      if (hasIdentity) {
+        window.location.href = targetPath
+      } else {
+        const identityParams =
+          targetPath && targetPath !== '/'
+            ? `?redirect=${encodeURIComponent(targetPath)}`
+            : ''
+        window.location.replace(appUrl(`identity${identityParams}`))
+      }
+    })
   }
 
   // Handle MFA redirect

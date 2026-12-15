@@ -29,8 +29,14 @@ vi.mock('@simplewebauthn/browser', async () => {
 const { routeTree } = await import('@/routeTree.gen')
 const { Route } = await import('@/routes/index')
 const { useAuthStore } = await import('@/stores/auth-store')
-const { discardSession, passkeyLogin, prefetchSignIn } =
-  await import('@/services/auth-service')
+const { hold } = await import('@/lib/oauth-providers')
+const {
+  completeMfa,
+  discardSession,
+  passkeyLogin,
+  prefetchSignIn,
+  verifyCode,
+} = await import('@/services/auth-service')
 
 type BeforeLoad = (options: {
   search: Record<string, string>
@@ -216,5 +222,88 @@ describe('passkey sign-in', () => {
       ceremony: 'c1',
       id: 'credential',
     })
+  })
+})
+
+// A login that carried a pending Mastodon or Bluesky sign-in answers whether
+// it added the account; the page holds which network it was.
+describe('a network account the login did not add', () => {
+  const held = () => sessionStorage.getItem('mochi:network')
+
+  // Each completion answers as given, the first factor too.
+  const answer = (body: Record<string, unknown>) =>
+    state.post.mockImplementation((path: string) =>
+      path === '/_/auth/verify'
+        ? Promise.resolve(body)
+        : Promise.reject(new Error(`unexpected ${path}`))
+    )
+
+  beforeEach(() => {
+    sessionStorage.clear()
+    useAuthStore.setState({ missed: null, next: null })
+  })
+
+  it('is recorded when the login answers joined false, and the held network spent', async () => {
+    hold('mastodon')
+    answer({ name: 'Ann', joined: false })
+    await verifyCode('123456')
+    expect(useAuthStore.getState().missed).toBe('mastodon')
+    expect(held()).toBeNull()
+  })
+
+  it('is not recorded when the login added it, and the held network spent', async () => {
+    hold('bluesky')
+    answer({ name: 'Ann', joined: true })
+    await verifyCode('123456')
+    expect(useAuthStore.getState().missed).toBeNull()
+    expect(held()).toBeNull()
+  })
+
+  it('is not recorded when the login carried no sign-in, and the held network spent', async () => {
+    hold('bluesky')
+    answer({ name: 'Ann' })
+    await verifyCode('123456')
+    expect(useAuthStore.getState().missed).toBeNull()
+    expect(held()).toBeNull()
+  })
+
+  it('is not recorded when no network was held', async () => {
+    answer({ name: 'Ann', joined: false })
+    await verifyCode('123456')
+    expect(useAuthStore.getState().missed).toBeNull()
+  })
+
+  it('stays held through a second factor, which completes the login', async () => {
+    hold('mastodon')
+    state.post.mockImplementation((path: string) => {
+      if (path === '/_/auth/verify') {
+        return Promise.resolve({
+          mfa: true,
+          partial: 'p',
+          remaining: ['totp'],
+        })
+      }
+      if (path === '/_/auth/methods') {
+        return Promise.resolve({ name: 'Ann', joined: false })
+      }
+      return Promise.reject(new Error(`unexpected ${path}`))
+    })
+    await verifyCode('123456')
+    expect(held()).toBe('mastodon')
+    await completeMfa('totp', '654321')
+    expect(useAuthStore.getState().missed).toBe('mastodon')
+    expect(held()).toBeNull()
+  })
+
+  // The second factor is a page of its own (/codes), reached by a full load.
+  it('stays held across a reload', async () => {
+    hold('mastodon')
+    vi.resetModules()
+    const reloaded = await import('@/services/auth-service')
+    const store = (await import('@/stores/auth-store')).useAuthStore
+    answer({ name: 'Ann', joined: false })
+    await reloaded.verifyCode('123456')
+    expect(store.getState().missed).toBe('mastodon')
+    expect(held()).toBeNull()
   })
 })

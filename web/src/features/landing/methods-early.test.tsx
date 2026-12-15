@@ -8,19 +8,21 @@ import type { ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createHash } from 'node:crypto'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const state = vi.hoisted(() => ({
   get: vi.fn(),
+  post: vi.fn(),
   session: vi.fn(),
+  navigate: vi.fn(),
   search: {} as Record<string, string>,
 }))
 
 vi.mock('@mochi/web', async (original) => ({
   ...(await original<typeof import('@mochi/web')>()),
-  requestHelpers: { get: state.get, post: vi.fn() },
+  requestHelpers: { get: state.get, post: state.post },
 }))
 vi.mock('@/services/auth-service', async (original) => ({
   ...(await original<typeof import('@/services/auth-service')>()),
@@ -30,16 +32,25 @@ vi.mock('@/services/auth-service', async (original) => ({
 vi.mock('@tanstack/react-router', async (original) => ({
   ...(await original<typeof import('@tanstack/react-router')>()),
   useSearch: () => state.search,
-  useNavigate: () => vi.fn(),
+  useNavigate: () => state.navigate,
   Link: ({ children }: { children: ReactNode }) => <a>{children}</a>,
+  Outlet: () => null,
+}))
+vi.mock('@simplewebauthn/browser', () => ({
+  startAuthentication: async () => ({ id: 'credential' }),
 }))
 
 const { Route } = await import('@/routes/index')
+const { Route: Root } = await import('@/routes/__root')
 const { methodsQuery } = await import('@/api/auth')
 const { OauthButtons } =
   await import('@/features/auth/components/oauth-buttons')
 const { LandingPage } = await import('@/features/landing/landing-page')
 const { Mfa } = await import('@/features/auth/mfa')
+const { Recovery } = await import('@/features/auth/recovery')
+const { UserAuthForm } =
+  await import('@/features/auth/sign-in/components/user-auth-form')
+const { hold } = await import('@/lib/oauth-providers')
 const { useAuthStore } = await import('@/stores/auth-store')
 
 // The id Lingui gives a message with no context: its source, hashed.
@@ -252,4 +263,164 @@ describe('second factor page', () => {
     // Never a sentence built from the factors' names.
     expect(screen.queryByText(/^Enter your/)).toBeNull()
   })
+})
+
+// THE POINT: a login that carried a Mastodon or Bluesky sign-in, and did not
+// add its account (another user holds it, or a racing login spent it), signed
+// the user in and said nothing. It still signs them in, then says so.
+describe('a network account the login did not add', () => {
+  const went = vi.fn()
+  const notice =
+    'Your Mastodon account was not added. Sign in with it again to add it.'
+  const Shell = Root.options.component as () => ReactNode
+
+  // The page, in the root every page renders in.
+  const show = (page: ReactNode) =>
+    render(
+      <I18nProvider i18n={i18n}>
+        <QueryClientProvider client={client()}>
+          {page}
+          <Shell />
+        </QueryClientProvider>
+      </I18nProvider>
+    )
+
+  // Where a full-page navigation goes, which jsdom cannot follow.
+  const follow = () => {
+    const href = window.location.href
+    vi.stubGlobal('location', {
+      ...window.location,
+      replace: went,
+      get href() {
+        return href
+      },
+      set href(url: string) {
+        went(url)
+      },
+    })
+  }
+
+  // The server's answers, the completed login's as given.
+  const answer = (completion: Record<string, unknown>) =>
+    state.post.mockImplementation((path: string) => {
+      switch (path) {
+        case '/_/auth/begin':
+          return Promise.resolve({ methods: ['email'], allowed: ['email'] })
+        case '/_/auth/code':
+          return Promise.resolve({ status: 'ok' })
+        case '/_/auth/passkey/begin':
+          return Promise.resolve({ ceremony: 'c1', options: {} })
+        case '/_/auth/verify':
+        case '/_/auth/passkey/finish':
+        case '/_/auth/recovery':
+          return Promise.resolve({ name: 'Ann', ...completion })
+      }
+      return Promise.reject(new Error(`unexpected ${path}`))
+    })
+
+  // Every way a login completes on the web, each driven to its end.
+  const sites: Record<string, () => Promise<void>> = {
+    'the sign-in page, by passkey': async () => {
+      show(<LandingPage />)
+      fireEvent.click(screen.getByRole('button', { name: 'Sign up or log in' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Passkey' }))
+    },
+    'the sign-in form, by emailed code': async () => {
+      show(<UserAuthForm />)
+      fireEvent.change(screen.getByPlaceholderText('Email'), {
+        target: { value: 'ann@example.com' },
+      })
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+      await screen.findByText('Paste the login code you received by email')
+      fireEvent.change(screen.getByRole('textbox'), {
+        target: { value: '123456' },
+      })
+      fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
+    },
+    'the recovery page': async () => {
+      show(<Recovery />)
+      fireEvent.change(screen.getByPlaceholderText('Recovery code'), {
+        target: { value: 'code' },
+      })
+      fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
+    },
+    'the second factor page, by passkey': async () => {
+      useAuthStore.setState({
+        mfa: { required: true, partial: 'p', remaining: ['passkey'] },
+      })
+      show(<Mfa />)
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Verify with passkey' })
+      )
+    },
+  }
+
+  beforeEach(() => {
+    i18n.load('en', {})
+    i18n.activate('en')
+    state.get.mockReset().mockResolvedValue(methods)
+    state.post.mockReset()
+    state.navigate.mockReset()
+    state.search = {}
+    went.mockReset()
+    sessionStorage.clear()
+    useAuthStore.getState().clearAuth()
+    useAuthStore.setState({ missed: null, next: null })
+    // The root's toaster follows the system theme; jsdom has no media queries.
+    vi.stubGlobal('matchMedia', (media: string) => ({
+      matches: false,
+      media,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    }))
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('is held from the sign-in page the network sent the user back to', async () => {
+    window.history.replaceState({}, '', '/?network=bluesky')
+    try {
+      show(<LandingPage />)
+      await waitFor(() =>
+        expect(sessionStorage.getItem('mochi:network')).toBe('bluesky')
+      )
+    } finally {
+      window.history.replaceState({}, '', '/')
+    }
+  })
+
+  for (const [where, drive] of Object.entries(sites)) {
+    it(`is said on ${where}, which goes on only once it is read`, async () => {
+      follow()
+      hold('mastodon')
+      answer({ joined: false })
+      await drive()
+      await screen.findByText(notice)
+      expect(went).not.toHaveBeenCalled()
+      fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+      await waitFor(() => expect(went).toHaveBeenCalledWith('/'))
+      expect(went).toHaveBeenCalledTimes(1)
+      await waitFor(() => expect(screen.queryByText(notice)).toBeNull())
+    })
+  }
+
+  const atOnce: Array<[string, Record<string, unknown>, boolean]> = [
+    ['the login added the account', { joined: true }, true],
+    ['the login carried no sign-in', {}, true],
+    ['no network was held', { joined: false }, false],
+  ]
+  for (const [why, completion, holding] of atOnce) {
+    it(`is not said when ${why}, and the page goes on at once`, async () => {
+      follow()
+      if (holding) hold('mastodon')
+      answer(completion)
+      await sites['the recovery page']()
+      await waitFor(() => expect(went).toHaveBeenCalledWith('/'))
+      expect(screen.queryByRole('alertdialog')).toBeNull()
+    })
+  }
 })

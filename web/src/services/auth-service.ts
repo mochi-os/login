@@ -25,22 +25,28 @@ import {
 } from '@/api/auth'
 import endpoints from '@/api/endpoints'
 import { useAuthStore } from '@/stores/auth-store'
+import { release } from '@/lib/oauth-providers'
 
 // Complete authentication (email verify, MFA, passkey, recovery). The server
 // sets the session cookie; app tokens are injected into HTML at page load, not
 // returned here. Failure never reaches this point: the server refuses with an
 // HTTP error, which throws in the caller. The body also carries has_identity,
 // but the store derives hasIdentity from name, which the server sends exactly
-// when an identity exists, so nothing here reads the flag.
-const completeAuth = (response: { name?: string }): void => {
+// when an identity exists, so nothing here reads the flag. joined false says
+// the network account the tab's held sign-in carried was not added (another
+// user holds it, or a racing login spent it), which the page says before it
+// leaves (the store's leave).
+const completeAuth = (response: { name?: string; joined?: boolean }): void => {
   const email = useAuthStore.getState().user?.email
   const user: AuthUser = {
     ...(email ? { email } : {}),
     ...(response.name ? { name: response.name } : {}),
   }
 
+  const held = release()
   useAuthStore.getState().setAuth(user)
   useAuthStore.getState().clearMfa()
+  useAuthStore.getState().setMissed(response.joined === false ? held : null)
 }
 
 type Identity = {

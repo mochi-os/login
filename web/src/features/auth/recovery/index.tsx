@@ -63,16 +63,18 @@ export function Recovery() {
     const store = useAuthStore.getState()
     const targetPath = safeRedirect(redirectTo)
 
-    if (store.hasIdentity) {
-      window.location.href = targetPath
-    } else {
-      navigate({
-        to: '/identity',
-        search:
-          redirectTo && redirectTo !== '/' ? { redirect: redirectTo } : {},
-        replace: true,
-      })
-    }
+    store.leave(() => {
+      if (store.hasIdentity) {
+        window.location.href = targetPath
+      } else {
+        navigate({
+          to: '/identity',
+          search:
+            redirectTo && redirectTo !== '/' ? { redirect: redirectTo } : {},
+          replace: true,
+        })
+      }
+    })
   }
 
   const handleCancel = () => {

@@ -49,6 +49,7 @@ interface TotpLoginRequest {
 export interface TotpLoginResponse {
   // No token field: the server sets a session cookie and returns none.
   name?: string
+  joined?: boolean
   mfa?: boolean
   partial?: string
   remaining?: string[]

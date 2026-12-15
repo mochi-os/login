@@ -37,6 +37,7 @@ import { type OAuthProvider } from '@/api/types/auth'
 import { useAuthStore } from '@/stores/auth-store'
 import { oauthErrorMessage } from '@/lib/oauth-errors'
 import {
+  hold,
   oauthEnabled,
   oauthProviders,
   providerAsks,
@@ -131,6 +132,9 @@ export function LandingPage() {
     const network = params.get('network')
     if (network === 'mastodon' || network === 'bluesky') {
       setNetworkPending(network)
+      // Held for the tab until the login completes, to say if it did not add
+      // the account.
+      hold(network)
       params.delete('network')
       const qs = params.toString()
       window.history.replaceState(
@@ -207,19 +211,21 @@ export function LandingPage() {
       } else {
         toast.success(t`Logged in`)
 
-        const { hasIdentity } = useAuthStore.getState()
+        const { hasIdentity, leave } = useAuthStore.getState()
         const targetPath = safeRedirect(redirect)
 
-        if (hasIdentity) {
-          window.location.href = targetPath
-        } else {
-          const identityParams =
-            targetPath && targetPath !== '/'
-              ? `?redirect=${encodeURIComponent(targetPath)}`
-              : ''
+        leave(() => {
+          if (hasIdentity) {
+            window.location.href = targetPath
+          } else {
+            const identityParams =
+              targetPath && targetPath !== '/'
+                ? `?redirect=${encodeURIComponent(targetPath)}`
+                : ''
 
-          window.location.replace(appUrl(`identity${identityParams}`))
-        }
+            window.location.replace(appUrl(`identity${identityParams}`))
+          }
+        })
       }
     } catch (error) {
       const message = getErrorMessage(error, t`Passkey login failed`)

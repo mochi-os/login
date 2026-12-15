@@ -7,6 +7,7 @@ import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
 import { GeneralError, Toaster } from '@mochi/web'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
+import { NetworkNotice } from '@/features/auth/components/network-notice'
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
@@ -15,6 +16,7 @@ export const Route = createRootRouteWithContext<{
     return (
       <>
         <Outlet />
+        <NetworkNotice />
         <Toaster duration={5000} />
         {import.meta.env.MODE === 'development' && (
           <>
