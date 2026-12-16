@@ -13,6 +13,18 @@ export const appUrl = (path: string): string => {
   return (base === '/' ? '/login/' : base) + path
 }
 
+/** The second factor page's address for a full-page navigation: where to go
+ * once the login completes, and code, the server's reason for emailing no
+ * code where the email factor remains and it sent none, as its own sign-in
+ * redirect carries it. */
+export const further = (redirect?: string, code?: string): string => {
+  const query = new URLSearchParams()
+  if (code) query.set('code', code)
+  if (redirect && redirect !== '/') query.set('redirect', redirect)
+  const search = query.toString()
+  return appUrl(search ? `codes?${search}` : 'codes')
+}
+
 /** Whether a URL may be handed to a full-page navigation. Off-origin is fine —
  * an OAuth provider is the point — but the scheme must be one that navigates.
  * `javascript:` assigned to window.location.href executes, and this app is the

@@ -37,14 +37,16 @@ import { type OAuthProvider } from '@/api/types/auth'
 import { useAuthStore } from '@/stores/auth-store'
 import { oauthErrorMessage } from '@/lib/oauth-errors'
 import {
+  held,
   hold,
   oauthEnabled,
   oauthProviders,
   providerAsks,
+  release,
   startOauth,
 } from '@/lib/oauth-providers'
 import { NetworkSignIn } from '@/features/auth/components/network-sign-in'
-import { appUrl, safeRedirect } from '@/lib/redirect'
+import { appUrl, further, safeRedirect } from '@/lib/redirect'
 import {
   AccountSourceAdvanced,
   type AccountSource,
@@ -95,9 +97,11 @@ export function LandingPage() {
   // A network provider asks for the account's server or handle first.
   const [asking, setAsking] = useState<OAuthProvider | null>(null)
   // A sign-in with a network account nobody holds yet finishes here, with the
-  // email address the user gives and proves.
+  // email address the user gives and proves. Said whenever the tab holds one,
+  // a load after the network sent the user back included, as every login the
+  // tab makes then asks to add the account (joining).
   const [networkPending, setNetworkPending] = useState<OAuthProvider | null>(
-    null
+    () => (telling ? null : held())
   )
   const [isPasskeyLoading, setIsPasskeyLoading] = useState(false)
   const [oauthError, setOauthError] = useState<string | null>(null)
@@ -198,6 +202,10 @@ export function LandingPage() {
       setStep('email')
       setOauthError(null)
       setAsking(null)
+      // Closed while it said the login would add a network account: the user
+      // has turned that down, so no login made later asks to add it.
+      release()
+      setNetworkPending(null)
       setAccountSource('none')
       setRestoreBundle(null)
       setRestorePassphrase('')
@@ -211,11 +219,7 @@ export function LandingPage() {
       const result = await passkeyLogin()
 
       if (result.mfa) {
-        const codesParams = redirect
-          ? `?redirect=${encodeURIComponent(redirect)}`
-          : ''
-
-        window.location.replace(appUrl(`codes${codesParams}`))
+        window.location.replace(further(redirect, result.code))
       } else {
         toast.success(t`Logged in`)
 

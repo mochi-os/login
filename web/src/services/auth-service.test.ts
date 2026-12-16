@@ -4,7 +4,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { QueryClient } from '@tanstack/react-query'
 import { createMemoryHistory, createRouter } from '@tanstack/react-router'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const state = vi.hoisted(() => ({
   get: vi.fn(),
@@ -29,13 +29,15 @@ vi.mock('@simplewebauthn/browser', async () => {
 const { routeTree } = await import('@/routeTree.gen')
 const { Route } = await import('@/routes/index')
 const { useAuthStore } = await import('@/stores/auth-store')
-const { hold } = await import('@/lib/oauth-providers')
+const { hold, startOauth } = await import('@/lib/oauth-providers')
 const { appUrl, safeRedirect } = await import('@/lib/redirect')
 const {
   completeMfa,
   discardSession,
   passkeyLogin,
   prefetchSignIn,
+  recoveryLogin,
+  totpLogin,
   verifyCode,
 } = await import('@/services/auth-service')
 
@@ -460,4 +462,81 @@ describe('a login made by redirect that did not add its network account', () => 
       vi.unstubAllGlobals()
     }
   })
+})
+
+// THE POINT: the server joined the browser's pending Mastodon or Bluesky
+// account to whichever login the browser made next, so a sign-in someone
+// began and left let the next person to sign in there take it. It now joins
+// one only to a login whose request asks, and the page asks only while the
+// tab holds that sign-in.
+describe('a login asks to add the network account the tab holds', () => {
+  const body = (path: string) => {
+    const calls = state.post.mock.calls.filter(([url]) => url === path)
+    return calls[calls.length - 1]?.[1] as Record<string, unknown> | undefined
+  }
+
+  // Each way a login completes, driven with the server answering at once.
+  const ways: Record<string, [string, () => Promise<unknown>]> = {
+    'the emailed code': ['/_/auth/verify', () => verifyCode('123456')],
+    'the authenticator code': [
+      '/_/auth/totp',
+      () => totpLogin('ann@example.com', '654321'),
+    ],
+    'a second factor': [
+      '/_/auth/methods',
+      () => {
+        useAuthStore.getState().setMfa('p', ['totp'])
+        return completeMfa('totp', '654321')
+      },
+    ],
+    'a recovery code': ['/_/auth/recovery', () => recoveryLogin('ann', 'code')],
+    'a passkey': [
+      '/_/auth/passkey/finish',
+      async () => {
+        const signing = passkeyLogin()
+        await vi.waitFor(() => expect(state.release).not.toBeNull())
+        state.release!()
+        return signing
+      },
+    ],
+    'a provider': [
+      '/_/auth/oauth/google/begin',
+      () => startOauth('google', { redirect: '/feeds/' }),
+    ],
+  }
+
+  beforeEach(() => {
+    sessionStorage.clear()
+    useAuthStore.setState({ missed: null, next: null })
+    state.authenticate.mockResolvedValue({ id: 'credential' })
+    state.post.mockImplementation((path: string) => {
+      if (path === '/_/auth/passkey/begin') {
+        return Promise.resolve({ ceremony: 'c1', options: {} })
+      }
+      if (path === '/_/auth/oauth/google/begin') {
+        return Promise.resolve({ url: 'https://accounts.example/authorize' })
+      }
+      return Promise.resolve({ name: 'Ann' })
+    })
+    // The provider's address, which jsdom cannot go to.
+    vi.stubGlobal('location', { ...window.location, href: '' })
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  for (const [way, [path, sign]] of Object.entries(ways)) {
+    it(`asks by ${way} while the tab holds a network sign-in`, async () => {
+      hold('bluesky')
+      await sign()
+      expect(body(path)).toMatchObject({ join: true })
+    })
+
+    it(`does not ask by ${way} when the tab holds none`, async () => {
+      await sign()
+      expect(body(path)).toBeDefined()
+      expect(body(path)).not.toHaveProperty('join')
+    })
+  }
 })

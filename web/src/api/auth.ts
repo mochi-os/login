@@ -44,6 +44,7 @@ export interface BeginLoginResponse {
 interface TotpLoginRequest {
   email: string
   code: string
+  join?: boolean
 }
 
 export interface TotpLoginResponse {
@@ -54,6 +55,9 @@ export interface TotpLoginResponse {
   mfa?: boolean
   partial?: string
   remaining?: string[]
+  // Why no code was emailed, where the email factor remains and the server
+  // sent none.
+  code?: string
 }
 
 const beginLogin = (payload: BeginLoginRequest) =>
@@ -107,10 +111,14 @@ const passkeyLoginBegin = () =>
     {}
   )
 
-const passkeyLoginFinish = (ceremony: string, credential: unknown) =>
+const passkeyLoginFinish = (
+  ceremony: string,
+  credential: unknown,
+  extra: { join?: boolean } = {}
+) =>
   requestHelpers.post<PasskeyLoginFinishResponse>(
     endpoints.auth.passkey.loginFinish,
-    { ceremony, ...(credential as object) }
+    { ceremony, ...(credential as object), ...extra }
   )
 
 // Recovery login

@@ -17,8 +17,11 @@ export interface RequestCodeResponse {
   message?: string
 }
 
+// join, on every request that may complete a login, asks the server to join
+// the browser's pending Mastodon or Bluesky account to it (joining).
 export interface VerifyCodeRequest {
   code: string
+  join?: boolean
 }
 
 export interface VerifyCodeResponse {
@@ -75,6 +78,7 @@ export interface OAuthBeginRequest {
   // A Mastodon sign-in names the account's server; a Bluesky one its handle.
   server?: string
   handle?: string
+  join?: boolean
 }
 
 export interface OAuthBeginResponse {
@@ -88,6 +92,7 @@ export interface MfaRequest {
   code?: string
   email_code?: string
   totp_code?: string
+  join?: boolean
 }
 
 export interface MfaResponse {
@@ -113,12 +118,17 @@ export interface PasskeyLoginFinishResponse {
   mfa?: boolean
   partial?: string
   remaining?: string[]
+  // Why no code was emailed, where the email factor remains and the server
+  // sent none (too_many_codes, unable_to_send, email_disabled,
+  // signup_disabled, invalid_email).
+  code?: string
 }
 
 // Recovery login
 export interface RecoveryLoginRequest {
   username: string
   code: string
+  join?: boolean
 }
 
 export interface RecoveryLoginResponse {

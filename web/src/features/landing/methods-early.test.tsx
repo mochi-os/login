@@ -298,6 +298,125 @@ describe('second factor page', () => {
     // Never a sentence built from the factors' names.
     expect(screen.queryByText(/^Enter your/)).toBeNull()
   })
+
+  // THE POINT: a first factor the server followed with an emailed code it
+  // could not send (too many asked for, the mail server refusing, email codes
+  // turned off) left this page asking for the code from the user's email,
+  // which never came. It now says no code was sent, and why.
+  describe('where the server sent no code', () => {
+    const reasons: Record<string, string> = {
+      too_many_codes:
+        'No code was sent: too many codes have been asked for. Try again later.',
+      unable_to_send:
+        'No code was sent: the email could not be sent. Try again later.',
+      email_disabled:
+        'No code was sent: this server does not send login codes by email.',
+      signup_disabled:
+        'No code was sent: this server is not taking new accounts.',
+      invalid_email: 'No code was sent: the email address is not valid.',
+      // One a later server gives that this page does not know.
+      unforeseen: 'No code was sent.',
+    }
+
+    afterEach(() => {
+      state.search = {}
+    })
+
+    for (const [reason, said] of Object.entries(reasons)) {
+      it(`says so, and why, for ${reason}`, () => {
+        state.search = { code: reason }
+        show(['email'])
+        expect(screen.getByText(said)).toBeTruthy()
+        expect(screen.queryByText('Enter the code from your email')).toBeNull()
+      })
+    }
+
+    it('asks for the emailed code where the server names no reason', () => {
+      show(['email'])
+      expect(screen.getByText('Enter the code from your email')).toBeTruthy()
+      expect(screen.queryByText(/^No code was sent/)).toBeNull()
+    })
+
+    it("says so in the email code's own block among several factors", () => {
+      state.search = { code: 'too_many_codes' }
+      show(['email', 'totp'])
+      expect(screen.getByText('Complete each step below')).toBeTruthy()
+      expect(screen.getByText(reasons.too_many_codes)).toBeTruthy()
+    })
+
+    it('says nothing of a code where the email factor does not remain', () => {
+      state.search = { code: 'too_many_codes' }
+      show(['totp'])
+      expect(screen.queryByText(/^No code was sent/)).toBeNull()
+    })
+
+    it('says so after a passkey given here, where the email factor remains', async () => {
+      state.post.mockReset().mockImplementation((path: string) => {
+        if (path === '/_/auth/passkey/begin') {
+          return Promise.resolve({ ceremony: 'c1', options: {} })
+        }
+        if (path === '/_/auth/passkey/finish') {
+          return Promise.resolve({
+            mfa: true,
+            partial: 'p',
+            remaining: ['email'],
+            code: 'unable_to_send',
+          })
+        }
+        return Promise.reject(new Error(`unexpected ${path}`))
+      })
+      show(['passkey', 'email'])
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Verify with passkey' })
+      )
+      expect(await screen.findByText(reasons.unable_to_send)).toBeTruthy()
+    })
+
+    it('carries the reason from a passkey on the sign-in page to this page', async () => {
+      const replace = vi.fn()
+      vi.stubGlobal('location', { ...window.location, replace })
+      vi.stubGlobal('matchMedia', (media: string) => ({
+        matches: false,
+        media,
+        addEventListener() {},
+        removeEventListener() {},
+        addListener() {},
+        removeListener() {},
+      }))
+      state.post.mockReset().mockImplementation((path: string) => {
+        if (path === '/_/auth/passkey/begin') {
+          return Promise.resolve({ ceremony: 'c1', options: {} })
+        }
+        if (path === '/_/auth/passkey/finish') {
+          return Promise.resolve({
+            mfa: true,
+            partial: 'p',
+            remaining: ['email'],
+            code: 'too_many_codes',
+          })
+        }
+        return Promise.reject(new Error(`unexpected ${path}`))
+      })
+      try {
+        render(
+          <I18nProvider i18n={i18n}>
+            <QueryClientProvider client={client()}>
+              <LandingPage />
+            </QueryClientProvider>
+          </I18nProvider>
+        )
+        fireEvent.click(
+          screen.getByRole('button', { name: 'Sign up or log in' })
+        )
+        fireEvent.click(await screen.findByRole('button', { name: 'Passkey' }))
+        await waitFor(() =>
+          expect(replace).toHaveBeenCalledWith('/login/codes?code=too_many_codes')
+        )
+      } finally {
+        vi.unstubAllGlobals()
+      }
+    })
+  })
 })
 
 // THE POINT: a login that carried a Mastodon or Bluesky sign-in, and did not
@@ -426,6 +545,55 @@ describe('a network account the login did not add', () => {
     } finally {
       window.history.replaceState({}, '', '/')
     }
+  })
+
+  // The login asks to add the account only while the tab holds the sign-in
+  // (joining), so the dialog says so whenever it does, and closing it turns
+  // the account down.
+  const finishing = /finish signing in with Mastodon/
+
+  it('says the login will finish the sign-in the tab holds, on any load', async () => {
+    follow()
+    hold('mastodon')
+    answer({})
+    show(<LandingPage />)
+    fireEvent.click(screen.getByRole('button', { name: 'Sign up or log in' }))
+    expect(await screen.findByText(finishing)).toBeTruthy()
+    fireEvent.click(await screen.findByRole('button', { name: 'Passkey' }))
+    await waitFor(() =>
+      expect(
+        state.post.mock.calls.find(
+          ([path]) => path === '/_/auth/passkey/finish'
+        )?.[1]
+      ).toMatchObject({ join: true })
+    )
+  })
+
+  it('drops the sign-in the tab holds when the dialog is closed, and no login then asks to add it', async () => {
+    follow()
+    hold('mastodon')
+    answer({})
+    show(<LandingPage />)
+    fireEvent.click(screen.getByRole('button', { name: 'Sign up or log in' }))
+    await screen.findByText(finishing)
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(sessionStorage.getItem('mochi:network')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Sign up or log in' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Passkey' }))
+    expect(screen.queryByText(finishing)).toBeNull()
+    await waitFor(() =>
+      expect(
+        state.post.mock.calls.find(
+          ([path]) => path === '/_/auth/passkey/finish'
+        )?.[1]
+      ).toBeDefined()
+    )
+    expect(
+      state.post.mock.calls.find(
+        ([path]) => path === '/_/auth/passkey/finish'
+      )?.[1]
+    ).not.toHaveProperty('join')
   })
 
   it('is not held from an address a signed-in visitor is told on', async () => {

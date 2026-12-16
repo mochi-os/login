@@ -26,7 +26,7 @@ import {
 import endpoints from '@/api/endpoints'
 import { useAuthStore } from '@/stores/auth-store'
 import { type OAuthProvider } from '@/api/types/auth'
-import { networkOf, release } from '@/lib/oauth-providers'
+import { joining, networkOf, release } from '@/lib/oauth-providers'
 
 // Complete authentication (email verify, MFA, passkey, recovery). The server
 // sets the session cookie; app tokens are injected into HTML at page load, not
@@ -187,7 +187,7 @@ export const totpLogin = async (
   email: string,
   code: string
 ): Promise<TotpLoginResponse> => {
-  const response = await authApi.totpLogin({ email, code })
+  const response = await authApi.totpLogin({ email, code, ...joining() })
 
   // Check for MFA requirement
   if (response.mfa && response.partial && response.remaining) {
@@ -271,7 +271,7 @@ export const signupRestore = async (
 }
 
 export const verifyCode = async (code: string): Promise<VerifyCodeResponse> => {
-  const response = await authApi.verifyCode({ code })
+  const response = await authApi.verifyCode({ code, ...joining() })
 
   // Check for MFA requirement
   if (response.mfa && response.partial && response.remaining) {
@@ -296,6 +296,7 @@ const submitMfa = async (
   const response = await authApi.completeMfa({
     partial: mfa.partial,
     ...factors,
+    ...joining(),
   })
 
   // Check if more MFA is required
@@ -318,9 +319,12 @@ export const completeMfaMultiple = (codes: {
   totp_code?: string
 }): Promise<MfaResponse> => submitMfa(codes)
 
+// code, where the login goes on to another factor, says why no code was
+// emailed when the email factor remains and the server sent none.
 export const passkeyLogin = async (): Promise<{
   mfa?: boolean
   remaining?: string[]
+  code?: string
 }> => {
   // The library and the challenge are asked for together: neither needs the
   // other, and the challenge is the slower of the two.
@@ -338,13 +342,18 @@ export const passkeyLogin = async (): Promise<{
   // Finish passkey login
   const response = await authApi.passkeyLoginFinish(
     beginResponse.ceremony,
-    credential
+    credential,
+    joining()
   )
 
   // Check for MFA requirement
   if (response.mfa && response.partial && response.remaining) {
     useAuthStore.getState().setMfa(response.partial, response.remaining)
-    return { mfa: true, remaining: response.remaining }
+    return {
+      mfa: true,
+      remaining: response.remaining,
+      ...(response.code ? { code: response.code } : {}),
+    }
   }
 
   completeAuth(response)
@@ -355,7 +364,11 @@ export const recoveryLogin = async (
   username: string,
   code: string
 ): Promise<void> => {
-  const response = await authApi.recoveryLogin({ username, code })
+  const response = await authApi.recoveryLogin({
+    username,
+    code,
+    ...joining(),
+  })
   completeAuth(response)
 }
 

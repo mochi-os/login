@@ -116,6 +116,23 @@ export function hold(provider: OAuthProvider): void {
   }
 }
 
+// held answers the network the tab holds, without spending it.
+export function held(): OAuthProvider | null {
+  try {
+    return networkOf(sessionStorage.getItem(heldKey))
+  } catch {
+    return null
+  }
+}
+
+// joining is what each login request adds to its body: join, only while the
+// tab holds a network sign-in, which the sign-in dialog says the login will
+// finish (closing the dialog drops it). The server joins the browser's
+// pending network account to no login without it, whichever tab made it.
+export function joining(): { join?: true } {
+  return held() ? { join: true } : {}
+}
+
 // release answers the held network and drops it: every completed login spends
 // it, whether or not it added the account.
 export function release(): OAuthProvider | null {
@@ -182,6 +199,7 @@ export async function startOauth(
     email: options.email,
     server: options.server,
     handle: options.handle,
+    ...joining(),
   })
   if (!navigable(url)) {
     throw new Error(i18n._(msg`Could not start sign-in`))

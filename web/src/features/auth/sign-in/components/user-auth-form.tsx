@@ -36,7 +36,7 @@ import {
 import { Mail, ArrowLeft, ArrowRight, Key } from 'lucide-react'
 import { useAuthStore } from '@/stores/auth-store'
 import { authErrorCode } from '@/lib/auth-error'
-import { appUrl, safeRedirect } from '@/lib/redirect'
+import { appUrl, further, safeRedirect } from '@/lib/redirect'
 import { OauthButtons } from '@/features/auth/components/oauth-buttons'
 
 type EmailFormValues = { email: string }
@@ -137,13 +137,10 @@ export function UserAuthForm({
     })
   }
 
-  // Handle MFA redirect
-  function handleMfaRequired() {
-    const codesParams =
-      redirectTo && redirectTo !== '/'
-        ? `?redirect=${encodeURIComponent(redirectTo)}`
-        : ''
-    window.location.replace(appUrl(`codes${codesParams}`))
+  // On to the second factor page, with the server's reason for emailing no
+  // code where it sent none (code).
+  function handleMfaRequired(code?: string) {
+    window.location.replace(further(redirectTo, code))
   }
 
   // Send or resend the emailed code; error toasts are mapped here for every
@@ -374,7 +371,7 @@ export function UserAuthForm({
       if (totpCode) {
         const result = await totpLogin(userEmail, totpCode)
         if (result.mfa && result.partial && result.remaining) {
-          handleMfaRequired()
+          handleMfaRequired(result.code)
           return
         }
         await handleLoginSuccess()
