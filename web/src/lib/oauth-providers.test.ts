@@ -27,8 +27,8 @@ beforeAll(() => {
   i18n.activate('en')
 })
 
-// The real provider names and redirect rule, without the rest of the
-// @mochi/web barrel.
+// The real provider names, redirect rule and network sign-in storage, without
+// the rest of the @mochi/web barrel.
 vi.mock('@mochi/web', async () => {
   const names = await vi.importActual<
     typeof import('../../../../../lib/web/src/lib/provider-name')
@@ -36,7 +36,15 @@ vi.mock('@mochi/web', async () => {
   const { safeRedirectPath } = await vi.importActual<
     typeof import('../../../../../lib/web/src/lib/safe-navigation')
   >('../../../../../lib/web/src/lib/safe-navigation')
-  return { ...names, safeRedirectPath, getRouterBasepath: () => '/' }
+  const networkSignIn = await vi.importActual<
+    typeof import('../../../../../lib/web/src/lib/network-sign-in')
+  >('../../../../../lib/web/src/lib/network-sign-in')
+  return {
+    ...names,
+    safeRedirectPath,
+    networkSignIn,
+    getRouterBasepath: () => '/',
+  }
 })
 vi.mock('@/api/auth', () => ({
   authApi: { oauthBegin: (...args: unknown[]) => oauthBegin(...args) },
