@@ -4,15 +4,23 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { z } from 'zod'
 import { createFileRoute } from '@tanstack/react-router'
-import { discardSession, takeSession } from '@/services/auth-service'
+import {
+  discardSession,
+  missedNetwork,
+  takeSession,
+} from '@/services/auth-service'
 import { methodsQuery } from '@/api/auth'
 import { useAuthStore } from '@/stores/auth-store'
+import { forget, release } from '@/lib/oauth-providers'
 import { appUrl, safeRedirect } from '@/lib/redirect'
 import { LandingPage } from '@/features/landing/landing-page'
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
   reauth: z.coerce.string().optional(),
+  signedout: z.coerce.string().optional(),
+  missed: z.coerce.string().optional(),
+  joined: z.coerce.string().optional(),
 })
 
 export const Route = createFileRoute('/')({
@@ -49,25 +57,51 @@ export const Route = createFileRoute('/')({
     // reauth check above.
     const session = await takeSession()
     if (session) {
-      // Account pending closure: route to the reactivation interstitial
-      // rather than into the app.
-      if (session.closing) {
-        window.location.replace(appUrl('closing'))
-        return new Promise(() => {})
+      // Account pending closure: on to the reactivation interstitial rather
+      // than into the app.
+      const onward = session.closing
+        ? appUrl('closing')
+        : session.hasIdentity
+          ? safeRedirect(search.redirect)
+          : appUrl(
+              `identity${search.redirect ? `?redirect=${encodeURIComponent(search.redirect)}` : ''}`
+            )
+
+      // A login made by redirect that carried a pending network sign-in
+      // comes here on its way (the server's network_login_redirect), with
+      // no answer to say what became of it: missed, the network of one not
+      // joined, or joined, the network of one joined, perhaps another tab's
+      // in place of this one's. The page says, as for a login answered
+      // here, that an account was not added, then goes on.
+      // A visitor already signed in has finished any login the tab held a
+      // network for, so it is spent here whether or not it was missed.
+      const held = release()
+      if (search.missed !== undefined || search.joined !== undefined) {
+        const missed = missedNetwork(
+          search.missed !== undefined
+            ? { joined: false, network: search.missed }
+            : { joined: true, network: search.joined },
+          held
+        )
+        if (missed) {
+          store.setMissed(missed)
+          store.leave(() => window.location.replace(onward))
+          return
+        }
       }
 
-      if (!session.hasIdentity) {
-        const params = search.redirect
-          ? `?redirect=${encodeURIComponent(search.redirect)}`
-          : ''
-        window.location.replace(appUrl(`identity${params}`))
-        return new Promise(() => {})
-      }
-
-      // Redirect to the requested page or default app
-      window.location.replace(safeRedirect(search.redirect))
+      window.location.replace(onward)
       // Return a pending promise to prevent route from rendering
       return new Promise(() => {})
+    }
+
+    // Arrived with no session from a deliberate sign-out made where this
+    // page's storage is out of reach (an app's frame, such as settings
+    // revoking its own session or closing the account): forget the network
+    // sign-ins this browser remembers. A visitor still signed in left above,
+    // so a link carrying the mark cannot clear theirs.
+    if (search.signedout) {
+      forget()
     }
 
     // Not authenticated, allow login page to render

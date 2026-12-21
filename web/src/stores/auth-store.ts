@@ -10,7 +10,7 @@ import {
   readProfileCookie,
 } from '@mochi/web/lib/profile-cookie'
 import { create } from 'zustand'
-import { type AuthUser } from '@/api/types/auth'
+import { type AuthUser, type OAuthProvider } from '@/api/types/auth'
 
 interface MfaState {
   required: boolean
@@ -23,6 +23,12 @@ interface AuthState {
   isInitialized: boolean
   hasIdentity: boolean
   mfa: MfaState
+  // The network whose account the login just made did not add: the login
+  // answered joined false for the sign-in this tab held (oauth-providers
+  // hold). While it is set, leave keeps the page's way onward in next until
+  // the user has read so (network-notice).
+  missed: OAuthProvider | null
+  next: (() => void) | null
 
   setAuth: (user: AuthUser | null) => void
   setUser: (user: AuthUser | null) => void
@@ -32,9 +38,12 @@ interface AuthState {
   clearIdentity: () => void
   setMfa: (partial: string, remaining: string[]) => void
   clearMfa: () => void
+  setMissed: (network: OAuthProvider | null) => void
+  leave: (go: () => void) => void
+  proceed: () => void
 }
 
-export const useAuthStore = create<AuthState>()((set) => {
+export const useAuthStore = create<AuthState>()((set, get) => {
   const initialProfile = readProfileCookie()
 
   return {
@@ -42,6 +51,8 @@ export const useAuthStore = create<AuthState>()((set) => {
     isInitialized: false,
     hasIdentity: Boolean(initialProfile.name),
     mfa: { required: false, partial: '', remaining: [] },
+    missed: null,
+    next: null,
 
     setAuth: (user) => {
       // Only update cookie fields that were actually supplied. Passing
@@ -128,6 +139,28 @@ export const useAuthStore = create<AuthState>()((set) => {
       set({
         mfa: { required: false, partial: '', remaining: [] },
       })
+    },
+
+    setMissed: (network) => {
+      set({ missed: network })
+    },
+
+    // Every way a completed login leaves the page goes through here: at once,
+    // or, when the login did not add the network account, once the user has
+    // read so.
+    leave: (go) => {
+      if (get().missed) {
+        set({ next: go })
+      } else {
+        go()
+      }
+    },
+
+    // The notice read: drop it and go on.
+    proceed: () => {
+      const { next } = get()
+      set({ missed: null, next: null })
+      next?.()
     },
   }
 })

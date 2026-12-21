@@ -99,6 +99,14 @@ msgstr "{day}, {from} ਤੋਂ {to} ਤੱਕ"
 msgid "{from} to {to}"
 msgstr "{from} ਤੋਂ {to} ਤੱਕ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} ਨੇ ਡਰਾਅ ਦੀ ਪੇਸ਼ਕਸ਼ ਕੀਤੀ"
@@ -759,6 +767,7 @@ msgid "Content not modified"
 msgstr "ਸਮੱਗਰੀ ਸੋਧੀ ਨਹੀਂ ਗਈ"
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
+#: src/features/auth/components/network-notice.tsx
 #: src/features/auth/components/network-sign-in.tsx
 #: src/features/auth/identity-form.tsx
 msgid "Continue"
@@ -1822,6 +1831,30 @@ msgstr "ਕੋਈ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਨਹੀਂ ਚੁਣੀ �
 msgid "No changes to display"
 msgstr "ਦਿਖਾਉਣ ਲਈ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ"
 
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: the email address is not valid."
+msgstr "ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਈਮੇਲ ਪਤਾ ਵੈਧ ਨਹੀਂ ਹੈ।"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: the email could not be sent. Try again later."
+msgstr "ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਈਮੇਲ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕੀ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: this server does not send login codes by email."
+msgstr "ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਇਹ ਸਰਵਰ ਈਮੇਲ ਰਾਹੀਂ ਲੌਗਇਨ ਕੋਡ ਨਹੀਂ ਭੇਜਦਾ।"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: this server is not taking new accounts."
+msgstr "ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਇਹ ਸਰਵਰ ਨਵੇਂ ਖਾਤੇ ਸਵੀਕਾਰ ਨਹੀਂ ਕਰ ਰਿਹਾ।"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: too many codes have been asked for. Try again later."
+msgstr "ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੋਡ ਮੰਗੇ ਗਏ ਹਨ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent."
+msgstr "ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ।"
+
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "ਅਜੇ ਕੋਈ ਟਿੱਪਣੀ ਨਹੀਂ"
@@ -2376,7 +2409,7 @@ msgstr "ਗੇਮ ਤੋਂ ਅਸਤੀਫ਼ਾ ਦੇਈਏ?"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "ਸਾਈਡਬਾਰ ਦਾ ਆਕਾਰ ਬਦਲੋ"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Restore"
@@ -2861,6 +2894,7 @@ msgid "Too many requests"
 msgstr "ਬਹੁਤ ਜ਼ਿਆਦਾ ਬੇਨਤੀਆਂ"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "ਸਭ ਤੋਂ ਵਧੀਆ"
 
@@ -3114,6 +3148,10 @@ msgstr "ਇੱਥੇ ਤੁਹਾਡਾ ਕੋਈ {network} ਖਾਤਾ ਨਹ�
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "ਤੁਹਾਡੀ {0} ਈਮੇਲ ਤਸਦੀਕ ਨਹੀਂ ਹੈ"
+
+#: src/features/auth/components/network-notice.tsx
+msgid "Your {label} account was not added. Sign in with it again to add it."
+msgstr "ਤੁਹਾਡਾ {label} ਖਾਤਾ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਇਸਨੂੰ ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਇਸ ਨਾਲ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰੋ।"
 
 #: src/routes/closing.tsx
 msgid "Your account and all its data will be permanently deleted on {purgeDate}."

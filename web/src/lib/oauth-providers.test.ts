@@ -6,10 +6,14 @@ import { i18n } from '@lingui/core'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AuthMethodsResponse } from '@/api/types/auth'
 import {
+  forget,
+  hold,
   oauthEnabled,
   oauthProviderKeys,
   oauthProviders,
   providerAsks,
+  remember,
+  remembered,
   startOauth,
 } from './oauth-providers'
 
@@ -23,8 +27,8 @@ beforeAll(() => {
   i18n.activate('en')
 })
 
-// The real provider names and redirect rule, without the rest of the
-// @mochi/web barrel.
+// The real provider names, redirect rule and network sign-in storage, without
+// the rest of the @mochi/web barrel.
 vi.mock('@mochi/web', async () => {
   const names = await vi.importActual<
     typeof import('../../../../../lib/web/src/lib/provider-name')
@@ -32,7 +36,15 @@ vi.mock('@mochi/web', async () => {
   const { safeRedirectPath } = await vi.importActual<
     typeof import('../../../../../lib/web/src/lib/safe-navigation')
   >('../../../../../lib/web/src/lib/safe-navigation')
-  return { ...names, safeRedirectPath, getRouterBasepath: () => '/' }
+  const networkSignIn = await vi.importActual<
+    typeof import('../../../../../lib/web/src/lib/network-sign-in')
+  >('../../../../../lib/web/src/lib/network-sign-in')
+  return {
+    ...names,
+    safeRedirectPath,
+    networkSignIn,
+    getRouterBasepath: () => '/',
+  }
 })
 vi.mock('@/api/auth', () => ({
   authApi: { oauthBegin: (...args: unknown[]) => oauthBegin(...args) },
@@ -166,5 +178,24 @@ describe('startOauth', () => {
       server: undefined,
       handle: 'alice.example',
     })
+  })
+})
+
+describe('forget', () => {
+  it("drops every server or handle remembered, and nothing else of the browser's", () => {
+    remember('mastodon', 'mastodon.social')
+    remember('bluesky', 'alice.bsky.social')
+    localStorage.setItem('mochi:language', 'de')
+    forget()
+    expect(remembered('mastodon')).toBe('')
+    expect(remembered('bluesky')).toBe('')
+    expect(localStorage.getItem('mochi:language')).toBe('de')
+    localStorage.clear()
+  })
+
+  it('drops the network sign-in the tab held for a login it never finished', () => {
+    hold('mastodon')
+    forget()
+    expect(sessionStorage.getItem('mochi:network')).toBeNull()
   })
 })

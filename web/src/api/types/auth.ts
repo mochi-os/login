@@ -17,8 +17,11 @@ export interface RequestCodeResponse {
   message?: string
 }
 
+// join, on every request that may complete a login, asks the server to join
+// the browser's pending Mastodon or Bluesky account to it (joining).
 export interface VerifyCodeRequest {
   code: string
+  join?: boolean
 }
 
 export interface VerifyCodeResponse {
@@ -27,6 +30,12 @@ export interface VerifyCodeResponse {
   user?: AuthUser
   name?: string
   message?: string
+  // Whether a completed login added the network account a pending Mastodon
+  // or Bluesky sign-in carried; absent when it carried none. The same on
+  // every completed login. network names the network of the account it
+  // carried, where the server still knew it.
+  joined?: boolean
+  network?: string
   // MFA fields
   mfa?: boolean
   partial?: string
@@ -69,6 +78,7 @@ export interface OAuthBeginRequest {
   // A Mastodon sign-in names the account's server; a Bluesky one its handle.
   server?: string
   handle?: string
+  join?: boolean
 }
 
 export interface OAuthBeginResponse {
@@ -82,10 +92,13 @@ export interface MfaRequest {
   code?: string
   email_code?: string
   totp_code?: string
+  join?: boolean
 }
 
 export interface MfaResponse {
   name?: string
+  joined?: boolean
+  network?: string
   mfa?: boolean
   partial?: string
   remaining?: string[]
@@ -100,17 +113,26 @@ export interface PasskeyLoginBeginResponse {
 
 export interface PasskeyLoginFinishResponse {
   name?: string
+  joined?: boolean
+  network?: string
   mfa?: boolean
   partial?: string
   remaining?: string[]
+  // Why no code was emailed, where the email factor remains and the server
+  // sent none (too_many_codes, unable_to_send, email_disabled,
+  // signup_disabled, invalid_email).
+  code?: string
 }
 
 // Recovery login
 export interface RecoveryLoginRequest {
   username: string
   code: string
+  join?: boolean
 }
 
 export interface RecoveryLoginResponse {
   name?: string
+  joined?: boolean
+  network?: string
 }

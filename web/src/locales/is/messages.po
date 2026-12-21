@@ -99,6 +99,14 @@ msgstr "{day}, {from} til {to}"
 msgid "{from} to {to}"
 msgstr "{from} til {to}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} bauð jafntefli"
@@ -759,6 +767,7 @@ msgid "Content not modified"
 msgstr "Efni ekki breytt"
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
+#: src/features/auth/components/network-notice.tsx
 #: src/features/auth/components/network-sign-in.tsx
 #: src/features/auth/identity-form.tsx
 msgid "Continue"
@@ -1822,6 +1831,30 @@ msgstr "Engin öryggisafritsskrá valin"
 msgid "No changes to display"
 msgstr "Engar breytingar til að birta"
 
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: the email address is not valid."
+msgstr "Enginn kóði var sendur: netfangið er ekki gilt."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: the email could not be sent. Try again later."
+msgstr "Enginn kóði var sendur: ekki tókst að senda tölvupóstinn. Reyndu aftur síðar."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: this server does not send login codes by email."
+msgstr "Enginn kóði var sendur: þessi þjónn sendir ekki innskráningarkóða með tölvupósti."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: this server is not taking new accounts."
+msgstr "Enginn kóði var sendur: þessi þjónn tekur ekki við nýjum aðgöngum."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: too many codes have been asked for. Try again later."
+msgstr "Enginn kóði var sendur: beðið hefur verið um of marga kóða. Reyndu aftur síðar."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent."
+msgstr "Enginn kóði var sendur."
+
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Engar athugasemdir ennþá"
@@ -2376,7 +2409,7 @@ msgstr "Gefast upp í leik?"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "Breyta stærð hliðarstiku"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Restore"
@@ -2861,6 +2894,7 @@ msgid "Too many requests"
 msgstr "Of margar beiðnir"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "Hæst metið"
 
@@ -3114,6 +3148,10 @@ msgstr "Þú ert ekki með {network}-reikning hér."
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "{0}-tölvupósturinn þinn er ekki staðfestur"
+
+#: src/features/auth/components/network-notice.tsx
+msgid "Your {label} account was not added. Sign in with it again to add it."
+msgstr "{label}-reikningnum þínum var ekki bætt við. Skráðu þig aftur inn með honum til að bæta honum við."
 
 #: src/routes/closing.tsx
 msgid "Your account and all its data will be permanently deleted on {purgeDate}."

@@ -99,6 +99,14 @@ msgstr "{day}, {from} έως {to}"
 msgid "{from} to {to}"
 msgstr "{from} έως {to}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "Ο/Η {opponentName} πρότεινε ισοπαλία"
@@ -759,6 +767,7 @@ msgid "Content not modified"
 msgstr "Το περιεχόμενο δεν τροποποιήθηκε"
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
+#: src/features/auth/components/network-notice.tsx
 #: src/features/auth/components/network-sign-in.tsx
 #: src/features/auth/identity-form.tsx
 msgid "Continue"
@@ -1822,6 +1831,30 @@ msgstr "Δεν έχει επιλεγεί αρχείο αντιγράφου ασ�
 msgid "No changes to display"
 msgstr "Δεν υπάρχουν αλλαγές προς εμφάνιση"
 
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: the email address is not valid."
+msgstr "Δεν στάλθηκε κωδικός: η διεύθυνση email δεν είναι έγκυρη."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: the email could not be sent. Try again later."
+msgstr "Δεν στάλθηκε κωδικός: δεν ήταν δυνατή η αποστολή του email. Δοκιμάστε ξανά αργότερα."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: this server does not send login codes by email."
+msgstr "Δεν στάλθηκε κωδικός: αυτός ο διακομιστής δεν στέλνει κωδικούς σύνδεσης μέσω email."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: this server is not taking new accounts."
+msgstr "Δεν στάλθηκε κωδικός: αυτός ο διακομιστής δεν δέχεται νέους λογαριασμούς."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: too many codes have been asked for. Try again later."
+msgstr "Δεν στάλθηκε κωδικός: ζητήθηκαν πάρα πολλοί κωδικοί. Δοκιμάστε ξανά αργότερα."
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent."
+msgstr "Δεν στάλθηκε κωδικός."
+
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Δεν υπάρχουν ακόμη σχόλια"
@@ -2376,7 +2409,7 @@ msgstr "Παραίτηση από το παιχνίδι;"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "Αλλαγή μεγέθους πλευρικής μπάρας"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Restore"
@@ -2861,6 +2894,7 @@ msgid "Too many requests"
 msgstr "Πάρα πολλά αιτήματα"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "Κορυφαία"
 
@@ -3114,6 +3148,10 @@ msgstr "Δεν έχετε λογαριασμό {network} εδώ."
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "Το email σας στο {0} δεν έχει επαληθευτεί"
+
+#: src/features/auth/components/network-notice.tsx
+msgid "Your {label} account was not added. Sign in with it again to add it."
+msgstr "Ο λογαριασμός σας {label} δεν προστέθηκε. Συνδεθείτε ξανά με αυτόν για να τον προσθέσετε."
 
 #: src/routes/closing.tsx
 msgid "Your account and all its data will be permanently deleted on {purgeDate}."

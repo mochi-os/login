@@ -9,7 +9,7 @@
 import type { ComponentType, SVGProps } from 'react'
 import { i18n } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
-import { providerName } from '@mochi/web'
+import { networkSignIn, providerName } from '@mochi/web'
 import { Github } from 'lucide-react'
 import { authApi } from '@/api/auth'
 import { type AuthMethodsResponse, type OAuthProvider } from '@/api/types/auth'
@@ -62,26 +62,61 @@ export function providerAsks(
 
 // The server or handle a network provider was last begun with in this browser,
 // kept so the next sign-in need not ask for it again. Kept in the browser
-// alone, as nothing on the server needs it; where storage is refused it is
-// simply not remembered.
-function rememberedKey(provider: OAuthProvider): string {
-  return `mochi:login:${provider}`
-}
-
+// alone, as nothing on the server needs it, where lib/web's networkSignIn
+// keeps it: a sign-out in any app forgets it through the same module. Where
+// storage is refused it is simply not remembered.
 export function remembered(provider: OAuthProvider): string {
-  try {
-    return localStorage.getItem(rememberedKey(provider)) ?? ''
-  } catch {
-    return ''
-  }
+  return networkSignIn.remembered(provider)
 }
 
 export function remember(provider: OAuthProvider, value: string): void {
-  try {
-    localStorage.setItem(rememberedKey(provider), value)
-  } catch {
-    /* no storage: the next sign-in asks again */
-  }
+  networkSignIn.remember(provider, value)
+}
+
+// forget drops every server or handle remembered in this browser, and the
+// network sign-in the tab held for a login it never finished, as signing out
+// does, so the next person on a shared browser is not shown them.
+export function forget(): void {
+  networkSignIn.forget()
+}
+
+// The network a sign-in with an account nobody holds yet came back from
+// (?network=), whose account the login now under way should add. Held for the
+// tab, as that login may cross full page loads (/codes) before it completes;
+// where storage is refused nothing is held, and the login goes on without
+// saying whether the account was added.
+export function hold(provider: OAuthProvider): void {
+  networkSignIn.hold(provider)
+}
+
+// held answers the network the tab holds, without spending it.
+export function held(): OAuthProvider | null {
+  return networkOf(networkSignIn.held())
+}
+
+// joining is what each login request adds to its body: join, only while the
+// tab holds a network sign-in, which the sign-in dialog says the login will
+// finish (closing the dialog drops it). The server joins the browser's
+// pending network account to no login without it, whichever tab made it.
+export function joining(): { join?: true } {
+  return held() ? { join: true } : {}
+}
+
+// release answers the held network and drops it: every completed login spends
+// it, whether or not it added the account.
+export function release(): OAuthProvider | null {
+  return networkOf(networkSignIn.release())
+}
+
+// networkOf is value as one of the networks a sign-in can wait on (Mastodon,
+// Bluesky), or null for anything else: what the server or an address names is
+// shown only as one of them.
+export function networkOf(value: string | null | undefined): OAuthProvider | null {
+  return (
+    oauthProviderKeys.find(
+      (key) => key === value && providerAsks(key) !== null
+    ) ?? null
+  )
 }
 
 export const oauthProviders: ReadonlyArray<{
@@ -127,6 +162,7 @@ export async function startOauth(
     email: options.email,
     server: options.server,
     handle: options.handle,
+    ...joining(),
   })
   if (!navigable(url)) {
     throw new Error(i18n._(msg`Could not start sign-in`))

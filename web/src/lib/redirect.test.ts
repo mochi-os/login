@@ -3,7 +3,21 @@
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { describe, expect, it } from 'vitest'
-import { navigable, returnable, safeRedirect } from './redirect'
+import { further, navigable, returnable, safeRedirect } from './redirect'
+
+describe('further', () => {
+  it("carries the server's reason for emailing no code, and the destination", () => {
+    expect(further()).toBe('/login/codes')
+    expect(further('/')).toBe('/login/codes')
+    expect(further('/feeds/a b')).toBe('/login/codes?redirect=%2Ffeeds%2Fa+b')
+    expect(further(undefined, 'too_many_codes')).toBe(
+      '/login/codes?code=too_many_codes'
+    )
+    expect(further('/feeds/', 'unable_to_send')).toBe(
+      '/login/codes?code=unable_to_send&redirect=%2Ffeeds%2F'
+    )
+  })
+})
 
 describe('navigable', () => {
   it('accepts the provider URLs an OAuth begin legitimately returns', () => {

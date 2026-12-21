@@ -25,22 +25,52 @@ import {
 } from '@/api/auth'
 import endpoints from '@/api/endpoints'
 import { useAuthStore } from '@/stores/auth-store'
+import { type OAuthProvider } from '@/api/types/auth'
+import { joining, networkOf, release } from '@/lib/oauth-providers'
 
 // Complete authentication (email verify, MFA, passkey, recovery). The server
 // sets the session cookie; app tokens are injected into HTML at page load, not
 // returned here. Failure never reaches this point: the server refuses with an
 // HTTP error, which throws in the caller. The body also carries has_identity,
 // but the store derives hasIdentity from name, which the server sends exactly
-// when an identity exists, so nothing here reads the flag.
-const completeAuth = (response: { name?: string }): void => {
+// when an identity exists, so nothing here reads the flag. joined false says
+// the network account the tab's held sign-in carried was not added (another
+// user holds it, or a racing login spent it), which the page says before it
+// leaves (the store's leave).
+const completeAuth = (response: {
+  name?: string
+  joined?: boolean
+  network?: string
+}): void => {
   const email = useAuthStore.getState().user?.email
   const user: AuthUser = {
     ...(email ? { email } : {}),
     ...(response.name ? { name: response.name } : {}),
   }
 
+  const held = release()
   useAuthStore.getState().setAuth(user)
   useAuthStore.getState().clearMfa()
+  useAuthStore.getState().setMissed(missedNetwork(response, held))
+}
+
+// missedNetwork is the network whose account the login did not add, if any:
+// the tab's held one, or the one the server names where the tab held none,
+// when joined is false; and the tab's held one where the server joined
+// another network's account in its place. The browser's cookie names the
+// last sign-in any of its tabs began, so another tab's may replace this one's.
+export const missedNetwork = (
+  response: { joined?: boolean; network?: string },
+  held: OAuthProvider | null
+): OAuthProvider | null => {
+  const named = networkOf(response.network)
+  if (response.joined === false) {
+    return held ?? named
+  }
+  if (response.joined === true && held && named && named !== held) {
+    return held
+  }
+  return null
 }
 
 type Identity = {
@@ -157,7 +187,7 @@ export const totpLogin = async (
   email: string,
   code: string
 ): Promise<TotpLoginResponse> => {
-  const response = await authApi.totpLogin({ email, code })
+  const response = await authApi.totpLogin({ email, code, ...joining() })
 
   // Check for MFA requirement
   if (response.mfa && response.partial && response.remaining) {
@@ -241,7 +271,7 @@ export const signupRestore = async (
 }
 
 export const verifyCode = async (code: string): Promise<VerifyCodeResponse> => {
-  const response = await authApi.verifyCode({ code })
+  const response = await authApi.verifyCode({ code, ...joining() })
 
   // Check for MFA requirement
   if (response.mfa && response.partial && response.remaining) {
@@ -266,6 +296,7 @@ const submitMfa = async (
   const response = await authApi.completeMfa({
     partial: mfa.partial,
     ...factors,
+    ...joining(),
   })
 
   // Check if more MFA is required
@@ -288,9 +319,12 @@ export const completeMfaMultiple = (codes: {
   totp_code?: string
 }): Promise<MfaResponse> => submitMfa(codes)
 
+// code, where the login goes on to another factor, says why no code was
+// emailed when the email factor remains and the server sent none.
 export const passkeyLogin = async (): Promise<{
   mfa?: boolean
   remaining?: string[]
+  code?: string
 }> => {
   // The library and the challenge are asked for together: neither needs the
   // other, and the challenge is the slower of the two.
@@ -308,13 +342,18 @@ export const passkeyLogin = async (): Promise<{
   // Finish passkey login
   const response = await authApi.passkeyLoginFinish(
     beginResponse.ceremony,
-    credential
+    credential,
+    joining()
   )
 
   // Check for MFA requirement
   if (response.mfa && response.partial && response.remaining) {
     useAuthStore.getState().setMfa(response.partial, response.remaining)
-    return { mfa: true, remaining: response.remaining }
+    return {
+      mfa: true,
+      remaining: response.remaining,
+      ...(response.code ? { code: response.code } : {}),
+    }
   }
 
   completeAuth(response)
@@ -325,7 +364,11 @@ export const recoveryLogin = async (
   username: string,
   code: string
 ): Promise<void> => {
-  const response = await authApi.recoveryLogin({ username, code })
+  const response = await authApi.recoveryLogin({
+    username,
+    code,
+    ...joining(),
+  })
   completeAuth(response)
 }
 

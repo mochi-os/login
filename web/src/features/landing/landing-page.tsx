@@ -37,13 +37,16 @@ import { type OAuthProvider } from '@/api/types/auth'
 import { useAuthStore } from '@/stores/auth-store'
 import { oauthErrorMessage } from '@/lib/oauth-errors'
 import {
+  held,
+  hold,
   oauthEnabled,
   oauthProviders,
   providerAsks,
+  release,
   startOauth,
 } from '@/lib/oauth-providers'
 import { NetworkSignIn } from '@/features/auth/components/network-sign-in'
-import { appUrl, safeRedirect } from '@/lib/redirect'
+import { appUrl, further, safeRedirect } from '@/lib/redirect'
 import {
   AccountSourceAdvanced,
   type AccountSource,
@@ -71,7 +74,11 @@ function MochiLogo({
 export function LandingPage() {
   const { t } = useLingui()
   const search = useSearch({ from: '/' }) as Record<string, string | undefined>
-  const { redirect, reauth } = search
+  const { redirect, reauth, signedout, missed, joined } = search
+  // A signed-in visitor told a network account was not added, on the way
+  // from a login made by redirect (the route's missed or joined): there is
+  // nothing to sign in to, and nothing the address asks of a sign-in is done.
+  const telling = missed !== undefined || joined !== undefined
 
   const [dialogOpen, setDialogOpen] = useState(false)
   const [step, setStep] = useState<'email' | 'verification'>('email')
@@ -90,9 +97,11 @@ export function LandingPage() {
   // A network provider asks for the account's server or handle first.
   const [asking, setAsking] = useState<OAuthProvider | null>(null)
   // A sign-in with a network account nobody holds yet finishes here, with the
-  // email address the user gives and proves.
+  // email address the user gives and proves. Said whenever the tab holds one,
+  // a load after the network sent the user back included, as every login the
+  // tab makes then asks to add the account (joining).
   const [networkPending, setNetworkPending] = useState<OAuthProvider | null>(
-    null
+    () => (telling ? null : held())
   )
   const [isPasskeyLoading, setIsPasskeyLoading] = useState(false)
   const [oauthError, setOauthError] = useState<string | null>(null)
@@ -102,32 +111,42 @@ export function LandingPage() {
 
   const userEmail = useAuthStore((s) => s.user?.email)
 
-  // reauth is a one-shot signal (server bounce or auth-manager logout); strip
-  // it once consumed so reloads don't re-clear auth and the router's JSON
-  // search serialization doesn't rewrite it as ?reauth=%221%22.
+  // reauth and signedout are one-shot signals (server bounce or auth-manager
+  // logout; a deliberate sign-out from an app's frame); strip them once
+  // consumed so reloads don't re-clear auth or forget a server typed since,
+  // and the router's JSON search serialization doesn't rewrite them as
+  // ?reauth=%221%22.
   useEffect(() => {
-    if (redirect || reauth) {
+    // A signed-in visitor being told goes on to redirect once told.
+    if ((redirect || reauth) && !telling) {
       setDialogOpen(true)
     }
-    if (reauth) {
+    if (reauth || signedout) {
       const params = new URLSearchParams(window.location.search)
       params.delete('reauth')
+      params.delete('signedout')
       const qs = params.toString()
       const next = qs
         ? `${window.location.pathname}?${qs}`
         : window.location.pathname
       window.history.replaceState({}, '', next + window.location.hash)
     }
-  }, [redirect, reauth])
+  }, [redirect, reauth, signedout, telling])
 
   // Surface a callback error from the server (e.g. ?oauth_error=email_exists).
   // Stored in state and rendered as a persistent alert inside the dialog so
   // it survives the post-redirect page flash and the dialog opening.
   useEffect(() => {
+    if (telling) {
+      return
+    }
     const params = new URLSearchParams(window.location.search)
     const network = params.get('network')
     if (network === 'mastodon' || network === 'bluesky') {
       setNetworkPending(network)
+      // Held for the tab until the login completes, to say if it did not add
+      // the account.
+      hold(network)
       params.delete('network')
       const qs = params.toString()
       window.history.replaceState(
@@ -159,7 +178,7 @@ export function LandingPage() {
 
     window.history.replaceState({}, '', next + window.location.hash)
     setDialogOpen(true)
-  }, [])
+  }, [telling])
 
   const handleOauthLogin = async (provider: OAuthProvider) => {
     if (providerAsks(provider)) {
@@ -183,6 +202,10 @@ export function LandingPage() {
       setStep('email')
       setOauthError(null)
       setAsking(null)
+      // Closed while it said the login would add a network account: the user
+      // has turned that down, so no login made later asks to add it.
+      release()
+      setNetworkPending(null)
       setAccountSource('none')
       setRestoreBundle(null)
       setRestorePassphrase('')
@@ -196,27 +219,25 @@ export function LandingPage() {
       const result = await passkeyLogin()
 
       if (result.mfa) {
-        const codesParams = redirect
-          ? `?redirect=${encodeURIComponent(redirect)}`
-          : ''
-
-        window.location.replace(appUrl(`codes${codesParams}`))
+        window.location.replace(further(redirect, result.code))
       } else {
         toast.success(t`Logged in`)
 
-        const { hasIdentity } = useAuthStore.getState()
+        const { hasIdentity, leave } = useAuthStore.getState()
         const targetPath = safeRedirect(redirect)
 
-        if (hasIdentity) {
-          window.location.href = targetPath
-        } else {
-          const identityParams =
-            targetPath && targetPath !== '/'
-              ? `?redirect=${encodeURIComponent(targetPath)}`
-              : ''
+        leave(() => {
+          if (hasIdentity) {
+            window.location.href = targetPath
+          } else {
+            const identityParams =
+              targetPath && targetPath !== '/'
+                ? `?redirect=${encodeURIComponent(targetPath)}`
+                : ''
 
-          window.location.replace(appUrl(`identity${identityParams}`))
-        }
+            window.location.replace(appUrl(`identity${identityParams}`))
+          }
+        })
       }
     } catch (error) {
       const message = getErrorMessage(error, t`Passkey login failed`)

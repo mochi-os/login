@@ -99,6 +99,14 @@ msgstr "{day} {from} 至 {to}"
 msgid "{from} to {to}"
 msgstr "{from} 至 {to}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}：<0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}：<0>{value}</0>"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} 提議和棋"
@@ -759,6 +767,7 @@ msgid "Content not modified"
 msgstr "內容未修改"
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
+#: src/features/auth/components/network-notice.tsx
 #: src/features/auth/components/network-sign-in.tsx
 #: src/features/auth/identity-form.tsx
 msgid "Continue"
@@ -1822,6 +1831,30 @@ msgstr "未選擇備份檔案"
 msgid "No changes to display"
 msgstr "無變更可顯示"
 
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: the email address is not valid."
+msgstr "未發送驗證碼：電子郵件地址無效。"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: the email could not be sent. Try again later."
+msgstr "未發送驗證碼：無法發送電子郵件。請稍後再試。"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: this server does not send login codes by email."
+msgstr "未發送驗證碼：此伺服器不透過電子郵件發送登入驗證碼。"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: this server is not taking new accounts."
+msgstr "未發送驗證碼：此伺服器不接受新帳戶。"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent: too many codes have been asked for. Try again later."
+msgstr "未發送驗證碼：要求的驗證碼過多。請稍後再試。"
+
+#: src/features/auth/mfa/index.tsx
+msgid "No code was sent."
+msgstr "未發送驗證碼。"
+
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "尚無留言"
@@ -2376,7 +2409,7 @@ msgstr "認輸？"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "調整側邊欄大小"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx
 msgid "Restore"
@@ -2861,6 +2894,7 @@ msgid "Too many requests"
 msgstr "要求次數過多"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "最佳"
 
@@ -3114,6 +3148,10 @@ msgstr "您在此處沒有 {network} 帳戶。"
 #: src/lib/oauth-errors.ts
 msgid "Your {0} email is not verified"
 msgstr "您的 {0} 電郵未經驗證"
+
+#: src/features/auth/components/network-notice.tsx
+msgid "Your {label} account was not added. Sign in with it again to add it."
+msgstr "您的 {label} 帳號未新增。請再次使用該帳號登入以新增。"
 
 #: src/routes/closing.tsx
 msgid "Your account and all its data will be permanently deleted on {purgeDate}."

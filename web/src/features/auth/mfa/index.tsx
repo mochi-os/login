@@ -55,17 +55,39 @@ export function Mfa() {
   // component does the same) so it survives MFA completion and cancel. Typed
   // by route id rather than by importing the route module: routes/codes.tsx
   // imports this component, so the other direction would be a cycle.
-  const { redirect: redirectTo } = useSearch({ from: '/codes' })
+  const { redirect: redirectTo, code } = useSearch({ from: '/codes' })
   const { t } = useLingui()
   const navigate = useNavigate()
   const { mfa, clearMfa, user } = useAuthStore()
   const [isLoading, setIsLoading] = useState(false)
+  // Why the server emailed no code where the email factor remains: from the
+  // address, and from a passkey completed here, which sends one again.
+  const [reason, setReason] = useState(code)
 
   const remaining = mfa.remaining || []
   const needsEmail = remaining.includes('email')
   const needsTotp = remaining.includes('totp')
   const needsPasskey = remaining.includes('passkey')
   const needsOauth = remaining.includes('oauth')
+
+  // Said in place of asking for the emailed code, as none is on its way. One
+  // whole sentence for each reason the server gives.
+  const unsent = (() => {
+    if (!needsEmail || !reason) return null
+    switch (reason) {
+      case 'too_many_codes':
+        return t`No code was sent: too many codes have been asked for. Try again later.`
+      case 'unable_to_send':
+        return t`No code was sent: the email could not be sent. Try again later.`
+      case 'email_disabled':
+        return t`No code was sent: this server does not send login codes by email.`
+      case 'signup_disabled':
+        return t`No code was sent: this server is not taking new accounts.`
+      case 'invalid_email':
+        return t`No code was sent: the email address is not valid.`
+    }
+    return t`No code was sent.`
+  })()
 
   const form = useForm<z.infer<typeof mfaSchema>>({
     resolver: zodResolver(mfaSchema),
@@ -76,15 +98,17 @@ export function Mfa() {
     const store = useAuthStore.getState()
     const targetPath = safeRedirect(redirectTo)
 
-    if (store.hasIdentity) {
-      window.location.href = targetPath
-    } else {
-      navigate({
-        to: '/identity',
-        search: { redirect: targetPath },
-        replace: true,
-      })
-    }
+    store.leave(() => {
+      if (store.hasIdentity) {
+        window.location.href = targetPath
+      } else {
+        navigate({
+          to: '/identity',
+          search: { redirect: targetPath },
+          replace: true,
+        })
+      }
+    })
   }
 
   const handleCancel = () => {
@@ -105,6 +129,8 @@ export function Mfa() {
       const result = await passkeyLogin()
       if (!result.mfa) {
         await handleSuccess()
+      } else {
+        setReason(result.code)
       }
     } catch (error) {
       if (
@@ -205,7 +231,7 @@ export function Mfa() {
       Boolean
     ).length
     if (count > 1) return t`Complete each step below`
-    if (needsEmail) return t`Enter the code from your email`
+    if (needsEmail) return unsent ?? t`Enter the code from your email`
     if (needsTotp) return t`Enter the code from your authenticator app`
     if (needsPasskey) return t`Use your passkey`
     if (needsOauth) return t`Verify with your linked account`
@@ -234,6 +260,11 @@ export function Mfa() {
                             <Trans>Email code</Trans>
                           </span>
                         </div>
+                      )}
+                      {unsent && (needsTotp || needsPasskey || needsOauth) && (
+                        <p className='text-muted-foreground text-sm'>
+                          {unsent}
+                        </p>
                       )}
                       <FormControl>
                         <Input

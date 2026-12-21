@@ -12,6 +12,9 @@ import { Mfa } from '@/features/auth/mfa'
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
+  // Why the server emailed no code where the email factor remains: its
+  // sign-in redirect and the first factor's answer carry it.
+  code: z.coerce.string().optional(),
 })
 
 export const Route = createFileRoute('/codes')({
